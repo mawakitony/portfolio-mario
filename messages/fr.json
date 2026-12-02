@@ -87,6 +87,6 @@
     "backToTop": "Retour en haut"
   },
   "footer": {
-    "creativeDirection": "{legalName}. Direction créative d'{director}."
+    "creativeDirection": "{legalName}. Direction créative de {director}."
   }
 }
