@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/site/contact-form";
+import { CraftsMarquee } from "@/components/site/crafts-marquee";
 import { Hero } from "@/components/site/hero";
 import { ImageBoard } from "@/components/site/image-board";
 import { motionPresets } from "@/components/site/motion/config";
@@ -68,6 +69,8 @@ async function HomeContent() {
         promise={site.promise}
         publishedCount={images.length + videos.length}
       />
+
+      <CraftsMarquee />
 
       <section id="images" className="scroll-mt-24 border-t border-border">
         <span id="realisations" className="block scroll-mt-24" />

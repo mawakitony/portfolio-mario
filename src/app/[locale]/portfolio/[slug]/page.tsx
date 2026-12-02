@@ -21,10 +21,10 @@ export const instant = false;
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const result = await getPublishedProject(slug);
+  const { locale, slug } = await params;
+  const result = await getPublishedProject(slug, locale);
   if (!result.ok || !result.data) return { title: "Projet" };
   const project = result.data;
   const cover = coverOf(project);
@@ -35,12 +35,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProjectPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   await connection();
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const [projectResult, listResult] = await Promise.all([
-    getPublishedProject(slug),
-    getPublishedProjects(),
+    getPublishedProject(slug, locale),
+    getPublishedProjects(locale),
   ]);
 
   if (!projectResult.ok) {
