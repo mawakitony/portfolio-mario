@@ -84,7 +84,48 @@
     "success": "Message received."
   },
   "chrome": {
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "whatsapp": "Message on WhatsApp"
+  },
+  "process": {
+    "eyebrow": "Method",
+    "title": "A clear process.",
+    "lead": "From the first conversation to delivery, every step stays readable and useful.",
+    "steps": {
+      "listen": {
+        "title": "Listen",
+        "body": "Understand the need, context and constraints before proposing a direction."
+      },
+      "concept": {
+        "title": "Concept",
+        "body": "Define the idea, tone and creative frame that will carry the project."
+      },
+      "create": {
+        "title": "Create",
+        "body": "Produce images, motion and content with regular checkpoints."
+      },
+      "deliver": {
+        "title": "Deliver",
+        "body": "Hand over ready-to-publish files, with formats suited to each use."
+      }
+    }
+  },
+  "stats": {
+    "region": "Key figures",
+    "creations": "Creations",
+    "clients": "Clients",
+    "years": "Years"
+  },
+  "trust": {
+    "eyebrow": "Trusted by",
+    "title": "Testimonials",
+    "lead": "Feedback from partners and clients on projects we built together."
+  },
+  "collaborate": {
+    "eyebrow": "Next project",
+    "title": "Let's collaborate.",
+    "lead": "Tell us about your brand, film or training needs.",
+    "cta": "Collaborate"
   },
   "footer": {
     "creativeDirection": "{legalName}. Creative direction by {director}."

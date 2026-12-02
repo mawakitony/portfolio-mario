@@ -84,7 +84,48 @@
     "success": "Message reçu."
   },
   "chrome": {
-    "backToTop": "Retour en haut"
+    "backToTop": "Retour en haut",
+    "whatsapp": "Écrire sur WhatsApp"
+  },
+  "process": {
+    "eyebrow": "Méthode",
+    "title": "Un processus clair.",
+    "lead": "De la première écoute à la livraison, chaque étape reste lisible et utile.",
+    "steps": {
+      "listen": {
+        "title": "Écoute",
+        "body": "Comprendre le besoin, le contexte et les contraintes avant de proposer une direction."
+      },
+      "concept": {
+        "title": "Concept",
+        "body": "Définir l’idée, le ton et le cadre créatif qui porteront le projet."
+      },
+      "create": {
+        "title": "Création",
+        "body": "Produire les images, motions et contenus avec un suivi régulier."
+      },
+      "deliver": {
+        "title": "Livraison",
+        "body": "Remettre les fichiers prêts à diffuser, avec les formats adaptés à chaque usage."
+      }
+    }
+  },
+  "stats": {
+    "region": "Chiffres clés",
+    "creations": "Créations",
+    "clients": "Clients",
+    "years": "Années"
+  },
+  "trust": {
+    "eyebrow": "Ils nous font confiance",
+    "title": "Témoignages",
+    "lead": "Des retours de partenaires et clients sur des projets menés ensemble."
+  },
+  "collaborate": {
+    "eyebrow": "Prochain projet",
+    "title": "Collaborons.",
+    "lead": "Parlez-nous de votre marque, de votre film ou de votre formation.",
+    "cta": "Collaborer"
   },
   "footer": {
     "creativeDirection": "{legalName}. Direction créative de {director}."
