@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { CustomCursor } from "@/components/site/custom-cursor";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -42,6 +43,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   };
   return (
     <div className="studio page-load min-h-svh overflow-x-hidden">
+      <CustomCursor />
       <SiteChrome />
       <a
         href="#contenu"

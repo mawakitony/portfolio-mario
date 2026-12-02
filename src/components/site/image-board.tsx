@@ -90,7 +90,7 @@ export function ImageBoard({
               className={`h-full ${spans[index % spans.length]}`}
               delay={(index % 4) * 100}
             >
-            <article className="group relative h-[280px] overflow-hidden rounded-[1.35rem] border border-[#2078CF]/30 bg-[#011F65] md:h-[340px]">
+            <article className="group relative h-[280px] overflow-hidden rounded-[1.35rem] border border-border bg-card md:h-[340px]">
               <button
                 type="button"
                 onClick={() => {

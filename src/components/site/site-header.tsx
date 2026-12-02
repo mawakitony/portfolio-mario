@@ -7,6 +7,7 @@ import { useEffect, useId, useState } from "react";
 import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { SectionLink } from "@/components/site/section-link";
 import { siteSections } from "@/components/site/sections";
+import { ThemeToggle } from "@/components/site/theme-toggle";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | null }) {
@@ -72,15 +73,15 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300",
         open || scrolled
-          ? "border-[#2078CF]/25 bg-[#020C47]/95"
-          : "border-[#2078CF]/15 bg-[#000521]/80 md:border-transparent md:bg-transparent",
+          ? "border-border bg-background/90 backdrop-blur-md"
+          : "border-transparent bg-background/70 backdrop-blur-sm md:bg-transparent md:backdrop-blur-none",
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 md:px-10">
         <SectionLink
           id="accueil"
           onNavigate={closeMenu}
-          className="min-w-0 truncate text-sm font-semibold tracking-[0.18em] text-white uppercase"
+          className="min-w-0 truncate text-sm font-semibold tracking-[0.18em] text-foreground uppercase"
         >
           {logoUrl ? (
             <Image src={logoUrl} alt={name} width={160} height={48} className="h-8 w-auto max-w-[9.5rem] object-contain object-left" />
@@ -88,7 +89,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
             name
           )}
         </SectionLink>
-        <nav aria-label="Navigation principale" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-5 md:flex">
           {siteSections.map((section, index) => (
             <MotionReveal key={section.id} as="span" variant="staggerDropDown" onScroll={false} delay={0.15 + index * 0.09}>
               <SectionLink
@@ -103,6 +104,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
               </SectionLink>
             </MotionReveal>
           ))}
+          <ThemeToggle />
           <SectionLink
             id="contact"
             className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
@@ -110,31 +112,34 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
             Collaborer
           </SectionLink>
         </nav>
-        <button
-          type="button"
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-[#2078CF]/40 bg-[#011F65] px-3 text-sm font-medium text-white md:hidden"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
-          {open ? "Fermer" : "Menu"}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-card px-3 text-sm font-medium text-foreground"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
+            {open ? "Fermer" : "Menu"}
+          </button>
+        </div>
       </div>
       {open ? (
         <nav
           id={panelId}
           aria-label="Navigation mobile"
-          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-[#2078CF]/20 bg-[#000521] px-4 py-4 md:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-border bg-background px-4 py-4 md:hidden"
         >
           <ul className="grid">
             {siteSections.map((section, index) => (
-              <MotionReveal key={section.id} as="li" variant="staggerDropDown" onScroll={false} delay={index * 0.08} className="border-b border-[#2078CF]/15">
+              <MotionReveal key={section.id} as="li" variant="staggerDropDown" onScroll={false} delay={index * 0.08} className="border-b border-border">
                 <SectionLink
                   id={section.id}
                   onNavigate={closeMenu}
                   current={pathname === "/" && active === section.id}
-                  className="block py-4 font-display text-[1.75rem] leading-none break-words text-white"
+                  className="block py-4 font-display text-[1.75rem] leading-none break-words text-foreground"
                 >
                   {section.label}
                 </SectionLink>

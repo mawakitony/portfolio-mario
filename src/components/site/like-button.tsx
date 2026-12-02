@@ -48,8 +48,8 @@ export function LikeButton({
           "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium",
           overlay
             ? active
-              ? "border-primary bg-black/60 text-brand"
-              : "border-white/25 bg-black/60 text-white"
+              ? "border-primary bg-background/70 text-brand"
+              : "border-border bg-background/70 text-foreground"
             : active
               ? "border-primary bg-primary/15 text-brand"
               : "border-white/15 text-foreground",

@@ -62,9 +62,9 @@ export function Hero({
       </motion.div>
       <div className="relative mx-auto flex w-full max-w-7xl flex-col px-6 pt-16 pb-24 md:px-10 md:pb-28">
         <RevealOnScroll variant="fadeScale" motion={{ ...motionPresets.fade, delay: 200, onScroll: false }}>
-          <p className="text-xs font-medium tracking-[0.32em] text-[#2078CF] uppercase">{legalName}</p>
+          <p className="text-xs font-medium tracking-[0.32em] text-brand uppercase">{legalName}</p>
         </RevealOnScroll>
-        <h1 className="relative mt-6 max-w-full text-white">
+        <h1 className="relative mt-6 max-w-full text-foreground">
           <MotionReveal
             as="span"
             variant="pageLoadPopup"
@@ -72,7 +72,7 @@ export function Hero({
             duration={1.2}
             onScroll={false}
             delay={0.08}
-            className="pointer-events-none absolute -inset-x-8 -top-8 bottom-0 origin-left bg-[radial-gradient(ellipse_at_left,rgba(32,120,207,0.4),transparent_68%)]"
+            className="pointer-events-none absolute -inset-x-8 -top-8 bottom-0 origin-left bg-[radial-gradient(ellipse_at_left,color-mix(in_srgb,var(--brand)_40%,transparent),transparent_68%)]"
           />
           <span className="typewriter-finish relative">
             <TypewriterText
@@ -80,16 +80,16 @@ export function Hero({
                 {
                   text: name,
                   duration: 1400,
-                  color: "#ffffff",
+                  color: "var(--type-color)",
                   className:
-                    "font-display text-[clamp(2.2rem,12vw,8.5rem)] leading-[0.86] whitespace-nowrap text-white uppercase",
+                    "font-display text-[clamp(2.2rem,12vw,8.5rem)] leading-[0.86] whitespace-nowrap text-foreground uppercase",
                 },
                 {
                   text: signature,
                   duration: 1600,
-                  color: "rgba(255,255,255,0.92)",
+                  color: "color-mix(in srgb, var(--type-color) 90%, transparent)",
                   className:
-                    "mt-3 text-[clamp(1.35rem,4.2vw,3.25rem)] leading-tight font-semibold tracking-[-0.03em] text-white/90",
+                    "mt-3 text-[clamp(1.35rem,4.2vw,3.25rem)] leading-tight font-semibold tracking-[-0.03em] text-foreground/90",
                 },
               ]}
             />
@@ -98,7 +98,7 @@ export function Hero({
         <div className="mt-10 flex max-w-5xl flex-col justify-between gap-8 md:flex-row md:items-end">
           <RevealOnScroll motion={{ ...motionPresets.fade, delay: 1700, onScroll: false }}>
             <div className="grid max-w-md gap-5">
-              <p className="text-lg font-medium text-[#b7c4de]">
+              <p className="text-lg font-medium text-muted-foreground">
                 Direction créative d&apos;{director}. {promise}
               </p>
               {publishedCount > 0 ? <AnimatedCounter value={publishedCount} label="créations publiées" /> : null}
@@ -108,7 +108,7 @@ export function Hero({
             <MagneticButton>
               <SectionLink
                 id="images"
-                className="inline-flex rounded-full bg-[#2078CF] px-5 py-3 text-sm font-semibold text-white transition-transform duration-300 hover:bg-[#0E4EB2] motion-safe:hover:scale-[1.03]"
+                className="inline-flex rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-300 hover:bg-accent motion-safe:hover:scale-[1.03]"
               >
                 Explorer nos créations
               </SectionLink>
@@ -120,7 +120,7 @@ export function Hero({
         <MotionReveal variant="fadeScale" onScroll={false} delay={4.15}>
         <SectionLink
           id="images"
-          className="grid size-12 place-items-center rounded-full border border-[#2078CF]/50 text-white shadow-[0_0_18px_rgba(32,120,207,0.35)] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2078CF] motion-safe:hover:-translate-y-1 motion-safe:hover:border-[#2078CF] motion-safe:hover:shadow-[0_0_24px_rgba(32,120,207,0.45)]"
+          className="grid size-12 place-items-center rounded-full border border-brand/50 text-foreground shadow-[0_0_18px_color-mix(in_srgb,var(--brand)_35%,transparent)] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-safe:hover:-translate-y-1 motion-safe:hover:border-brand motion-safe:hover:shadow-[0_0_24px_color-mix(in_srgb,var(--brand)_45%,transparent)]"
         >
           <ChevronDown className="scroll-cue size-6" aria-hidden />
           <span className="sr-only">Descendre vers Images / Affiches</span>
@@ -142,7 +142,7 @@ function FlowField({ paths, className }: { paths: LinePath[]; className: string 
         <path
           key={index}
           d={line.d}
-          stroke={line.core > 0.55 ? "#2078CF" : "#0E4EB2"}
+          stroke={line.core > 0.55 ? "var(--brand)" : "var(--brand-deep)"}
           strokeOpacity={line.opacity}
           strokeWidth={line.core > 0.72 ? 1.05 : 0.7}
           strokeLinecap="round"

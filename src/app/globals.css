@@ -8,6 +8,8 @@
     --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
     --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    --font-display-syne: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+    --font-display-space: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
     --color-brand: var(--brand);
     --color-brand-foreground: var(--brand-foreground);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -144,32 +146,82 @@
     }
 }
 
+/* Accent signature — change --brand / --brand-deep to retint the public site */
 .studio {
-  --background: #000521;
-  --foreground: #ffffff;
-  --card: #011F65;
-  --card-foreground: #ffffff;
-  --popover: #011F65;
-  --popover-foreground: #ffffff;
-  --primary: #2078CF;
-  --primary-foreground: #ffffff;
   --brand: #2078CF;
+  --brand-deep: #0E4EB2;
+  --brand-navy: #011F65;
+  --brand-ink: #020C47;
+  --brand-night: #000521;
   --brand-foreground: #ffffff;
-  --secondary: #020C47;
-  --secondary-foreground: #ffffff;
-  --muted: #020C47;
-  --muted-foreground: #b7c4de;
-  --accent: #0E4EB2;
+
+  /* Light theme (default when html is not .dark) */
+  --background: #f3f6fb;
+  --foreground: #020c47;
+  --card: #ffffff;
+  --card-foreground: #020c47;
+  --popover: #ffffff;
+  --popover-foreground: #020c47;
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: #e7eef8;
+  --secondary-foreground: #011f65;
+  --muted: #e7eef8;
+  --muted-foreground: #4a5d7c;
+  --accent: var(--brand-deep);
   --accent-foreground: #ffffff;
-  --border: color-mix(in srgb, #2078CF 32%, transparent);
-  --input: color-mix(in srgb, #2078CF 28%, transparent);
-  --ring: #2078CF;
-  background: #000521;
-  color: #ffffff;
+  --border: color-mix(in srgb, var(--brand) 24%, transparent);
+  --input: color-mix(in srgb, var(--brand) 22%, transparent);
+  --ring: var(--brand);
+  --type-color: var(--foreground);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html.dark .studio {
+  --background: var(--brand-night);
+  --foreground: #ffffff;
+  --card: var(--brand-navy);
+  --card-foreground: #ffffff;
+  --popover: var(--brand-navy);
+  --popover-foreground: #ffffff;
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: var(--brand-ink);
+  --secondary-foreground: #ffffff;
+  --muted: var(--brand-ink);
+  --muted-foreground: #b7c4de;
+  --accent: var(--brand-deep);
+  --accent-foreground: #ffffff;
+  --border: color-mix(in srgb, var(--brand) 32%, transparent);
+  --input: color-mix(in srgb, var(--brand) 28%, transparent);
+  --ring: var(--brand);
+  --type-color: #ffffff;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 .studio .bg-primary:hover {
-  background: #0E4EB2;
+  background: var(--brand-deep);
+}
+
+.font-display-syne {
+  font-family: var(--font-display-syne);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.font-display-space {
+  font-family: var(--font-display-space);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -205,7 +257,7 @@
 }
 
 .typewriter-char {
-  color: var(--type-color, #fff);
+  color: var(--type-color, var(--foreground));
 }
 
 .typewriter-caret {
@@ -224,8 +276,8 @@
   width: 0.045em;
   min-width: 3px;
   height: 0.72em;
-  background: #2078CF;
-  box-shadow: 0 0 10px #2078CF;
+  background: var(--brand);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--brand) 70%, transparent);
   opacity: 0;
 }
 
@@ -235,7 +287,7 @@
     position: fixed;
     inset: 0;
     z-index: 70;
-    background: #000521;
+    background: var(--background);
     pointer-events: none;
     animation: page-wash 0.8s ease forwards;
   }
@@ -373,7 +425,7 @@
 }
 
 @keyframes type-on {
-  to { color: var(--type-color, #fff); }
+  to { color: var(--type-color, var(--foreground)); }
 }
 
 @keyframes caret-tick {
@@ -383,8 +435,8 @@
 
 @keyframes type-finish {
   0% { text-shadow: 0 0 0 transparent; }
-  45% { text-shadow: 0 0 26px rgba(32, 120, 207, 0.55); }
-  100% { text-shadow: 0 0 12px rgba(32, 120, 207, 0.2); }
+  45% { text-shadow: 0 0 26px color-mix(in srgb, var(--brand) 55%, transparent); }
+  100% { text-shadow: 0 0 12px color-mix(in srgb, var(--brand) 20%, transparent); }
 }
 
 @keyframes lightbox-in {

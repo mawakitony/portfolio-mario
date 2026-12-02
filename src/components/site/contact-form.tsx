@@ -46,7 +46,7 @@ export function ContactForm() {
           required
           rows={6}
           maxLength={5000}
-          className="rounded-lg border border-input bg-transparent px-3 py-3 text-sm outline-none transition-colors focus-visible:border-[#2078CF] focus-visible:ring-3 focus-visible:ring-[#2078CF]/40"
+          className="rounded-lg border border-input bg-transparent px-3 py-3 text-sm outline-none transition-colors focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/40"
         />
       </div>
       </MotionReveal>
@@ -91,7 +91,7 @@ function Field({
         autoComplete={autoComplete}
         required={required}
         maxLength={maxLength}
-        className="h-11 rounded-lg border border-input bg-transparent px-3 text-sm outline-none transition-colors focus-visible:border-[#2078CF] focus-visible:ring-3 focus-visible:ring-[#2078CF]/40"
+        className="h-11 rounded-lg border border-input bg-transparent px-3 text-sm outline-none transition-colors focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/40"
       />
     </div>
   );

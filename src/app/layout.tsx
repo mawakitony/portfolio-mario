@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, Space_Grotesk, Syne } from "next/font/google";
 import Script from "next/script";
+import { ThemeProvider } from "@/components/site/theme-provider";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,20 @@ const poppins = Poppins({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-poppins",
+  display: "swap",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -37,12 +52,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={cn("dark", poppins.variable, poppins.className)}>
+    <html
+      lang="fr"
+      suppressHydrationWarning
+      className={cn(poppins.variable, syne.variable, spaceGrotesk.variable, poppins.className)}
+    >
       <body>
         <Script id="js-flag" strategy="beforeInteractive">
           {"document.documentElement.classList.add('js')"}
         </Script>
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

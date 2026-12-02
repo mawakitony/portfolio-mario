@@ -111,7 +111,7 @@ function buildPlan(lines: TypewriterLine[], pause: number, caretHold: number): L
     cursor = end + (last ? 0 : pause);
     return {
       className: line.className,
-      color: line.color ?? "#ffffff",
+      color: line.color ?? "var(--type-color)",
       chars: timed,
       carets,
     };

@@ -25,12 +25,12 @@ export function SiteChrome() {
   return (
     <>
       <div className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5" aria-hidden>
-        <div className="h-full origin-left bg-[#2078CF]" style={{ transform: `scaleX(${progress})` }} />
+        <div className="h-full origin-left bg-brand" style={{ transform: `scaleX(${progress})` }} />
       </div>
       {showTop ? (
         <SectionLink
           id="accueil"
-          className="fixed right-4 bottom-4 z-40 grid size-11 place-items-center rounded-full bg-[#2078CF] text-white shadow-[0_0_18px_rgba(32,120,207,0.35)] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_0_24px_rgba(32,120,207,0.55)] md:right-6 md:bottom-6"
+          className="fixed right-4 bottom-4 z-40 grid size-11 place-items-center rounded-full bg-brand text-brand-foreground shadow-[0_0_18px_color-mix(in_srgb,var(--brand)_35%,transparent)] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_0_24px_color-mix(in_srgb,var(--brand)_55%,transparent)] md:right-6 md:bottom-6"
         >
           <ArrowUp className="size-5" aria-hidden />
           <span className="sr-only">Retour en haut</span>

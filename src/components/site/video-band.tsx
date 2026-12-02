@@ -96,7 +96,7 @@ export function VideoBand({
               animate="center"
               exit="exit"
               transition={{ duration: motionDuration, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-[1.75rem] border border-[#2078CF]/45 bg-[#011F65] p-3 shadow-[0_0_42px_rgba(32,120,207,0.28)] md:p-4"
+              className="rounded-[1.75rem] border border-brand/45 bg-card p-3 shadow-[0_0_42px_color-mix(in_srgb,var(--brand)_28%,transparent)] md:p-4"
             >
               <div className="overflow-hidden rounded-2xl">
                 {playingId === current.media.id ? (
@@ -234,7 +234,7 @@ function ArrowButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid size-10 place-items-center rounded-full border border-[#2078CF]/40 bg-black/75 text-white transition-transform duration-200 motion-safe:hover:scale-110 motion-safe:active:scale-95"
+      className="grid size-10 place-items-center rounded-full border border-brand/40 bg-background/80 text-foreground transition-transform duration-200 motion-safe:hover:scale-110 motion-safe:active:scale-95"
     >
       {children}
     </button>

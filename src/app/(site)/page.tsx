@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/site/contact-form";
+import { FontPreview } from "@/components/site/font-preview";
 import { Hero } from "@/components/site/hero";
 import { ImageBoard } from "@/components/site/image-board";
 import { motionPresets } from "@/components/site/motion/config";
@@ -53,6 +54,8 @@ async function HomeContent() {
         promise={site.promise}
         publishedCount={images.length + videos.length}
       />
+
+      <FontPreview />
 
       <section id="images" className="scroll-mt-24 border-t border-border">
         <span id="realisations" className="block scroll-mt-24" />
@@ -118,7 +121,7 @@ async function HomeContent() {
         </div>
       </section>
 
-      <section id="apropos" className="scroll-mt-24 border-t border-[#2078CF]/20">
+      <section id="apropos" className="scroll-mt-24 border-t border-border">
         <div className="mx-auto w-full max-w-7xl px-6 py-24 md:px-10">
           <div className="grid gap-14 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start">
             <ParallaxMedia>
@@ -132,32 +135,32 @@ async function HomeContent() {
                     className="aspect-[4/5] w-full object-cover"
                   />
                 ) : (
-                  <div className="flex aspect-[4/5] items-end border border-[#2078CF]/30 bg-gradient-to-br from-[#011F65] to-[#020C47] p-8">
-                    <p className="font-display text-5xl text-white">{site.director}</p>
+                  <div className="flex aspect-[4/5] items-end border border-brand/30 bg-gradient-to-br from-secondary to-background p-8">
+                    <p className="font-display text-5xl text-foreground">{site.director}</p>
                   </div>
                 )}
               </MotionReveal>
             </ParallaxMedia>
             <div>
               <RevealOnScroll motion={motionPresets.fade}>
-                <p className="text-xs font-medium tracking-[0.22em] text-[#2078CF] uppercase">{site.role}</p>
+                <p className="text-xs font-medium tracking-[0.22em] text-brand uppercase">{site.role}</p>
               </RevealOnScroll>
               <RevealOnScroll motion={{ ...motionPresets.rise, delay: 60 }}>
-                <h2 className="mt-4 max-w-3xl font-display text-5xl text-white md:text-7xl">{site.director}</h2>
+                <h2 className="mt-4 max-w-3xl font-display text-5xl text-foreground md:text-7xl">{site.director}</h2>
               </RevealOnScroll>
               <RevealOnScroll motion={{ ...motionPresets.fade, delay: 100 }}>
-                <p className="mt-4 text-sm font-medium text-[#b7c4de]">{site.legalName}</p>
+                <p className="mt-4 text-sm font-medium text-muted-foreground">{site.legalName}</p>
               </RevealOnScroll>
               <div className="mt-8 grid max-w-2xl gap-6">
                 {readingParagraphs(site.about).map((paragraph, index) => (
                   <RevealOnScroll key={paragraph} motion={{ ...motionPresets.fade, delay: index * 70 }}>
-                    <p className="text-base leading-8 text-[#d5deef] md:text-lg">{paragraph}</p>
+                    <p className="text-base leading-8 text-muted-foreground md:text-lg">{paragraph}</p>
                   </RevealOnScroll>
                 ))}
               </div>
               <RevealOnScroll motion={{ ...motionPresets.rise, delay: 80 }}>
-                <blockquote className="mt-10 max-w-3xl border-l-2 border-[#2078CF] pl-6">
-                  <p className="font-display text-3xl leading-[1.15] text-balance text-white md:text-5xl">{site.promise}</p>
+                <blockquote className="mt-10 max-w-3xl border-l-2 border-brand pl-6">
+                  <p className="font-display text-3xl leading-[1.15] text-balance text-foreground md:text-5xl">{site.promise}</p>
                 </blockquote>
               </RevealOnScroll>
             </div>

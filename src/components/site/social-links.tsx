@@ -54,7 +54,7 @@ export function SocialLinks({
             target="_blank"
             rel="noreferrer"
             aria-label={item.label}
-            className="grid size-10 place-items-center rounded-full border border-[#2078CF]/35 text-white transition-transform duration-200 hover:border-[#2078CF] hover:bg-[#2078CF] hover:text-white motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
+            className="grid size-10 place-items-center rounded-full border border-brand/35 text-foreground transition-transform duration-200 hover:border-brand hover:bg-brand hover:text-brand-foreground motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105"
           >
             {icons[item.label] ?? <span className="text-xs">{item.label.slice(0, 1)}</span>}
           </a>
