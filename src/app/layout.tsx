@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Syne } from "next/font/google";
+import { Poppins } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import "./globals.css";
@@ -7,15 +7,8 @@ import { cn } from "@/lib/utils";
 
 const poppins = Poppins({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "700", "800"],
   variable: "--font-poppins",
-  display: "swap",
-});
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-syne",
   display: "swap",
 });
 
@@ -45,11 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="fr"
-      suppressHydrationWarning
-      className={cn(poppins.variable, syne.variable, poppins.className)}
-    >
+    <html lang="fr" suppressHydrationWarning className={cn(poppins.variable, poppins.className)}>
       <body>
         <Script id="js-flag" strategy="beforeInteractive">
           {"document.documentElement.classList.add('js')"}

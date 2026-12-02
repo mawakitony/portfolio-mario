@@ -5,8 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
-    --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
     --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
     --color-brand: var(--brand);
     --color-brand-foreground: var(--brand-foreground);
@@ -130,8 +129,10 @@
     font-weight: 400;
   }
 
-  .font-display {
-    font-family: var(--font-display);
+  h1,
+  h2,
+  h3,
+  h4 {
     font-weight: 800;
     letter-spacing: -0.04em;
   }

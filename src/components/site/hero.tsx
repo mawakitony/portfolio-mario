@@ -86,14 +86,14 @@ export function Hero({
                   duration: 1400,
                   color: "var(--type-color)",
                   className:
-                    "font-display block max-w-full text-[clamp(1.55rem,min(9vw,calc((100vw-3rem)/10.6)),8.5rem)] leading-[0.9] tracking-[-0.055em] text-foreground uppercase whitespace-nowrap",
+                    "block max-w-full overflow-hidden font-extrabold text-[clamp(1.45rem,min(8.4vw,calc((100vw-3rem)/12.2)),8.5rem)] leading-[0.92] tracking-[-0.07em] text-foreground uppercase whitespace-nowrap",
                 },
                 {
                   text: signature,
                   duration: 1600,
                   color: "color-mix(in srgb, var(--type-color) 90%, transparent)",
                   className:
-                    "mt-3 block max-w-full text-[clamp(1.2rem,4vw,3.25rem)] leading-tight font-semibold tracking-[-0.03em] text-foreground/90",
+                    "mt-3 block max-w-full font-bold text-[clamp(1.15rem,min(3.8vw,calc((100vw-3rem)/18)),3.25rem)] leading-tight tracking-[-0.035em] text-balance text-foreground/90",
                 },
               ]}
             />
@@ -112,7 +112,7 @@ export function Hero({
             <MagneticButton>
               <SectionLink
                 id="images"
-                className="inline-flex rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-300 hover:bg-accent motion-safe:hover:scale-[1.03]"
+                className="inline-flex rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:bg-accent motion-safe:hover:scale-[1.03]"
               >
                 {t("explore")}
               </SectionLink>

@@ -19,7 +19,7 @@ export default async function AdminHomePage() {
       <header className="grid gap-6 rounded-2xl border border-border bg-card p-6 shadow-[0_18px_50px_-36px_rgba(0,0,0,0.8)] md:p-8">
         <div>
           <p className="text-xs tracking-[0.22em] text-brand uppercase">MARDIGITAL</p>
-          <h1 className="mt-3 font-display text-5xl tracking-tight md:text-6xl">Bonjour Mario</h1>
+          <h1 className="mt-3 font-extrabold tracking-tight text-5xl tracking-tight md:text-6xl">Bonjour Mario</h1>
           <p className="mt-3 max-w-xl text-sm text-muted-foreground">
             Voici votre espace de création MARDIGITAL.
           </p>
@@ -39,7 +39,7 @@ export default async function AdminHomePage() {
               <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">{label}</p>
               <Icon className="size-4 text-brand" aria-hidden />
             </div>
-            <p className="mt-4 font-display text-5xl">{value === null ? "—" : value}</p>
+            <p className="mt-4 font-extrabold tracking-tight text-5xl">{value === null ? "—" : value}</p>
             {value === null ? <p className="mt-2 text-xs text-destructive">Indicateur indisponible</p> : null}
           </article>
         ))}
@@ -53,7 +53,7 @@ export default async function AdminHomePage() {
       </section>
 
       <section>
-        <h2 className="font-display text-4xl">Mes publications</h2>
+        <h2 className="font-extrabold tracking-tight text-4xl">Mes publications</h2>
         {dashboard.projects === null ? (
           <p className="mt-4 text-sm text-destructive">La liste est indisponible.</p>
         ) : dashboard.projects.length === 0 ? (

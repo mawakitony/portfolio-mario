@@ -133,7 +133,7 @@ export function MediaManager({
         }}
       >
         <UploadCloud className="mx-auto size-8 text-brand" aria-hidden />
-        <p className="mt-4 font-display text-3xl">Ajouter des images ou des vidéos</p>
+        <p className="mt-4 font-extrabold tracking-tight text-3xl">Ajouter des images ou des vidéos</p>
         <p className="mt-2 text-sm text-muted-foreground">
           Images jusqu&apos;à 10 Mo. Vidéos MP4 ou WebM jusqu&apos;à 100 Mo. Si l&apos;envoi s&apos;interrompt,
           choisis à nouveau le même fichier : il reprend là où il s&apos;est arrêté. Une vidéo trop lourde

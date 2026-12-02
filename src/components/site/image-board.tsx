@@ -150,7 +150,7 @@ export function ImageBoard({
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="absolute inset-x-0 bottom-0 translate-y-1 p-5 transition duration-300 motion-safe:group-hover:translate-y-0">
-                      <span className="block text-lg font-semibold text-white drop-shadow-sm">{card.title}</span>
+                      <span className="block text-lg font-medium text-white drop-shadow-sm">{card.title}</span>
                       {card.excerpt ? (
                         <span className="mt-1 line-clamp-2 block text-sm text-white/90">{card.excerpt}</span>
                       ) : null}
@@ -176,7 +176,7 @@ export function ImageBoard({
         <div className="mt-10 flex justify-center">
           <Link
             href="/galerie"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-300 motion-safe:hover:scale-[1.03]"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 motion-safe:hover:scale-[1.03]"
           >
             {t("seeMore")}
             <ArrowRight className="size-4" aria-hidden />
@@ -243,7 +243,7 @@ export function ImageBoard({
                 </div>
                 <div className="mt-4 flex w-full max-w-3xl flex-wrap items-end justify-between gap-4 text-white">
                   <div>
-                    <p className="text-lg font-semibold">{open.title}</p>
+                    <p className="text-lg font-medium">{open.title}</p>
                     {open.excerpt ? <p className="mt-1 max-w-xl text-sm text-white/70">{open.excerpt}</p> : null}
                     <Link href={`/portfolio/${open.slug}`} className="nav-link mt-2 inline-block text-sm font-medium text-white/80">
                       {open.slug}
@@ -281,7 +281,7 @@ function FilterChip({
       aria-selected={active}
       onClick={onClick}
       className={cn(
-        "rounded-full border px-3 py-1.5 text-xs font-semibold tracking-[0.14em] uppercase transition",
+        "rounded-full border px-3 py-1.5 text-xs font-medium tracking-[0.14em] uppercase transition",
         active ? "border-brand bg-brand text-brand-foreground" : "border-border text-muted-foreground hover:text-foreground",
       )}
     >
@@ -293,7 +293,7 @@ function FilterChip({
 function Empty({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-2xl border border-border bg-card px-6 py-10 text-center">
-      <p className="font-display text-2xl">{title}</p>
+      <p className="font-extrabold tracking-tight text-2xl">{title}</p>
       {body ? <p className="mt-2 text-sm text-muted-foreground">{body}</p> : null}
     </div>
   );

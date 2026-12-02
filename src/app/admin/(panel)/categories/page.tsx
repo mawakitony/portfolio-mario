@@ -45,7 +45,7 @@ export default async function CategoriesPage({
                   {categories.map((category) => (
                     <li key={category.id} className="grid gap-4 border border-border p-4">
                       <div className="flex items-center justify-between gap-4">
-                        <p className="font-display text-3xl">{category.name}</p>
+                        <p className="font-extrabold tracking-tight text-3xl">{category.name}</p>
                         <label className="grid gap-1 text-xs">
                           Ordre
                           <input

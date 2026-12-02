@@ -254,7 +254,7 @@ function TypeButton({
       onClick={onClick}
       className={
         current
-          ? "rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+          ? "rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
           : "rounded-full border border-border px-4 py-2 text-sm font-medium"
       }
     >

@@ -14,7 +14,7 @@ export async function SiteFooter({ site }: { site: SiteContent }) {
       <div className="pointer-events-none absolute inset-x-0 -top-16 h-16 bg-gradient-to-b from-transparent to-secondary" aria-hidden />
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-20 md:grid-cols-[1.4fr_1fr_1fr] md:px-10">
         <MotionReveal variant="fadeScale">
-          <p className="font-display text-5xl tracking-tight text-foreground">{site.name}</p>
+          <p className="font-extrabold tracking-tight text-5xl tracking-tight text-foreground">{site.name}</p>
           <p className="mt-2 text-sm font-medium tracking-[0.18em] text-brand uppercase">{site.signature}</p>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">
             {t("footer.creativeDirection", { legalName: site.legalName, director: site.director })}

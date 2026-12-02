@@ -109,7 +109,7 @@ export default async function ProjectsPage({
                 </div>
                 <div className="grid gap-3 p-4">
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="font-display text-3xl leading-none">{project.title}</h2>
+                    <h2 className="font-extrabold tracking-tight text-3xl leading-none">{project.title}</h2>
                     <StatusBadge status={project.status} />
                   </div>
                   <p className="text-sm text-muted-foreground">

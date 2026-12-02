@@ -125,7 +125,7 @@ function ProjectTile({
             />
           ) : (
             <span className="flex h-full items-end bg-[radial-gradient(circle_at_top,oklch(0.28_0.04_75),oklch(0.12_0.01_75))] p-6">
-              <span className="font-display text-4xl">{project.title}</span>
+              <span className="font-extrabold tracking-tight text-4xl">{project.title}</span>
             </span>
           )}
           {hasVideo ? (
@@ -136,7 +136,7 @@ function ProjectTile({
           ) : null}
         </span>
         <span className="mt-4 flex items-start justify-between gap-4">
-          <span className="font-display text-3xl">{project.title}</span>
+          <span className="font-extrabold tracking-tight text-3xl">{project.title}</span>
           {project.year ? <span className="pt-2 text-xs text-muted-foreground">{project.year}</span> : null}
         </span>
         {categories ? <span className="mt-2 block text-sm text-muted-foreground">{categories}</span> : null}
@@ -182,7 +182,7 @@ function ProjectSheet({ project, onClose }: { project: PublicProject; onClose: (
             <span className="sr-only">Fermer</span>
           </button>
         </div>
-        <h2 id="project-sheet-title" className="mt-6 font-display text-5xl md:text-7xl">
+        <h2 id="project-sheet-title" className="mt-6 font-extrabold tracking-tight text-5xl md:text-7xl">
           {project.title}
         </h2>
         <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted-foreground">
@@ -287,7 +287,7 @@ function FilterButton({
 function Empty({ title, body }: { title: string; body: string }) {
   return (
     <div className="border border-dashed border-white/15 px-6 py-16">
-      <p className="font-display text-3xl">{title}</p>
+      <p className="font-extrabold tracking-tight text-3xl">{title}</p>
       <p className="mt-3 max-w-lg text-sm text-muted-foreground">{body}</p>
     </div>
   );

@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         <p className="text-xs tracking-[0.22em] text-muted-foreground uppercase">
           {project.categories.map((category) => category.name).join(" · ") || "Projet"}
         </p>
-        <h1 className="mt-4 max-w-5xl font-display text-6xl tracking-tight md:text-8xl">{project.title}</h1>
+        <h1 className="mt-4 max-w-5xl font-extrabold tracking-tight text-6xl tracking-tight md:text-8xl">{project.title}</h1>
         {project.excerpt ? (
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{project.excerpt}</p>
         ) : null}
@@ -141,7 +141,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
 
       {videos.length > 0 ? (
         <section className="mx-auto grid w-full max-w-7xl gap-8 px-6 pb-16 md:px-10">
-          <h2 className="font-display text-4xl">Images en mouvement</h2>
+          <h2 className="font-extrabold tracking-tight text-4xl">Images en mouvement</h2>
           {videos.map((media) => (
             <VideoEmbed key={media.id} media={media} project={project} />
           ))}
@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
       {similar.length > 0 ? (
         <section className="border-t border-border">
           <div className="mx-auto w-full max-w-7xl px-6 py-16 md:px-10">
-            <h2 className="font-display text-4xl">Projets proches</h2>
+            <h2 className="font-extrabold tracking-tight text-4xl">Projets proches</h2>
             <div className="mt-10 grid gap-10 md:grid-cols-12">
               {similar.map((item) => (
                 <ProjectCard key={item.id} project={item} />
@@ -169,7 +169,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         {next ? (
           <Link href={`/portfolio/${next.slug}`} className="text-right">
             <span className="block text-xs tracking-[0.18em] text-muted-foreground uppercase">Projet suivant</span>
-            <span className="mt-1 block font-display text-3xl">{next.title}</span>
+            <span className="mt-1 block font-extrabold tracking-tight text-3xl">{next.title}</span>
           </Link>
         ) : null}
       </div>

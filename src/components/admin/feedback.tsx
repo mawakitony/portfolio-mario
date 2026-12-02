@@ -83,7 +83,7 @@ export function PageIntro({
   return (
     <header className="max-w-3xl">
       <p className="text-xs tracking-[0.22em] text-muted-foreground uppercase">{eyebrow}</p>
-      <h1 className="mt-3 font-display text-5xl tracking-tight md:text-6xl">{title}</h1>
+      <h1 className="mt-3 font-extrabold tracking-tight text-5xl tracking-tight md:text-6xl">{title}</h1>
       {body ? <p className="mt-4 text-sm text-muted-foreground">{body}</p> : null}
     </header>
   );
@@ -118,7 +118,7 @@ export function StatusBadge({ status }: { status: "draft" | "published" | "new" 
 export function EmptyState({ title, body }: { title: string; body: string }) {
   return (
     <div className="border border-dashed border-border px-6 py-12">
-      <p className="font-display text-3xl">{title}</p>
+      <p className="font-extrabold tracking-tight text-3xl">{title}</p>
       <p className="mt-3 max-w-xl text-sm text-muted-foreground">{body}</p>
     </div>
   );

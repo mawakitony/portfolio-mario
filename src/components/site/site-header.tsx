@@ -98,7 +98,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
         <SectionLink
           id="accueil"
           onNavigate={closeMenu}
-          className="min-w-0 truncate text-sm font-semibold tracking-[0.18em] text-foreground uppercase"
+          className="min-w-0 truncate text-sm font-medium tracking-[0.18em] text-foreground uppercase"
         >
           {logoUrl ? (
             <Image src={logoUrl} alt={name} width={160} height={48} className="h-8 w-auto max-w-[9.5rem] object-contain object-left" />
@@ -125,7 +125,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
           <ThemeToggle />
           <SectionLink
             id="contact"
-            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+            className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
           >
             {t("collaborate")}
           </SectionLink>
@@ -158,7 +158,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
                   id={section}
                   onNavigate={closeMenu}
                   current={onHome && active === section}
-                  className="block py-4 font-display text-[1.75rem] leading-none break-words text-foreground"
+                  className="block py-4 font-extrabold tracking-tight text-[1.75rem] leading-none break-words text-foreground"
                 >
                   {t(siteSectionMessageKeys[section])}
                 </SectionLink>

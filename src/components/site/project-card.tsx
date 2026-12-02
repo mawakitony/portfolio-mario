@@ -30,7 +30,7 @@ export function ProjectCard({
             />
           ) : (
             <div className="flex h-full items-end p-6">
-              <p className="font-display text-4xl">{project.title}</p>
+              <p className="font-extrabold tracking-tight text-4xl">{project.title}</p>
             </div>
           )}
           {hasVideo ? (
@@ -41,7 +41,7 @@ export function ProjectCard({
           ) : null}
         </div>
         <div className="mt-4 flex items-start justify-between gap-4">
-          <h3 className="font-display text-3xl tracking-tight">{project.title}</h3>
+          <h3 className="font-extrabold tracking-tight text-3xl tracking-tight">{project.title}</h3>
           {meta ? <p className="pt-2 text-right text-xs text-muted-foreground">{meta}</p> : null}
         </div>
         {project.excerpt ? (

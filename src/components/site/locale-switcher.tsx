@@ -19,7 +19,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
     <div
       role="group"
       aria-label="Language"
-      className={cn("inline-flex items-center gap-1 rounded-full border border-border bg-card/80 p-1 text-xs font-semibold", className)}
+      className={cn("inline-flex items-center gap-1 rounded-full border border-border bg-card/80 p-1 text-xs font-medium", className)}
     >
       {routing.locales.map((code) => (
         <button

@@ -120,8 +120,8 @@ export function VideoBand({
           </AnimatePresence>
           <div key={current.media.id} className="video-fade mt-6 flex flex-wrap items-center justify-center gap-3">
             <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">
-              <span className="font-semibold">{current.project.title}</span>
-              {current.project.year ? <span className="font-semibold text-brand">{current.project.year}</span> : null}
+              <span className="font-medium">{current.project.title}</span>
+              {current.project.year ? <span className="font-medium text-brand">{current.project.year}</span> : null}
               {current.project.clientName ? <span className="text-muted-foreground">{current.project.clientName}</span> : null}
             </p>
             <LikeButton projectId={current.project.id} count={state?.count ?? current.project.likeCount} liked={state?.liked ?? false} />
@@ -244,7 +244,7 @@ function ArrowButton({
 function Empty({ title, body }: { title: string; body: string }) {
   return (
     <div className="mx-auto max-w-xl border border-dashed border-white/15 px-6 py-16 text-center">
-      <p className="font-display text-3xl">{title}</p>
+      <p className="font-extrabold tracking-tight text-3xl">{title}</p>
       <p className="mt-3 text-sm text-muted-foreground">{body}</p>
     </div>
   );

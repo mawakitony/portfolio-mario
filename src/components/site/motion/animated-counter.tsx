@@ -37,7 +37,7 @@ export function AnimatedCounter({
 
   return (
     <p ref={ref} className="text-sm font-medium text-muted-foreground">
-      <span className="font-display text-3xl text-brand">{display}</span>
+      <span className="font-extrabold tracking-tight text-3xl text-brand">{display}</span>
       <span className="ml-3">{label}</span>
     </p>
   );

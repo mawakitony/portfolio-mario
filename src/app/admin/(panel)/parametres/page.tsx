@@ -29,7 +29,7 @@ export default async function SettingsPage({
         </p>
       ) : null}
       <ActionForm action={saveSettingsAction}>
-        <h2 className="font-display text-4xl">Identité de l&apos;agence</h2>
+        <h2 className="font-extrabold tracking-tight text-4xl">Identité de l&apos;agence</h2>
         <Field label="Nom">
           <input name="name" required defaultValue={settings.name} className={controlClass} />
         </Field>
@@ -47,14 +47,14 @@ export default async function SettingsPage({
             <input name="role" required defaultValue={settings.role} className={controlClass} />
           </Field>
         </div>
-        <h2 className="font-display text-4xl">Présentation</h2>
+        <h2 className="font-extrabold tracking-tight text-4xl">Présentation</h2>
         <Field label="Promesse">
           <textarea name="promise" required defaultValue={settings.promise} className={areaClass} />
         </Field>
         <Field label="Présentation" hint="Sépare les paragraphes par une ligne vide.">
           <textarea name="about" required defaultValue={settings.about} className={areaClass} />
         </Field>
-        <h2 className="font-display text-4xl">Coordonnées</h2>
+        <h2 className="font-extrabold tracking-tight text-4xl">Coordonnées</h2>
         <Field label="E-mail">
           <input name="email" type="email" required defaultValue={settings.email} className={controlClass} />
         </Field>
@@ -64,13 +64,13 @@ export default async function SettingsPage({
         <Field label="Localisation">
           <input name="location" required defaultValue={settings.location} className={controlClass} />
         </Field>
-        <h2 className="font-display text-4xl">Réseaux sociaux</h2>
+        <h2 className="font-extrabold tracking-tight text-4xl">Réseaux sociaux</h2>
         {(["instagram", "facebook", "tiktok", "linkedin", "behance", "youtube"] as const).map((name) => (
           <Field key={name} label={name}>
             <input name={name} defaultValue={settings[name]} placeholder="https://" className={controlClass} />
           </Field>
         ))}
-        <h2 className="font-display text-4xl">Référencement avancé</h2>
+        <h2 className="font-extrabold tracking-tight text-4xl">Référencement avancé</h2>
         <Field label="Titre SEO">
           <input name="seoTitle" maxLength={70} defaultValue={settings.seoTitle} className={controlClass} />
         </Field>
@@ -81,7 +81,7 @@ export default async function SettingsPage({
       </ActionForm>
 
       <section className="grid gap-4">
-        <h2 className="font-display text-4xl">Logo et portrait</h2>
+        <h2 className="font-extrabold tracking-tight text-4xl">Logo et portrait</h2>
         <div className="grid gap-4 md:grid-cols-2">
         <BrandingControl kind="logo" label="Logo" url={settings.logoUrl} />
         <BrandingControl kind="portrait" label="Portrait" url={settings.portraitUrl} />
@@ -89,7 +89,7 @@ export default async function SettingsPage({
       </section>
 
       <section id="services" className="grid gap-6">
-        <h2 className="font-display text-4xl">Services</h2>
+        <h2 className="font-extrabold tracking-tight text-4xl">Services</h2>
         <p className="text-sm text-muted-foreground">
           Dès qu&apos;un service est publié, il remplace la liste statique du site. Laisse-les en brouillon tant que la liste n&apos;est pas complète.
         </p>
@@ -146,7 +146,7 @@ export default async function SettingsPage({
           ))
         )}
         <ActionForm action={saveServiceAction}>
-          <h3 className="font-display text-3xl">Nouveau service</h3>
+          <h3 className="font-extrabold tracking-tight text-3xl">Nouveau service</h3>
           <SlugFields />
           <Field label="Résumé">
             <textarea name="summary" className={areaClass} />

@@ -54,7 +54,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ id: st
       <p className="text-xs tracking-[0.18em] text-brand uppercase">
         Prévisualisation {project.status === "published" ? "publique" : "privée"}
       </p>
-      <h1 className="font-display text-6xl tracking-tight">{project.title}</h1>
+      <h1 className="font-extrabold tracking-tight text-6xl tracking-tight">{project.title}</h1>
       {project.excerpt ? <p className="text-lg text-muted-foreground">{project.excerpt}</p> : null}
       <dl className="grid gap-3 text-sm">
         <div>Client : {project.client_name || "—"}</div>

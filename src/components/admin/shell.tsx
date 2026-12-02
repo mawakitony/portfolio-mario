@@ -80,7 +80,7 @@ export function AdminShell({
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
             {open ? "Fermer" : "Menu"}
           </button>
-          <p className="hidden font-display text-2xl md:block">Espace de création</p>
+          <p className="hidden font-extrabold tracking-tight text-2xl md:block">Espace de création</p>
           <div className="flex items-center gap-3">
             <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
               <ExternalLink className="size-4" />
@@ -115,11 +115,11 @@ function SidebarBody({
       <div>
         <div className={cn("flex items-center", collapsed ? "justify-center" : "justify-between px-2")}>
           {collapsed ? (
-            <p className="font-display text-2xl text-brand">M</p>
+            <p className="font-extrabold tracking-tight text-2xl text-brand">M</p>
           ) : (
             <div>
               <p className="text-[0.68rem] tracking-[0.22em] text-brand uppercase">MARDIGITAL</p>
-              <p className="font-display text-3xl leading-none">Agence</p>
+              <p className="font-extrabold tracking-tight text-3xl leading-none">Agence</p>
             </div>
           )}
         </div>

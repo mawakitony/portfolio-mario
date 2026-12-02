@@ -51,7 +51,7 @@ export default async function MessagesPage({
             >
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Link href={`/admin/messages/${message.id}`} className="font-display text-3xl hover:text-brand">
+                  <Link href={`/admin/messages/${message.id}`} className="font-extrabold tracking-tight text-3xl hover:text-brand">
                     {message.name}
                   </Link>
                   <StatusBadge status={message.status} />

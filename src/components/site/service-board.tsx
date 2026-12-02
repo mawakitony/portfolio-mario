@@ -49,7 +49,7 @@ export function ExpertiseStrip({ services }: { services: ServiceItem[] }) {
                     <span className="text-xs font-medium">{String(index + 1).padStart(2, "0")}</span>
                     <Icon className="size-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-6" aria-hidden />
                   </span>
-                  <span className="text-sm font-semibold text-foreground">{service.title}</span>
+                  <span className="text-sm font-medium text-foreground">{service.title}</span>
                 </article>
               </RevealOnScroll>
             </li>
@@ -86,7 +86,7 @@ export function ServiceBoard({ services }: { services: ServiceItem[] }) {
                       <Icon className="size-5 text-brand motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:rotate-6" aria-hidden />
                     </span>
                     <span className="relative">
-                      <span className="block font-display text-3xl text-foreground">{service.title}</span>
+                      <span className="block font-extrabold tracking-tight text-3xl text-foreground">{service.title}</span>
                       {service.summary ? <span className="mt-3 block text-sm text-muted-foreground">{service.summary}</span> : null}
                     </span>
                   </article>
@@ -111,7 +111,7 @@ export function ServiceBoard({ services }: { services: ServiceItem[] }) {
               >
                 <span className="flex items-center gap-3">
                   <span className="text-xs font-medium text-brand">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="font-display text-2xl text-foreground">{service.title}</span>
+                  <span className="font-extrabold tracking-tight text-2xl text-foreground">{service.title}</span>
                 </span>
                 <ChevronDown className={cn("size-4 text-muted-foreground transition", expanded && "rotate-180")} aria-hidden />
               </button>

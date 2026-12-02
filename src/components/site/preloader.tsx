@@ -57,7 +57,7 @@ export function Preloader({ brand = "MARDIGITAL" }: { brand?: string }) {
       aria-hidden
     >
       <div className="grid gap-6 text-center">
-        <p className="font-display text-4xl tracking-tight md:text-6xl">{brand}</p>
+        <p className="font-extrabold tracking-tight text-4xl tracking-tight md:text-6xl">{brand}</p>
         <div className="mx-auto h-px w-40 overflow-hidden bg-border">
           <div className="h-full bg-brand transition-[width] duration-100" style={{ width: `${progress}%` }} />
         </div>

@@ -38,7 +38,7 @@ async function GalleryContent() {
   return (
     <main className="mx-auto w-full max-w-7xl px-6 py-16 md:px-10">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="font-display text-5xl md:text-6xl">{t("sections.imagesTitle")}</h1>
+        <h1 className="font-extrabold tracking-tight text-5xl md:text-6xl">{t("sections.imagesTitle")}</h1>
         <p className="mt-4 text-muted-foreground">{t("sections.imagesLead")}</p>
       </div>
       <div className="mt-12">

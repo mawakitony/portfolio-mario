@@ -100,7 +100,7 @@ export default async function EditProjectPage({
       {step === "3" ? (
         <section className="grid max-w-3xl gap-6">
           <article className="grid gap-3 border border-border p-5">
-            <h2 className="font-display text-3xl">Aperçu</h2>
+            <h2 className="font-extrabold tracking-tight text-3xl">Aperçu</h2>
             <p className="text-sm text-muted-foreground">
               {project.client_name ? `Client : ${project.client_name}. ` : ""}
               {media === null

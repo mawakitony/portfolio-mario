@@ -14,7 +14,7 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <p role="status" className="font-display text-4xl">
+      <p role="status" className="font-extrabold tracking-tight text-4xl">
         {state.message ?? t("success")}
       </p>
     );
