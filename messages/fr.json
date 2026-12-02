@@ -42,7 +42,7 @@
     "imagesLead": "Images, affiches, cartes de visite et autres créations publiées.",
     "videosEyebrow": "03 / Image en mouvement",
     "videosTitle": "Vidéos",
-    "videosLead": "Les vidéos publiées. La lecture démarre uniquement au clic.",
+    "videosLead": "Clips, pubs, reportages et lives — nos dernières productions.",
     "servicesEyebrow": "Offre",
     "servicesTitle": "Services",
     "aboutContact": "Contact",
@@ -65,7 +65,9 @@
     "previous": "Vidéo précédente",
     "next": "Vidéo suivante",
     "play": "Lire {title}",
-    "unavailable": "Les vidéos ne sont pas disponibles pour le moment."
+    "unavailable": "Les vidéos ne sont pas disponibles pour le moment.",
+    "emptyTitle": "Aucune vidéo publiée.",
+    "emptyBody": "Les vidéos d'une publication en ligne s'afficheront ici."
   },
   "like": {
     "like": "Aimer",

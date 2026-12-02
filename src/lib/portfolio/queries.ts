@@ -25,6 +25,7 @@ const mediaSchema = z.object({
   external_url: z.string().nullable(),
   external_id: z.string().nullable(),
   poster_media_id: z.string().nullable(),
+  duration_seconds: z.number().nullable().optional(),
 });
 
 const projectRowSchema = z.object({
@@ -120,7 +121,7 @@ const projectSelectBase = `
   project_categories (sort_order, categories (name, slug, sort_order)),
   project_media (
     id, bucket, storage_path, mime_type, kind, alt_text, caption, role,
-    sort_order, visibility, provider, external_url, external_id, poster_media_id
+    sort_order, visibility, provider, external_url, external_id, poster_media_id, duration_seconds
   )
 `;
 
@@ -130,7 +131,7 @@ const projectSelect = `
   project_categories (sort_order, categories (name, slug, sort_order)),
   project_media (
     id, bucket, storage_path, mime_type, kind, alt_text, caption, role,
-    sort_order, visibility, provider, external_url, external_id, poster_media_id
+    sort_order, visibility, provider, external_url, external_id, poster_media_id, duration_seconds
   )
 `;
 

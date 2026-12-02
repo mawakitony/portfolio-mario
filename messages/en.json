@@ -42,7 +42,7 @@
     "imagesLead": "Published images, posters, business cards and other creations.",
     "videosEyebrow": "03 / Moving image",
     "videosTitle": "Videos",
-    "videosLead": "Published videos. Playback starts only on click.",
+    "videosLead": "Clips, ads, reports and lives — our latest productions.",
     "servicesEyebrow": "Offer",
     "servicesTitle": "Services",
     "aboutContact": "Contact",
@@ -65,7 +65,9 @@
     "previous": "Previous video",
     "next": "Next video",
     "play": "Play {title}",
-    "unavailable": "Videos are unavailable right now."
+    "unavailable": "Videos are unavailable right now.",
+    "emptyTitle": "No published videos.",
+    "emptyBody": "Videos from a live publication will show up here."
   },
   "like": {
     "like": "Like",

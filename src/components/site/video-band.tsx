@@ -1,22 +1,16 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
 import { LikeButton } from "@/components/site/like-button";
-import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { VideoEmbed, videoCover } from "@/components/site/video-embed";
 import { getLikeStates } from "@/lib/likes/actions";
 import type { PublicMedia, PublicProject } from "@/lib/portfolio/queries";
+import { cn } from "@/lib/utils";
 
 type Entry = { project: PublicProject; media: PublicMedia };
-
-const slide = {
-  enter: (direction: number) => ({ opacity: 0, x: direction > 0 ? 56 : -56, scale: 0.96 }),
-  center: { opacity: 1, x: 0, scale: 1 },
-  exit: (direction: number) => ({ opacity: 0, x: direction > 0 ? -56 : 56, scale: 0.96 }),
-};
 
 export function VideoBand({
   entries,
@@ -25,11 +19,11 @@ export function VideoBand({
   entries: Entry[];
   unavailable: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const t = useTranslations("video");
   const [likes, setLikes] = useState<Record<string, { liked: boolean; count: number }>>({});
   const [index, setIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const touchStart = useRef<number | null>(null);
   const ids = [...new Set(entries.map((entry) => entry.project.id))].join();
   const count = entries.length;
   const activeIndex = count === 0 ? 0 : ((index % count) + count) % count;
@@ -47,205 +41,237 @@ export function VideoBand({
   }, [ids]);
 
   useEffect(() => {
-    if (reduce || count < 2 || playingId) return;
-    const timer = window.setInterval(() => {
-      setDirection(1);
-      setIndex((value) => value + 1);
-    }, 4800);
-    return () => window.clearInterval(timer);
-  }, [reduce, count, playingId]);
+    if (count < 2) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "ArrowRight") {
+        setPlayingId(null);
+        setIndex((value) => value + 1);
+      }
+      if (event.key === "ArrowLeft") {
+        setPlayingId(null);
+        setIndex((value) => value - 1);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [count]);
 
   if (unavailable) {
-    return <Empty title="Les vidéos sont indisponibles." body="Réessaie dans un instant." />;
+    return <Empty title={t("unavailable")} body="" />;
   }
   if (count === 0) {
-    return (
-      <Empty
-        title="Aucune vidéo publiée."
-        body="Les vidéos MP4, WebM, YouTube et Vimeo d'une publication en ligne s'afficheront ici."
-      />
-    );
+    return <Empty title={t("emptyTitle")} body={t("emptyBody")} />;
   }
 
   const current = entries[activeIndex];
-  const previous = entries[(activeIndex - 1 + count) % count];
-  const following = entries[(activeIndex + 1) % count];
   const state = likes[current.project.id];
-  const motionDuration = reduce ? 0 : 0.55;
+  const category = videoCategory(current.project);
+  const duration = formatDuration(current.media.duration_seconds);
 
   function go(step: number) {
-    setDirection(step);
     setPlayingId(null);
     setIndex((value) => value + step);
   }
 
+  function select(next: number) {
+    setPlayingId(null);
+    setIndex(next);
+  }
+
   return (
-    <div role="region" aria-roledescription="carrousel" aria-label="Vidéos publiées">
+    <div
+      role="region"
+      aria-roledescription="carrousel"
+      aria-label={t("region")}
+      className="mx-auto max-w-5xl"
+      onTouchStart={(event) => {
+        touchStart.current = event.changedTouches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(event) => {
+        if (touchStart.current === null || count < 2) return;
+        const delta = event.changedTouches[0].clientX - touchStart.current;
+        touchStart.current = null;
+        if (Math.abs(delta) < 48) return;
+        go(delta < 0 ? 1 : -1);
+      }}
+    >
       <p className="sr-only" aria-live="polite">
-        {activeIndex + 1} sur {count} : {current.project.title}
+        {activeIndex + 1} / {count} : {current.project.title}
       </p>
-      <div className={count > 1 ? "grid items-center gap-4 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.45fr)_minmax(0,0.72fr)] md:gap-6" : "mx-auto max-w-4xl"}>
-        {count > 1 ? <SideCard entry={previous} direction="previous" onSelect={() => go(-1)} /> : null}
-        <div className="relative min-w-0">
-          <AnimatePresence mode="popLayout" custom={direction} initial={false}>
-            <motion.article
-              key={current.media.id}
-              custom={direction}
-              variants={slide}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: motionDuration, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-[1.75rem] border border-brand/45 bg-card p-3 shadow-[0_0_42px_color-mix(in_srgb,var(--brand)_28%,transparent)] md:p-4"
-            >
-              <div className="overflow-hidden rounded-2xl">
-                {playingId === current.media.id ? (
-                  <VideoEmbed
-                    media={current.media}
-                    project={current.project}
-                    badge={current.project.title}
-                    startActive
-                    onEnded={() => setPlayingId(null)}
-                  />
-                ) : (
-                  <CoverStage entry={current} onPlay={() => setPlayingId(current.media.id)} />
-                )}
+
+      <div className="flex items-stretch gap-3 md:gap-4">
+        {count > 1 ? (
+          <button
+            type="button"
+            aria-label={t("previous")}
+            onClick={() => go(-1)}
+            className="my-auto hidden size-11 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition hover:border-brand hover:text-brand md:grid"
+          >
+            <ChevronLeft className="size-5" aria-hidden />
+          </button>
+        ) : null}
+
+        <div className="min-w-0 flex-1">
+          <div className="overflow-hidden rounded-2xl bg-black shadow-[0_8px_30px_rgba(11,22,48,0.12)]">
+            {playingId === current.media.id ? (
+              <VideoEmbed
+                media={current.media}
+                project={current.project}
+                startActive
+                onEnded={() => setPlayingId(null)}
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPlayingId(current.media.id)}
+                className="group relative block aspect-video w-full overflow-hidden bg-black text-left"
+              >
+                <Poster entry={current} sizes="(min-width: 1024px) 64vw, 100vw" priority />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                <span className="absolute top-1/2 left-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-primary-foreground transition group-hover:scale-105">
+                  <Play className="size-5 fill-current" aria-hidden />
+                </span>
+                <span className="sr-only">{t("play", { title: current.project.title })}</span>
+              </button>
+            )}
+          </div>
+
+          <div className="mt-5 flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
+                {category ? <span>{category}</span> : null}
+                {category && duration ? <span aria-hidden>·</span> : null}
+                {duration ? <span>{duration}</span> : null}
+              </div>
+              <div className="mt-2 flex items-center gap-3">
+                <h3 className="truncate font-extrabold tracking-tight text-2xl text-foreground md:text-3xl">
+                  {current.project.title}
+                </h3>
+                <LikeButton
+                  projectId={current.project.id}
+                  count={state?.count ?? current.project.likeCount}
+                  liked={state?.liked ?? false}
+                />
               </div>
               {current.project.excerpt || current.media.caption ? (
-                <p key={`${current.media.id}-copy`} className="video-fade px-4 py-4 text-center text-sm text-muted-foreground">
+                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
                   {current.project.excerpt || current.media.caption}
                 </p>
               ) : null}
-            </motion.article>
-          </AnimatePresence>
-          <div key={current.media.id} className="video-fade mt-6 flex flex-wrap items-center justify-center gap-3">
-            <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">
-              <span className="font-medium">{current.project.title}</span>
-              {current.project.year ? <span className="font-medium text-brand">{current.project.year}</span> : null}
-              {current.project.clientName ? <span className="text-muted-foreground">{current.project.clientName}</span> : null}
-            </p>
-            <LikeButton projectId={current.project.id} count={state?.count ?? current.project.likeCount} liked={state?.liked ?? false} />
-          </div>
-          {count > 1 ? (
-            <div className="mt-5 flex justify-center gap-3 md:hidden">
-              <ArrowButton label="Vidéo précédente" onClick={() => go(-1)}>
-                <ChevronLeft className="size-4" aria-hidden />
-              </ArrowButton>
-              <ArrowButton label="Vidéo suivante" onClick={() => go(1)}>
-                <ChevronRight className="size-4" aria-hidden />
-              </ArrowButton>
             </div>
-          ) : null}
+            <p className="shrink-0 pt-1 text-sm font-medium tabular-nums text-muted-foreground">
+              {activeIndex + 1} / {count}
+            </p>
+          </div>
         </div>
-        {count > 1 ? <SideCard entry={following} direction="next" onSelect={() => go(1)} /> : null}
+
+        {count > 1 ? (
+          <button
+            type="button"
+            aria-label={t("next")}
+            onClick={() => go(1)}
+            className="my-auto hidden size-11 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition hover:border-brand hover:text-brand md:grid"
+          >
+            <ChevronRight className="size-5" aria-hidden />
+          </button>
+        ) : null}
       </div>
+
+      {count > 1 ? (
+        <div className="mt-5 flex items-center justify-center gap-3 md:hidden">
+          <button
+            type="button"
+            aria-label={t("previous")}
+            onClick={() => go(-1)}
+            className="grid size-10 place-items-center rounded-full border border-border bg-card"
+          >
+            <ChevronLeft className="size-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            aria-label={t("next")}
+            onClick={() => go(1)}
+            className="grid size-10 place-items-center rounded-full border border-border bg-card"
+          >
+            <ChevronRight className="size-4" aria-hidden />
+          </button>
+        </div>
+      ) : null}
+
+      {count > 1 ? (
+        <div className="mt-6 flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {entries.map((entry, i) => {
+            const active = i === activeIndex;
+            return (
+              <button
+                key={entry.media.id}
+                type="button"
+                onClick={() => select(i)}
+                aria-label={entry.project.title}
+                aria-current={active ? "true" : undefined}
+                className={cn(
+                  "relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg border transition md:w-32",
+                  active ? "border-brand ring-2 ring-brand/30" : "border-border opacity-75 hover:opacity-100",
+                )}
+              >
+                <Poster entry={entry} sizes="128px" />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
     </div>
   );
 }
 
-function CoverStage({ entry, onPlay }: { entry: Entry; onPlay: () => void }) {
-  return (
-    <div className="relative aspect-video w-full overflow-hidden bg-black">
-      <CoverVisual entry={entry} featured />
-      <button type="button" onClick={onPlay} className="absolute inset-0">
-        <span className="sr-only">Lire {entry.project.title}</span>
-      </button>
-    </div>
-  );
-}
-
-function SideCard({
+function Poster({
   entry,
-  direction,
-  onSelect,
+  sizes,
+  priority = false,
 }: {
   entry: Entry;
-  direction: "previous" | "next";
-  onSelect: () => void;
+  sizes: string;
+  priority?: boolean;
 }) {
-  const label = direction === "previous" ? "Vidéo précédente" : "Vidéo suivante";
-
-  return (
-    <MotionReveal variant="staggerScale" delay={direction === "previous" ? 0.1 : 0.2} className="group relative hidden overflow-hidden rounded-2xl border border-white/10 bg-black text-left opacity-90 md:block">
-      <CoverVisual entry={entry} />
-      <button type="button" onClick={onSelect} aria-label={`${label} : ${entry.project.title}`} className="absolute inset-0">
-        <span className="sr-only">{label}</span>
-      </button>
-      <span
-        className={`pointer-events-none absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-black/70 text-white transition-transform duration-300 motion-safe:group-hover:scale-110 ${direction === "previous" ? "right-3" : "left-3"}`}
-      >
-        {direction === "previous" ? <ChevronLeft className="size-4" aria-hidden /> : <ChevronRight className="size-4" aria-hidden />}
-      </span>
-    </MotionReveal>
-  );
-}
-
-function CoverVisual({ entry, featured = false }: { entry: Entry; featured?: boolean }) {
   const image = videoCover(entry.project, entry.media);
-  const file = entry.media.provider === "storage" && entry.media.url ? entry.media.url : null;
-
+  if (!image) return <span className="absolute inset-0 bg-secondary" />;
   return (
-    <span className="relative block aspect-video overflow-hidden">
-      {image ? (
-        <MotionReveal variant="zoomOut" className="absolute inset-0">
-          <Image src={image} alt="" fill sizes={featured ? "(min-width: 1024px) 60vw, 100vw" : "240px"} className="object-cover" />
-        </MotionReveal>
-      ) : file ? (
-        <MotionReveal variant="zoomOut" className="absolute inset-0">
-        <video
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-          src={file}
-          muted
-          playsInline
-          preload="metadata"
-          onLoadedData={(event) => {
-            const node = event.currentTarget;
-            if (!Number.isFinite(node.duration) || node.duration <= 0 || node.currentTime > 0) return;
-            node.currentTime = Math.min(0.35, node.duration / 2);
-          }}
-        />
-        </MotionReveal>
-      ) : (
-        <span className="absolute inset-0 bg-card" />
-      )}
-      <span
-        className={`pointer-events-none absolute top-1/2 left-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white ${featured ? "size-12" : "size-8"}`}
-      >
-        <Play className={featured ? "size-5 fill-current" : "size-3 fill-current"} aria-hidden />
-      </span>
-      <span className="pointer-events-none absolute bottom-3 left-3 max-w-[68%] truncate rounded-md bg-black/75 px-2 py-1 text-xs font-medium text-white">
-        {entry.project.title}
-      </span>
-    </span>
+    <Image
+      src={image}
+      alt=""
+      fill
+      sizes={sizes}
+      priority={priority}
+      className="object-cover"
+    />
   );
 }
 
-function ArrowButton({
-  label,
-  onClick,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className="grid size-10 place-items-center rounded-full border border-brand/40 bg-background/80 text-foreground transition-transform duration-200 motion-safe:hover:scale-110 motion-safe:active:scale-95"
-    >
-      {children}
-    </button>
-  );
+function videoCategory(project: PublicProject) {
+  const fromCategories = project.categories[0]?.name;
+  if (fromCategories) return fromCategories;
+  const hay = `${project.title} ${project.tools.join(" ")}`.toLowerCase();
+  if (/\b(live|stream)\b/.test(hay)) return "Live";
+  if (/\b(pub|ads?|spot|publicit)\b/.test(hay)) return "Pub";
+  if (/\b(reportage|docu)\b/.test(hay)) return "Reportage";
+  if (/\b(clip|music)\b/.test(hay)) return "Clip";
+  return null;
+}
+
+function formatDuration(seconds: number | null | undefined) {
+  if (seconds == null || !Number.isFinite(seconds) || seconds <= 0) return null;
+  const total = Math.round(seconds);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
 }
 
 function Empty({ title, body }: { title: string; body: string }) {
   return (
-    <div className="mx-auto max-w-xl border border-dashed border-white/15 px-6 py-16 text-center">
+    <div className="mx-auto max-w-xl border border-dashed border-border px-6 py-16 text-center">
       <p className="font-extrabold tracking-tight text-3xl">{title}</p>
-      <p className="mt-3 text-sm text-muted-foreground">{body}</p>
+      {body ? <p className="mt-3 text-sm text-muted-foreground">{body}</p> : null}
     </div>
   );
 }
