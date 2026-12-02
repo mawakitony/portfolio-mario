@@ -18,12 +18,24 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("accueil");
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const panelId = useId();
   const onHome = pathname === "/";
 
   useEffect(() => {
+    let lastY = window.scrollY;
     function onScroll() {
-      setScrolled(window.scrollY > 12);
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (open || reduce) {
+        setHidden(false);
+      } else if (y > 96 && y > lastY + 4) {
+        setHidden(true);
+      } else if (y < lastY - 4 || y < 24) {
+        setHidden(false);
+      }
+      lastY = y;
     }
     const frame = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -31,7 +43,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (!onHome) return;
@@ -75,7 +87,8 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
       variant="pageLoad"
       onScroll={false}
       className={cn(
-        "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300",
+        "fixed inset-x-0 top-0 z-40 border-b transition-[transform,colors,background-color] duration-300",
+        hidden && !open ? "-translate-y-full" : "translate-y-0",
         open || scrolled
           ? "border-border bg-background/90 backdrop-blur-md"
           : "border-transparent bg-background/70 backdrop-blur-sm md:bg-transparent md:backdrop-blur-none",
