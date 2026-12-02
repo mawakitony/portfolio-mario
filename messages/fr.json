@@ -57,7 +57,8 @@
     "close": "Fermer",
     "previous": "Image précédente",
     "next": "Image suivante",
-    "unavailable": "Les créations ne sont pas disponibles pour le moment."
+    "unavailable": "Les créations ne sont pas disponibles pour le moment.",
+    "all": "Tout"
   },
   "video": {
     "region": "Vidéos publiées",

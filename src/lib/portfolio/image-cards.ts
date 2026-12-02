@@ -8,6 +8,7 @@ export type ImageCard = {
   src: string | null;
   alt: string;
   likeCount: number | null;
+  categories: { name: string; slug: string }[];
 };
 
 export function imageCardsFrom(projects: PublicProject[]): ImageCard[] {
@@ -26,6 +27,7 @@ export function imageCardsFrom(projects: PublicProject[]): ImageCard[] {
         src: cover?.url ?? null,
         alt: cover?.alt_text || project.title,
         likeCount: project.likeCount,
+        categories: project.categories.map((category) => ({ name: category.name, slug: category.slug })),
       };
     });
 }

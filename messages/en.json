@@ -57,7 +57,8 @@
     "close": "Close",
     "previous": "Previous image",
     "next": "Next image",
-    "unavailable": "Creations are unavailable right now."
+    "unavailable": "Creations are unavailable right now.",
+    "all": "All"
   },
   "video": {
     "region": "Published videos",
