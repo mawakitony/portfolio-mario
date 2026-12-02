@@ -130,7 +130,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
         <nav
           id={panelId}
           aria-label="Navigation mobile"
-          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-border bg-background px-4 py-4 md:hidden"
+          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-border bg-background px-4 py-4 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--brand)_18%,transparent)] md:hidden"
         >
           <ul className="grid">
             {siteSections.map((section, index) => (

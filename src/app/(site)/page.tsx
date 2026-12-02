@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/site/contact-form";
-import { FontPreview } from "@/components/site/font-preview";
 import { Hero } from "@/components/site/hero";
 import { ImageBoard } from "@/components/site/image-board";
 import { motionPresets } from "@/components/site/motion/config";
@@ -54,8 +53,6 @@ async function HomeContent() {
         promise={site.promise}
         publishedCount={images.length + videos.length}
       />
-
-      <FontPreview />
 
       <section id="images" className="scroll-mt-24 border-t border-border">
         <span id="realisations" className="block scroll-mt-24" />

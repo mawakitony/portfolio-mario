@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Space_Grotesk, Syne } from "next/font/google";
+import { Poppins, Syne } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import "./globals.css";
@@ -16,13 +16,6 @@ const syne = Syne({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-syne",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -55,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fr"
       suppressHydrationWarning
-      className={cn(poppins.variable, syne.variable, spaceGrotesk.variable, poppins.className)}
+      className={cn(poppins.variable, syne.variable, poppins.className)}
     >
       <body>
         <Script id="js-flag" strategy="beforeInteractive">

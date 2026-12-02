@@ -37,7 +37,7 @@ export function ContactForm() {
       </MotionReveal>
       <MotionReveal variant="staggerDropDown" delay={0.4}>
       <div className="grid gap-2">
-        <label htmlFor="message" className="text-sm">
+        <label htmlFor="message" className="text-sm font-medium text-foreground">
           Message
         </label>
         <textarea
@@ -46,7 +46,7 @@ export function ContactForm() {
           required
           rows={6}
           maxLength={5000}
-          className="rounded-lg border border-input bg-transparent px-3 py-3 text-sm outline-none transition-colors focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/40"
+          className="rounded-lg border border-border bg-card px-3 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/40"
         />
       </div>
       </MotionReveal>
@@ -81,7 +81,7 @@ function Field({
 }) {
   return (
     <div className="grid gap-2">
-      <label htmlFor={name} className="text-sm">
+      <label htmlFor={name} className="text-sm font-medium text-foreground">
         {label}
       </label>
       <input
@@ -91,7 +91,7 @@ function Field({
         autoComplete={autoComplete}
         required={required}
         maxLength={maxLength}
-        className="h-11 rounded-lg border border-input bg-transparent px-3 text-sm outline-none transition-colors focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/40"
+        className="h-11 rounded-lg border border-border bg-card px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-3 focus-visible:ring-brand/40"
       />
     </div>
   );

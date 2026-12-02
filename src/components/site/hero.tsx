@@ -82,14 +82,14 @@ export function Hero({
                   duration: 1400,
                   color: "var(--type-color)",
                   className:
-                    "font-display text-[clamp(2.2rem,12vw,8.5rem)] leading-[0.86] whitespace-nowrap text-foreground uppercase",
+                    "font-display block max-w-full text-[clamp(1.55rem,min(9vw,calc((100vw-3rem)/10.6)),8.5rem)] leading-[0.9] tracking-[-0.055em] text-foreground uppercase whitespace-nowrap",
                 },
                 {
                   text: signature,
                   duration: 1600,
                   color: "color-mix(in srgb, var(--type-color) 90%, transparent)",
                   className:
-                    "mt-3 text-[clamp(1.35rem,4.2vw,3.25rem)] leading-tight font-semibold tracking-[-0.03em] text-foreground/90",
+                    "mt-3 block max-w-full text-[clamp(1.2rem,4vw,3.25rem)] leading-tight font-semibold tracking-[-0.03em] text-foreground/90",
                 },
               ]}
             />

@@ -48,11 +48,11 @@ export function LikeButton({
           "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium",
           overlay
             ? active
-              ? "border-primary bg-background/70 text-brand"
-              : "border-border bg-background/70 text-foreground"
+              ? "border-white/70 bg-black/75 text-white"
+              : "border-white/55 bg-black/70 text-white"
             : active
               ? "border-primary bg-primary/15 text-brand"
-              : "border-white/15 text-foreground",
+              : "border-border bg-card text-foreground",
         )}
       >
         <Heart key={pop} className={cn("size-4", pop > 0 && "heart-pop", active && "fill-current")} aria-hidden />

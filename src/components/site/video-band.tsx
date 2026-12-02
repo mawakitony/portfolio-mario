@@ -112,14 +112,14 @@ export function VideoBand({
                 )}
               </div>
               {current.project.excerpt || current.media.caption ? (
-                <p key={`${current.media.id}-copy`} className="video-fade px-4 py-4 text-center text-sm text-foreground/85">
+                <p key={`${current.media.id}-copy`} className="video-fade px-4 py-4 text-center text-sm text-muted-foreground">
                   {current.project.excerpt || current.media.caption}
                 </p>
               ) : null}
             </motion.article>
           </AnimatePresence>
           <div key={current.media.id} className="video-fade mt-6 flex flex-wrap items-center justify-center gap-3">
-            <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm">
+            <p className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground">
               <span className="font-semibold">{current.project.title}</span>
               {current.project.year ? <span className="font-semibold text-brand">{current.project.year}</span> : null}
               {current.project.clientName ? <span className="text-muted-foreground">{current.project.clientName}</span> : null}

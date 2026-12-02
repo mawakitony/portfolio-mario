@@ -111,14 +111,14 @@ export function ImageBoard({
                 ) : (
                   <span className="absolute inset-0 bg-card" />
                 )}
-                <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
-                <span className="absolute top-4 left-4 text-xs font-medium text-white/80">
+                <span className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/10" />
+                <span className="absolute top-4 left-4 text-xs font-medium text-white">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="absolute inset-x-0 bottom-0 p-5">
-                  <span className="block text-lg font-semibold text-white">{card.title}</span>
+                  <span className="block text-lg font-semibold text-white drop-shadow-sm">{card.title}</span>
                   {card.excerpt ? (
-                    <span className="mt-1 line-clamp-2 block text-sm text-white/65">{card.excerpt}</span>
+                    <span className="mt-1 line-clamp-2 block text-sm text-white/90">{card.excerpt}</span>
                   ) : null}
                 </span>
                 <span className="sr-only">{card.src ? `Agrandir ${card.title}` : card.title}</span>
