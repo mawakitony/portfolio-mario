@@ -3,13 +3,12 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { CustomCursor } from "@/components/site/custom-cursor";
+import { DesktopEnhancements } from "@/components/site/desktop-enhancements";
 import { LocaleAttributes } from "@/components/site/locale-attributes";
+import { MotionProvider } from "@/components/site/motion/motion-provider";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { Preloader } from "@/components/site/preloader";
-import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { routing } from "@/i18n/routing";
 import { getSiteContent } from "@/lib/content/settings";
 
@@ -84,27 +83,27 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <LocaleAttributes />
-      <div className="studio page-load min-h-svh overflow-x-hidden">
-        <SmoothScroll />
-        <Preloader brand={site.name} />
-        <CustomCursor />
-        <SiteChrome />
-        <a
-          href="#contenu"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-background focus:px-3 focus:py-2"
-        >
-          {t("skip")}
-        </a>
-        <Suspense fallback={<div className="h-16 border-b border-border" />}>
-          <SiteHeader name={site.name} logoUrl={site.logoUrl} />
-        </Suspense>
-        <div id="contenu" className="pt-16">
-          {children}
+      <MotionProvider>
+        <LocaleAttributes />
+        <div className="studio page-load min-h-svh overflow-x-hidden">
+          <DesktopEnhancements />
+          <SiteChrome />
+          <a
+            href="#contenu"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-background focus:px-3 focus:py-2"
+          >
+            {t("skip")}
+          </a>
+          <Suspense fallback={<div className="h-16 border-b border-border" />}>
+            <SiteHeader name={site.name} logoUrl={site.logoUrl} />
+          </Suspense>
+          <div id="contenu" className="pt-16">
+            {children}
+          </div>
+          <SiteFooter site={site} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         </div>
-        <SiteFooter site={site} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      </div>
+      </MotionProvider>
     </NextIntlClientProvider>
   );
 }

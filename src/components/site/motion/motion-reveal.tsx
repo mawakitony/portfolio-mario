@@ -1,15 +1,15 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { m, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animationPreset, motionEase, type AnimationVariant } from "@/components/site/motion/config";
 import { cn } from "@/lib/utils";
 
 const tags = {
-  div: motion.div,
-  span: motion.span,
-  li: motion.li,
-  header: motion.header,
+  div: m.div,
+  span: m.span,
+  li: m.li,
+  header: m.header,
 };
 
 export function MotionReveal({

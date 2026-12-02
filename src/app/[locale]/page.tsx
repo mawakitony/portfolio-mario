@@ -2,16 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
-import { ContactForm } from "@/components/site/contact-form";
 import { CraftsMarquee } from "@/components/site/crafts-marquee";
 import { Hero } from "@/components/site/hero";
-import { ImageBoard } from "@/components/site/image-board";
+import { LazyContactForm, LazyImageBoard, LazyVideoBand } from "@/components/site/lazy-mount";
 import { motionPresets } from "@/components/site/motion/config";
 import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { ParallaxMedia } from "@/components/site/motion/parallax-media";
 import { RevealOnScroll } from "@/components/site/motion/reveal-on-scroll";
 import { ExpertiseStrip, ServiceBoard } from "@/components/site/service-board";
-import { VideoBand } from "@/components/site/video-band";
 import { agency } from "@/lib/content/agency";
 import { getSiteContent } from "@/lib/content/settings";
 import { imageCardsFrom } from "@/lib/portfolio/image-cards";
@@ -84,7 +82,7 @@ async function HomeContent() {
             </RevealOnScroll>
           </div>
           <div className="mt-12">
-            <ImageBoard cards={images} unavailable={!projectsResult.ok} preview />
+            <LazyImageBoard cards={images} unavailable={!projectsResult.ok} preview />
           </div>
         </div>
       </section>
@@ -106,7 +104,7 @@ async function HomeContent() {
             </RevealOnScroll>
           </div>
           <div className="mt-12">
-            <VideoBand entries={videos} unavailable={!projectsResult.ok} />
+            <LazyVideoBand entries={videos} unavailable={!projectsResult.ok} />
           </div>
         </div>
       </section>
@@ -206,7 +204,7 @@ async function HomeContent() {
             </address>
           </RevealOnScroll>
           <RevealOnScroll motion={{ ...motionPresets.fade, delay: 80 }}>
-            <ContactForm />
+            <LazyContactForm />
           </RevealOnScroll>
         </div>
       </section>

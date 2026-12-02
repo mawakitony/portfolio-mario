@@ -90,8 +90,8 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
         "fixed inset-x-0 top-0 z-40 border-b transition-[transform,colors,background-color] duration-300",
         hidden && !open ? "-translate-y-full" : "translate-y-0",
         open || scrolled
-          ? "border-border bg-background/90 backdrop-blur-md"
-          : "border-transparent bg-background/70 backdrop-blur-sm md:bg-transparent md:backdrop-blur-none",
+          ? "border-border bg-background/92 backdrop-blur-md"
+          : "border-transparent bg-background/80 md:bg-transparent",
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 md:px-10">

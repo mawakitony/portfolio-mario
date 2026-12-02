@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useRef, useState, type PointerEvent } from "react";
 import { SectionLink } from "@/components/site/section-link";
@@ -51,7 +51,7 @@ export function Hero({
       onPointerMove={onMove}
       className="grain scroll-mt-24 relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden"
     >
-      <motion.div className="pointer-events-none absolute inset-0" aria-hidden style={{ y: depth }}>
+      <m.div className="pointer-events-none absolute inset-0" aria-hidden style={{ y: depth }}>
       <div
         className="absolute inset-0"
         style={{ transform: `translate3d(${shift.x}px, ${shift.y}px, 0)` }}
@@ -63,7 +63,7 @@ export function Hero({
         <FlowField paths={rightField} className="hero-flow absolute top-[-16%] -right-[6%] hidden h-[132%] w-[84%] max-w-none md:block [mask-image:linear-gradient(105deg,transparent,black_18%,black_72%,transparent)]" />
         <FlowField paths={knotField} className="hero-flow absolute top-[-8%] right-[-2%] hidden h-[78%] w-[58%] max-w-none md:block [mask-image:radial-gradient(circle_at_68%_38%,black,transparent_72%)]" />
       </div>
-      </motion.div>
+      </m.div>
       <div className="relative mx-auto flex w-full max-w-7xl flex-col px-6 pt-16 pb-24 md:px-10 md:pb-28">
         <RevealOnScroll variant="fadeScale" motion={{ ...motionPresets.fade, delay: 200, onScroll: false }}>
           <p className="text-xs font-medium tracking-[0.32em] text-brand uppercase">{legalName}</p>

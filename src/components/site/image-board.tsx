@@ -2,7 +2,7 @@
 
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -117,7 +117,7 @@ export function ImageBoard({
                 className="mb-4 break-inside-avoid"
                 delay={(index % 4) * 80}
               >
-                <motion.article
+                <m.article
                   layout={!reduce}
                   initial={reduce ? false : { opacity: 0, y: 16, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -165,7 +165,7 @@ export function ImageBoard({
                       overlay
                     />
                   </div>
-                </motion.article>
+                </m.article>
               </RevealOnScroll>
             );
           })}
