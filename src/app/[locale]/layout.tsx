@@ -9,6 +9,7 @@ import { MotionProvider } from "@/components/site/motion/motion-provider";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { WhatsAppFab } from "@/components/site/whatsapp-fab";
 import { routing } from "@/i18n/routing";
 import { getSiteContent } from "@/lib/content/settings";
 
@@ -101,6 +102,7 @@ export default async function LocaleLayout({
             {children}
           </div>
           <SiteFooter site={site} />
+          <WhatsAppFab />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         </div>
       </MotionProvider>
