@@ -217,10 +217,58 @@ html.dark .studio {
   to { transform: translate3d(-33.333%, 0, 0); }
 }
 
+@keyframes marquee-x-reverse {
+  from { transform: translate3d(-33.333%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.marquee-row {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
-    animation: marquee-x 28s linear infinite;
+    animation: marquee-x 32s linear infinite;
+    will-change: transform;
   }
+
+  .marquee-track-reverse {
+    animation-name: marquee-x-reverse;
+    animation-duration: 38s;
+  }
+
+  .marquee-section:hover .marquee-track,
+  .marquee-section.marquee-paused .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.app-logo {
+  filter: grayscale(1) brightness(0);
+  opacity: 0.55;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+html.dark .app-logo {
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.72;
+}
+
+.app-logo-item:hover .app-logo {
+  filter: none;
+  opacity: 1;
+}
+
+html.dark .app-logo-item:hover .app-logo {
+  filter: none;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {

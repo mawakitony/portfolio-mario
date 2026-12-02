@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html xml:lang="en" dir="ltr" lang="en">
+    <head>
+        <!-- Basic Info
+        ======================================================================== -->
+        <title>
+	Page Not Found | vMix
+</title><meta name="author" content="vMix" /><meta name="robots" content="index follow" /><meta name="googlebot" content="index follow" /><meta http-equiv="content-type" content="text/html; charset=utf-8" /><meta name="keywords" content="Live Streaming, Producing, Recording, Switching, Videos, Cameras, Live Production" /><meta name="description" content="The vMix Software Video Mixer and Switcher is the complete live video production software solution. For more information, visit vMix online today!" />
+        <!-- Mobile Configurations
+        ======================================================================== -->
+        <meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-status-bar-style" content="black" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- fav and icons for Mobile
+        ======================================================================== -->
+        <link rel="shortcut icon" href="/favicon.ico" /><link rel="apple-touch-icon" sizes="57x57" href="/images/icons/vmix-icon-57x57.png" /><link rel="apple-touch-icon" sizes="60x60" href="/images/icons/vmix-icon-60x60.png" /><link rel="apple-touch-icon" sizes="72x72" href="/images/icons/vmixicon-72x72.png" /><link rel="apple-touch-icon" sizes="76x76" href="/images/icons/vmix-icon-76x76.png" /><link rel="apple-touch-icon" sizes="114x114" href="/images/icons/vmix-icon-114x114.png" /><link rel="apple-touch-icon" sizes="120x120" href="/images/icons/vmix-icon-120x120.png" /><link rel="apple-touch-icon" sizes="144x144" href="/images/icons/vmix-icon-144x144.png" /><link rel="apple-touch-icon" sizes="152x152" href="/images/icons/vmix-icon-152x152.png" /><link rel="apple-touch-icon" sizes="180x180" href="/images/icons/vmix-icon-180x180.png" />
+        <!-- Google Fonts
+        ======================================================================== -->
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700%7CPoppins:400,500,600" rel="stylesheet" />
+        <!--  CSS Files
+        ======================================================================== -->
+        <link rel="stylesheet" href="/js/vendor/bootstrap/css/bootstrap.min.css" /><link rel="stylesheet" href="/fonts/font-awesome/css/font-awesome.min.css" /><link rel="stylesheet" href="/css/plugins.css" /><link rel="stylesheet" href="/css/style2026c.min.css" /><link rel="stylesheet" href="/css/responsive.css" />
+        <!--  Head JS Libs
+        ======================================================================== -->
+        <script src="/js/vendor/modernizr-custom.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,900" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:900" />
+    
+
+</head><!-- /End head -->
+    <!-- body
+    ============================================================================ -->
+    <body>
+        <!-- To top Button
+        ======================================================================== -->
+        <a href="#" class="btn-gfort-top"><i class="fa fa-angle-up"></i></a>  
+        <!-- Main Wrapper
+        ======================================================================== -->
+        <div id="main-wrapper">
+            <noscript>
+                <div class="noscriptdiv">
+                    <div class="noscriptdiv-inner">
+                        <div class="responseTableError">
+                         <table>
+		                    <tr>
+			                    <td><span class="responseTitleError">Javascript Required:</span></td>
+			                    <td><div><span class="responseMessage">&nbsp; The vMix website requires javascript enabled. Please enable javascript before continuing.</span></div></td>
+		                    </tr>
+	                    </table>
+                        </div>
+                    </div>
+                </div>
+            </noscript>
+            <!-- Header Section
+    ==================================================================== -->
+            <header class="header-section fixed-header">
+                <!-- Header Section Container -->
+                <div class="header-section-container">
+
+                    <!-- Top Header -->
+                    <div class="top-header">
+                        <!-- container -->
+                        <div class="container">
+                            <!-- row -->
+                            <div class="row">
+
+                                <!-- Top Header Widget ( Left ) -->
+                                <div class="top-header-widget widget-left-side col-w-25">
+                                    <!-- Top Header Widget Container -->
+                                    <div class="top-header-widget-container">
+                                        <!-- Navbar Header / Logo -->
+                                        <div class="navbar-header">
+                                            <a href="/" title="vMix">
+                                                <img src="/images/2017/main/vmix-logo.png" class="vmix-logo" alt="vMix" />
+                                            </a>
+                                        </div><!-- /End Navbar Header / Logo -->
+                                    </div><!-- /End Top Header Widget Container -->
+                                </div><!-- /End Top Header Widget ( Left ) -->
+                                <!-- Top Header Widget ( Right ) -->
+                                <div class="top-header-widget widget-right-side col-w-75">
+                                   <!-- Top Header Widget Container -->
+                                   <!-- <div class="top-header-widget-container vtop eventbannerbox">
+                                       <div class="eventbanner">
+                                             <div class="eventbanner-container"><a href="/events/"><img src="#" alt="#" /></a>
+                                            </div> 
+                                        </div> 
+                                    </div> -->
+                                    <!-- /End Top Header Widget Container -->
+                                    <!-- Top Header Widget Container -->
+                                    <div class="top-header-widget-container">
+
+                                        <!-- Secondary Menu -->
+                                        <nav class="secondary-menu">
+                                            <ul>
+                                                <li><a href="https://status.vmix.com/" title="Service Status" target="_blank">Service Status</a></li>
+                                                <li>|</li>
+                                                <li><a href="/live/" title="vMix Live" target="_blank">vMix LIVE</a></li>
+                                                <li>|</li>
+                                                <li><a href="/contact-us.aspx" title="Contact Us">Contact Us</a> </li>
+                                            </ul>
+                                            <a href="https://account.vmix.com/" title="vMix Account" class="btn btn-gfort btn-gfort-md accountbtn"><i class="fa fa-user"></i>&nbsp;&nbsp;vMix Account</a>
+                                        </nav><!-- /End Secondary Menu -->
+                                       
+                                                                                <!-- Social Icons Block ( small ) -->
+                                        <div class="social-icons-block icons-transparent icons-sm icons-style-1">
+                                            <ul>
+                                                <li>
+                                                    <a href="https://www.facebook.com/vMixHD/" title="Facebook" target="_blank">
+                                                        <i class="fa fa-facebook" aria-hidden="true"></i>
+                                                        <i class="fa fa-facebook" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="https://www.youtube.com/user/vmixcomau" title="YouTube" target="_blank">
+                                                        <i class="fa fa-youtube-play" aria-hidden="true"></i>
+                                                        <i class="fa fa-youtube-play" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="https://www.instagram.com/vmixhd/" title="Instagram" target="_blank">
+                                                        <i class="fa fa-instagram" aria-hidden="true"></i>
+                                                        <i class="fa fa-instagram" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="https://blog.vmix.com/" title="Blog" target="_blank">
+                                                        <i class="fa fa-rss-square" aria-hidden="true"></i>
+                                                        <i class="fa fa-rss-square" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div><!-- /End Social Icons Block ( small ) -->
+                                    </div><!-- /End Top Header Widget Container -->
+                                </div><!-- /End Top Header Widget ( Right ) -->
+                            </div><!-- /End row -->
+                        </div><!-- /End container -->
+                    </div><!-- /End Top Header -->
+                    <!-- Header Menu ( Left ) -->
+                    <div class="header-menu header-menu-left-side">
+                        <!-- Header Menu Container -->
+                        <div class="header-menu-container">
+
+                            <!-- Navbar -->
+                            <nav class="navbar">
+                                <!-- container -->
+                                <div class="container">
+                                    <!-- row -->
+                                    <div class="row">
+                                        <!-- col-md-12 -->
+                                        <div class="col-md-12">
+
+                                            <!-- Header Buttons -->
+                                            <ul class="header-btns">
+                                                <!-- Header Search Button -->
+                                                <li class="header-search-btn">
+                                                    <a href="#" class="form-open-btn">
+                                                        <i class="fa fa-search"></i>
+                                                    </a>
+                                                </li><!-- /End Header Search Button -->
+
+                                            </ul><!-- /End Header Buttons -->
+                                            <!-- Toggle Menu Button -->
+                                            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse">
+                                                <span class="menu-wd">Menu</span>
+                                                <span class="lines-wrapper"><i class="lines"></i></span>
+                                            </button><!-- /End Toggle Menu Button -->
+                                            <!-- Navbar Collapse (Menu) -->
+                                            <div class="navbar-collapse collapse">
+                                                <ul class="nav navbar-nav">
+
+                                                    <li>
+                                                        <a href="/">Home</a>
+                                                    </li>
+
+                                                    <li class="parent-list software-list">
+                                                        <a href="/software/">Software <span class="menu-arrow"><i class="fa fa-angle-down"></i></span></a>
+                                                        <ul class="submenu">
+                                                            <li>
+                                                                <a href="/software/">vMix Software</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="/software/features.aspx">Features</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="/software/download.aspx">Download</a>
+                                                            </li>
+                                                            <li class="parent-list">
+                                                                <a href="/software/supported-hardware.aspx">Supported Hardware <span class="menu-arrow"><i class="fa fa-angle-down"></i></span></a>
+                                                                    <ul class="submenu">
+                                                                            <li>
+                                                                                <a href="/software/supported-hardware.aspx#systemrequirements">System Requirements</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/software/supported-hardware.aspx#capturehardware">Video Capture Hardware</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/software/supported-hardware.aspx#controllers">Controllers</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/software/supported-hardware.aspx#ptz-cameras">PTZ Cameras</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/software/supported-hardware.aspx#tallylights">Tally Lights</a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a href="/software/supported-hardware.aspx#srt">SRT</a>
+                                                                            </li>
+                                                                    </ul>
+                                                              </li>
+                                                          </ul>
+                                                       </li>
+
+                                                       <li>
+                                                           <a href="/software/download.aspx">Download</a>
+                                                       </li>
+
+                                                    <li class="parent-list productssoftlink">
+                                                        <a href="/products/">Products <span class="menu-arrow"><i class="fa fa-angle-down"></i></span></a>
+                                                        <ul class="submenu">
+                                                            <li>
+                                                                <a href="/software/">vMix Software</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="/products/vmix-call.aspx">vMix Call</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="/products/vmix-gt-title-designer.aspx">vMix GT Title Designer</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="/products/vmix-reference-systems.aspx">vMix Reference Systems <span class="menu-arrow"><i class="fa fa-ellipsis-h"></i></span></a>
+                                                                        <ul class="submenu">
+                                                                            <li><a href="/products/vmix-reference-systems.aspx#sapphire">Sapphire</a></li>
+                                                                            <li><a href="/products/vmix-reference-systems.aspx#ruby">Ruby</a></li>
+                                                                            <li><a href="/products/vmix-reference-systems.aspx#opal">Opal</a></li>
+                                                                            <li><a href="/products/vmix-reference-systems.aspx#topaz">Topaz</a></li>
+                                                                            <li><a href="/products/vmix-reference-systems.aspx#obtanium">Obtanium</a></li>
+                                                                        </ul>
+                                                                    </li>
+                                                            <li>
+                                                                <a href="/products/vmix-replay.aspx">vMix Replay</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="/products/vmix-social.aspx">vMix Social</a>
+                                                            </li>
+                                                            
+                                                            
+                                                                </ul>
+                                                            </li>
+                                                            <li class="parent-list solutionlink">
+                                                                <a href="/solutions/">Solutions <span class="menu-arrow"><i class="fa fa-angle-down"></i></span></a>
+                                                                <ul class="submenu">
+                                                                    <li>
+                                                                        <a href="/ndi/">NDI IP Production</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/solutions/churches.aspx">Churches</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/solutions/education.aspx">Education</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/solutions/gaming.aspx">Gaming</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/solutions/live-events.aspx">Live Events</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/solutions/live-shows-podcasts.aspx">Live Shows &amp; Podcasts</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/solutions/meetings-presentations.aspx">Meetings &amp; Presentations</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/solutions/sports.aspx">Sports</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                            <li class="parent-list purchase-list">
+                                                                <a href="/purchase/">Purchase <span class="menu-arrow"><i class="fa fa-angle-down"></i></span></a>
+                                                                <ul class="submenu">
+                                                                    <li>
+                                                                        <a href="/purchase/">Buy Software</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/purchase/#comparisontable">Comparison Table</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/purchase/resellers.aspx">Find a Reseller</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/purchase/upgrades.aspx">Upgrades</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/purchase/virtual-sets.aspx">Virtual Sets</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="/purchase/churches.aspx">vMix For Churches</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                            <li>
+                                                                <a href="/partners/">Partners</a>
+                                                            </li>
+                                                            <li>
+                                                                <a href="https://forums.vmix.com">Forums</a>
+                                                            </li>
+                                                            <li class="parent-list suppresellink">
+                                                                <a href="/support/">Support <span class="menu-arrow"><i class="fa fa-angle-down"></i></span></a>
+                                                                        <ul class="submenu">
+                                                                            <li><a href="/knowledgebase/">Knowledge Base</a></li>
+                                                                            <li><a href="https://forums.vmix.com">Forums</a></li>
+                                                                            <li><a href="/help/">Documentation</a></li>
+                                                                            <li><a href="/purchase/resellers.aspx?Product=Premium+Support">Premium Support</a></li>
+                                                                            <li><a href="/contact-us.aspx">Email Support</a></li>
+                                                                            <li><a href="/support/training-videos.aspx">Training Videos</a></li>
+                                                                        </ul>
+                                                             </li>
+
+                                                </ul>
+                                            </div><!-- /End Navbar Collapse (Menu) -->
+                                        </div><!-- /End col-md-12 -->
+                                    </div><!-- /End row -->
+                                </div><!-- /End container -->
+                            </nav><!-- /End Navbar -->
+                            <!-- Header Search Form Block
+                    ==================================================== -->
+                            <div class="form-block header-search-form-block">
+                                <!-- Form Block Container -->
+                                <div class="form-block-container">
+
+                                        <!-- col-md-12 -->
+                                        <div class="col-md-12">
+                                            <!-- Form Group -->
+                                            <div class="form-group">
+                                                <!-- Close Button -->
+                                                <a href="#" class="form-close-btn">&times;</a>                                 
+           <div class="vmix-searchbox">
+                <form class="vmix-search" name="Search" action="javascript:void(0)">
+                    <script>
+                        (function () {
+                            var cx = '002937859086178679816:dxeqheb4hse';
+                            var gcse = document.createElement('script');
+                            gcse.type = 'text/javascript';
+                            gcse.async = true;
+                            gcse.src = (document.location.protocol == 'https:' ? 'https:' : 'http:') +
+                                '//cse.google.com/cse.js?cx=' + cx;
+                            var s = document.getElementsByTagName('script')[0];
+                            s.parentNode.insertBefore(gcse, s);
+                        })();
+                    </script>
+                        <gcse:searchbox-only resultsUrl="/search.aspx"></gcse:searchbox-only>
+                </form>
+            </div>
+                                            </div><!-- /End Form Group -->
+                                        </div><!-- /End col-md-12 -->
+
+                                </div><!-- /End Form Block Container -->
+                            </div><!-- /End Header Search Form Block -->
+
+                        </div><!-- /End Header Menu Container -->
+                    </div><!-- /End Header Menu ( Left ) -->
+
+                </div><!-- /End Header Section Container -->
+            </header><!-- /End Header Section -->
+            <!-- Page Body
+            ==================================================================== -->
+            <div class="page-body">
+
+
+                <!-- Main Content
+                ================================================================ -->
+                <div class="main-content">
+                    <!-- Main Content Container -->
+                    <div class="main-content-container">
+                    
+                    
+             
+                <!-- Page Title Section
+            ==================================================================== -->
+            <div class="page-title-section">
+                <!-- Section Container -->
+                <div class="section-container">
+                    <!-- Breadcrumb Title -->
+                    <div class="breadcrumb-title text-center light-color">
+                        <!-- container -->
+                        <div class="container">
+                            <h1 class="breadcrumb-main-title">
+        Page Not Found
+</h1>
+                            
+
+
+                        </div><!-- /End container -->
+                    </div><!-- /End Breadcrumb Title -->
+                    <!-- Breadcrumb Block -->
+                    <div class="breadcrumb-block">
+                        <!-- container -->
+                        <div class="container">
+                            <ol class="breadcrumb">
+                                <li><a href="/" title="Home"><i class="fa fa-home"></i></a></li>
+                                
+        <li class="active">Page Not Found</li>
+
+                            </ol>
+                        </div><!-- /End container -->
+                    </div><!-- /End Breadcrumb block -->
+                </div><!-- /End Section Container -->
+            </div><!-- /End Page Title Section -->
+            
+            
+            
+                        <!-- gfort Section -->
+                        <div class="gfort-section">
+                            <!-- Section Container -->
+                            <div class="section-container">
+                                <!-- container -->
+                                <div class="container">
+                                    <!-- row -->
+                                    <div class="row">
+
+
+                                        <!-- col-md-12 -->
+                                        <div class="col-md-12">
+                                            <!-- Section Title -->
+                                            <div class="section-title text-center">
+
+                                                <h2 class="section-main-title section-main-title-md">Page Not Found</h2>
+
+                                                <p class="section-subtitle">This page is not available. Please browse the menu items above to find the page you are looking for.</p>
+
+                                                <div class="section-button">
+                                                    <a href="/" class="btn btn-gfort">Back to home</a>
+                                                </div>
+
+                                            </div><!-- /End Section Title -->
+                                        </div><!-- /End col-md-12 -->
+
+
+                                    </div><!-- /End row -->
+                                </div><!-- /End container -->
+                            </div><!-- /End Section Container -->
+                        </div><!-- /End gfort Section -->
+
+            
+                </div><!-- /End Main Content Container -->
+                </div><!-- /End Main Content -->
+            </div><!-- /End Page Body -->
+            <!-- Footer Section
+            ==================================================================== -->
+            <footer class="footer-section">
+
+
+                <!-- Footer Top Section -->
+                <div class="footer-top-section">
+                    <!-- Footer Top Section Container -->
+                    <div class="footer-top-section-container">
+                        <!-- container -->
+                        <div class="container">
+                            <!-- row -->
+                            <div class="row">
+
+                                <!-- col-md-2 -->
+                                <div class="col-lg-2 col-md-2 col-sm-6 col-md-custom">
+
+                                    <!-- Widget Block ( Link ) -->
+                                    <div class="widget-block widget-block-link">
+                                        <!-- Widget Block Container -->
+                                        <div class="widget-block-container">
+
+                                            <!-- Widget Block Title -->
+                                            <div class="widget-block-title">
+                                                <h6>Software</h6>
+                                                <div class="hr-divider hr-divider-style-3 footerdivider"></div>
+                                            </div><!-- /End Widget Block Title -->
+                                            <!-- Widget Block Body -->
+                                            <div class="widget-block-body">
+                                                <!-- Links Block -->
+                                                <ul class="links-block">
+                                                    <li><a href="/software/download.aspx" title="Download">Download</a></li>
+                                                    <li><a href="/software/features.aspx" title="Features">Features</a></li>
+                                                    <li><a href="/software/supported-hardware.aspx" title="Supported Hardware">Supported Hardware</a></li>
+                                                    <li><a href="/solutions/" title="Solutions">Solutions</a></li>
+                                                    <li><a href="/products/" title="Software Products">Software Products</a></li>
+                                                    <li><a href="/ndi/" title="NDI">NDI</a></li>
+                                                </ul><!-- /End Links Block -->
+                                            </div><!-- /End Widget Block Body -->
+
+                                        </div><!-- /End Widget Block Container -->
+                                    </div><!-- /End Widget Block ( Link ) -->
+
+                                </div><!-- /End col-md-2 -->
+                                <!-- col-md-2 -->
+                                <div class="col-lg-2 col-md-2 col-sm-6">
+
+                                    <!-- Widget Block ( Link ) -->
+                                    <div class="widget-block widget-block-link">
+                                        <!-- Widget Block Container -->
+                                        <div class="widget-block-container">
+
+                                            <!-- Widget Block Title -->
+                                            <div class="widget-block-title">
+                                                <h6>Purchase</h6>
+                                                <div class="hr-divider hr-divider-style-3 footerdivider"></div>
+                                            </div><!-- /End Widget Block Title -->
+                                            <!-- Widget Block Body -->
+                                            <div class="widget-block-body">
+                                                <!-- Links Block -->
+                                                <ul class="links-block">
+                                                    <li><a href="/purchase/" title="Purchase">Buy vMix Software</a></li>
+                                                    <li><a href="/purchase/#comparisontable" title="Comparison Table">Comparison Table</a></li>
+                                                    <li><a href="/purchase/resellers.aspx" title="Find a Reseller">Find a Reseller</a></li>
+                                                    <li><a href="/purchase/upgrades.aspx" title="Upgrades">Upgrades</a></li>
+                                                    <li><a href="/purchase/virtual-sets.aspx" title="Virtual Sets">Virtual Sets</a></li>
+                                                    <li><a href="/purchase/churches.aspx" title="vMix For Churches">vMix For Churches</a></li>
+                                                </ul><!-- /End Links Block -->
+                                            </div><!-- /End Widget Block Body -->
+
+                                        </div><!-- /End Widget Block Container -->
+                                    </div><!-- /End Widget Block ( Link ) -->
+
+                                </div><!-- /End col-md-2 -->
+                                <!-- col-md-2 -->
+                                <div class="col-lg-2 col-md-2 col-sm-6">
+
+                                    <!-- Widget Block ( Link ) -->
+                                    <div class="widget-block widget-block-link">
+                                        <!-- Widget Block Container -->
+                                        <div class="widget-block-container">
+
+                                            <!-- Widget Block Title -->
+                                            <div class="widget-block-title">
+                                                <h6>Support</h6>
+                                                <div class="hr-divider hr-divider-style-3 footerdivider"></div>
+                                            </div><!-- /End Widget Block Title -->
+                                            <!-- Widget Block Body -->
+                                            <div class="widget-block-body">
+                                                <!-- Links Block -->
+                                                <ul class="links-block">
+                                                    <li><a href="/knowledgebase/" title="Knowledge Base">Knowledge Base</a></li>
+                                                    <li><a href="https://forums.vmix.com/" title="Forums">Forums</a></li>
+                                                    <li><a href="/help/" title="Documentation">Documentation</a></li>
+                                                    <li><a href="/purchase/resellers.aspx?Product=Premium+Support" title="Premium Support">Premium Support</a></li>
+                                                    <li><a href="/contact-us.aspx" title="Email Support">Email Support</a></li>
+                                                    <li><a href="/support/training-videos.aspx" title="Training Videos">Training Videos</a></li>
+                                                    <li><a href="/support/vulnerability-disclosure.aspx" title="Vulnerability Disclosure">Vulnerability Disclosure</a></li>
+                                                </ul><!-- /End Links Block -->
+                                            </div><!-- /End Widget Block Body -->
+
+                                        </div><!-- /End Widget Block Container -->
+                                    </div><!-- /End Widget Block ( Link ) -->
+
+                                </div><!-- /End col-md-2 -->
+                                <!-- col-md-3 -->
+                                <div class="col-lg-2 col-md-2 col-sm-6">
+                                    <!-- Widget Block ( Link ) -->
+                                    <div class="widget-block widget-block-link">
+                                        <!-- Widget Block Container -->
+                                        <div class="widget-block-container">
+
+                                            <!-- Widget Block Title -->
+                                            <div class="widget-block-title">
+                                                <h6>Links</h6>
+                                                <div class="hr-divider hr-divider-style-3 footerdivider"></div>
+                                            </div><!-- /End Widget Block Title -->
+                                            <!-- Widget Block Body -->
+                                            <div class="widget-block-body">
+                                                <!-- Links Block -->
+                                                <ul class="links-block">
+                                                    <li><a href="/brand-guidelines/" title="Brand Guidelines">Brand Guidelines</a></li>
+                                                    <li><a href="/contact-us.aspx" title="Email Support">Contact Us</a></li>
+                                                    <li><a href="/events/" title="Events">Events</a></li>
+                                                    <li><a href="/logos/" title="Logos">Logos</a></li>
+                                                    <li><a href="/partners/" title="Partners">Partners</a></li>
+                                                    <li><a href="/news/" title="News">Press Releases</a></li>
+                                                    <li><a href="/privacy-policy.aspx" title="Privacy Policy">Privacy Policy</a></li>
+						    <li><a href="/download/eula.txt" title="License Agreement">License Agreement</a></li>
+                                                    <li><a href="/live/" title="vMix Live">vMix Live</a></li>
+                                                </ul><!-- /End Links Block -->
+                                            </div><!-- /End Widget Block Body -->
+
+                                        </div><!-- /End Widget Block Container -->
+                                    </div><!-- /End Widget Block ( Link ) -->
+
+
+                                </div><!-- /End col-md-3 -->
+                                <!-- col-md-3 -->
+                                <div class="col-md-3">
+                                    <!-- Widget Block ( Facebook ) -->
+                                    <div class="widget-block widget-block-facebook">
+                                        <!-- Widget Block Container -->
+                                        <div class="widget-block-container">
+
+                                            <!-- Widget Block Title -->
+                                            <div class="widget-block-title">
+                                                <h6>Facebook</h6>
+                                            </div><!-- /End Widget Block Title -->
+                                            <!-- Widget Block Body -->
+                                            <div class="widget-block-body">
+                                                <div class="vmix-fblikebox"><a href="https://www.facebook.com/vmixhd/" class="vmix-fblikelink" target="_blank"><div class="vmix-fblikebox-inner"> Like vMix on Facebook</div></a></div>    
+                                            </div><!-- /End Widget Block Body -->
+                                        </div><!-- /End Widget Block Container -->
+                                    </div><!-- /End Widget Block ( Facebook ) -->
+                                    <!-- Widget Block ( YouTube ) -->
+                                    <div class="widget-block widget-block-youtube">
+                                        <!-- Widget Block Container -->
+                                        <div class="widget-block-container mb-10">
+                                            <!-- Widget Block Title -->
+                                            <div class="widget-block-title">
+                                                <h6>YouTube</h6>
+                                            </div><!-- /End Widget Block Title -->
+                                            <!-- Widget Block Body -->
+                                            <div class="widget-block-body">
+                                                <script src="https://apis.google.com/js/platform.js"></script>
+                                                <div class="g-ytsubscribe" data-channel="vmixcomau" data-layout="default" data-count="default"></div>
+                                            </div><!-- /End Widget Block Body -->
+
+                                        </div><!-- /End Widget Block Container -->
+                                    </div><!-- /End Widget Block ( SMA ) -->
+                                    <!-- Widget Block ( YouTube ) -->
+                                    <div class="widget-block widget-block-sma">
+                                        <!-- Widget Block Container -->
+                                        <div class="widget-block-container mb-0">
+                                            <!-- Widget Block Title -->
+                                            <div class="widget-block-title">
+                                            </div><!-- /End Widget Block Title -->
+                                            <!-- Widget Block Body -->
+                                            <div class="widget-block-body">
+                                             <a href="https://www.streamingmascotsalliance.com/" target="_blank"><img src="/images/2019/home/smamember.png" alt="Streaming Mascot Alliance Member" title="Streaming Mascot Alliance Member" /></a>
+                                            </div><!-- /End Widget Block Body -->
+
+                                        </div><!-- /End Widget Block Container -->
+                                    </div><!-- /End Widget Block ( SMA ) -->
+                                </div><!-- /End col-md-3 -->
+                            </div><!-- /End row -->
+                        </div><!-- /End container -->
+                    </div><!-- /End Footer Top Section Container -->
+                </div><!-- /End Footer Top Section -->
+                <!-- Footer copyright Section -->
+                <div class="footer-copyright-section">
+                    <!-- Footer copyright Section Container -->
+                    <div class="footer-copyright-section-container">
+                        <!-- container -->
+                        <div class="container">
+                            <!-- row -->
+                            <div class="row">
+                                <!-- copyright Widget ( Left ) -->
+                                <div class="copyright-widget widget-left-side">
+                                    <!-- copyright Widget Container -->
+                                    <div class="copyright-widget-container">
+                                        <!-- Info Block -->
+                                        <div class="info-block">
+                                            <!-- Info Block Container -->
+                                            <div class="info-block-container">
+                                                <p>Copyright &copy; <a href="http://www.studiocoast.com.au">StudioCoast Pty Ltd</a>. vMix is a registered trademark. NDI<sup><small>®</small></sup> is a registered trademark of Vizrt NDI AB.</p>
+                                            </div><!-- /End Info Block Container -->
+                                        </div><!-- /End Info Block -->
+                                    </div><!-- /End copyright Widget Container -->
+                                </div><!-- /End copyright Widget ( Left ) -->
+                                <!-- copyright Widget ( Right ) -->
+                                <div class="copyright-widget widget-right-side">
+                                    <!-- copyright Widget Container -->
+                                    <div class="copyright-widget-container">
+                                        <!-- Social Icons Block ( small ) -->
+                                        <div class="social-icons-block icons-transparent icons-sm icons-style-1">
+                                            <ul>
+
+                                                <li>
+                                                    <a href="https://www.facebook.com/vMixHD/" title="Facebook" target="_blank">
+                                                        <i class="fa fa-facebook" aria-hidden="true"></i>
+                                                        <i class="fa fa-facebook" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="https://www.youtube.com/user/vmixcomau" title="YouTube" target="_blank">
+                                                        <i class="fa fa-youtube-play" aria-hidden="true"></i>
+                                                        <i class="fa fa-youtube-play" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="https://www.instagram.com/vmixhd/" title="Instagram" target="_blank">
+                                                        <i class="fa fa-instagram" aria-hidden="true"></i>
+                                                        <i class="fa fa-instagram" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="https://blog.vmix.com/" title="Blog" target="_blank">
+                                                        <i class="fa fa-rss-square" aria-hidden="true"></i>
+                                                        <i class="fa fa-rss-square" aria-hidden="true"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div><!-- /End Social Icons Block ( small ) -->
+                                    </div><!-- /End copyright Widget Container -->
+                                </div><!-- /End copyright Widget ( Right ) -->
+                            </div><!-- /End row -->
+                        </div><!-- /End container -->
+                    </div><!-- /End Footer copyright Section Container -->
+                </div><!-- /End Footer copyright Section -->
+            </footer><!-- /End Footer Section -->
+</div>
+    
+
+        <!-- Java Script Files
+        ======================================================================== -->
+        <script type="text/javascript" src="/js/vendor/jquery.min.js"></script>
+        <script type="text/javascript" src="/js/vendor/bootstrap/js/bootstrap.min.js"></script>
+        <script type="text/javascript" src="/js/plugins.js"></script>
+        <script type="text/javascript" src="/js/scripts2.js"></script>
+
+                <script type="text/javascript">
+                    $(function () {
+                        var url = window.location.href;
+                        $(".navbar-nav li a").each(function () {
+                            if (url == (this.href)) {
+                                $(this).closest("li").addClass("current_page_item");
+
+                            }
+                        });
+                        $(".navbar-nav li.parent-list ul.submenu li.current_page_item a").each(function () {
+                            if (url == (this.href)) {
+                                $(this).closest("li.parent-list").addClass("current_page_item");
+
+                            }
+                        });
+                    });
+        </script>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-72890186-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-72890186-1');
+</script>
+<script>window.twttr = (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0],
+            t = window.twttr || {};
+        if (d.getElementById(id)) return t;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "https://platform.twitter.com/widgets.js";
+        fjs.parentNode.insertBefore(js, fjs);
+
+        t._e = [];
+        t.ready = function (f) {
+            t._e.push(f);
+        };
+
+        return t;
+    }(document, "script", "twitter-wjs"));</script>
+
+            
+        
+</body>
+</html>
