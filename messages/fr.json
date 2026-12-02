@@ -35,7 +35,7 @@
     "scrollToImages": "Descendre vers Images / Affiches",
     "published": "{count} créations publiées",
     "publishedLabel": "créations publiées",
-    "direction": "Direction créative d'{director}. {promise}"
+    "direction": "Direction créative de {director}. {promise}"
   },
   "sections": {
     "imagesTitle": "Images / Affiches",
