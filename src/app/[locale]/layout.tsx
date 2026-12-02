@@ -95,7 +95,7 @@ export default async function LocaleLayout({
             {t("skip")}
           </a>
           <Suspense fallback={<div className="h-16 border-b border-border" />}>
-            <SiteHeader name={site.name} logoUrl={site.logoUrl} />
+            <SiteHeader name={site.name} logoDarkUrl={site.logoUrl} logoLightUrl={null} />
           </Suspense>
           <div id="contenu" className="pt-16">
             {children}

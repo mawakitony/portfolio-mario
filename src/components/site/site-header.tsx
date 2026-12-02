@@ -1,9 +1,9 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
+import { BrandLogo } from "@/components/site/brand-logo";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { SectionLink } from "@/components/site/section-link";
@@ -12,7 +12,20 @@ import { ThemeToggle } from "@/components/site/theme-toggle";
 import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | null }) {
+export function SiteHeader({
+  name,
+  logoUrl,
+  logoLightUrl = null,
+  logoDarkUrl = null,
+}: {
+  name: string;
+  /** @deprecated Prefer logoDarkUrl / logoLightUrl */
+  logoUrl?: string | null;
+  logoLightUrl?: string | null;
+  logoDarkUrl?: string | null;
+}) {
+  const darkLogo = logoDarkUrl ?? logoUrl ?? null;
+  const lightLogo = logoLightUrl ?? null;
   const pathname = usePathname();
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
@@ -100,11 +113,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
           onNavigate={closeMenu}
           className="min-w-0 truncate text-sm font-medium tracking-[0.18em] text-foreground uppercase"
         >
-          {logoUrl ? (
-            <Image src={logoUrl} alt={name} width={160} height={48} className="h-8 w-auto max-w-[9.5rem] object-contain object-left" />
-          ) : (
-            name
-          )}
+          <BrandLogo name={name} logoLightUrl={lightLogo} logoDarkUrl={darkLogo} />
         </SectionLink>
         <nav aria-label={t("main")} className="hidden items-center gap-4 lg:flex">
           {siteSectionIds.map((section, index) => (

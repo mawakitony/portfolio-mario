@@ -58,6 +58,8 @@ export type SiteContent = {
   seoTitle: string;
   seoDescription: string;
   logoUrl: string | null;
+  /** Optional dark-on-light mark; null until provided in branding. */
+  logoLightUrl: string | null;
   portraitUrl: string | null;
 };
 
@@ -143,6 +145,7 @@ export async function getSiteContent(): Promise<SiteContent> {
     seoTitle: seo.success && seo.data.title ? seo.data.title : agency.name,
     seoDescription: seo.success && seo.data.description ? seo.data.description : fallbackDescription,
     logoUrl: await signAsset(logo),
+    logoLightUrl: null,
     portraitUrl: await signAsset(portrait),
   };
 }
