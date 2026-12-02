@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { CollaborateCta } from "@/components/site/collaborate-cta";
 import { CraftsMarquee } from "@/components/site/crafts-marquee";
 import { Hero } from "@/components/site/hero";
 import { LazyContactForm, LazyImageBoard, LazyVideoBand } from "@/components/site/lazy-mount";
@@ -9,11 +10,15 @@ import { motionPresets } from "@/components/site/motion/config";
 import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { ParallaxMedia } from "@/components/site/motion/parallax-media";
 import { RevealOnScroll } from "@/components/site/motion/reveal-on-scroll";
+import { ProcessSteps } from "@/components/site/process-steps";
 import { ExpertiseStrip, ServiceBoard } from "@/components/site/service-board";
+import { StatsStrip } from "@/components/site/stats-strip";
+import { TestimonialsBoard } from "@/components/site/testimonials-board";
 import { agency } from "@/lib/content/agency";
 import { getSiteContent } from "@/lib/content/settings";
 import { imageCardsFrom } from "@/lib/portfolio/image-cards";
 import { getPublishedProjects, getPublishedServices, videosOf } from "@/lib/portfolio/queries";
+import { getPublishedTestimonials } from "@/lib/portfolio/testimonials";
 
 export async function generateMetadata({
   params,
@@ -45,9 +50,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
 async function HomeContent() {
   const locale = await getLocale();
-  const [projectsResult, servicesResult, site, t] = await Promise.all([
+  const [projectsResult, servicesResult, testimonialsResult, site, t] = await Promise.all([
     getPublishedProjects(locale),
     getPublishedServices(locale),
+    getPublishedTestimonials(),
     getSiteContent(),
     getTranslations("sections"),
   ]);
@@ -56,6 +62,7 @@ async function HomeContent() {
   const images = imageCardsFrom(projects);
   const publishedServices = servicesResult.ok ? servicesResult.data : [];
   const services = publishedServices.length > 0 ? publishedServices : [...agency.services];
+  const testimonials = testimonialsResult.ok ? testimonialsResult.data : [];
 
   return (
     <main>
@@ -129,6 +136,10 @@ async function HomeContent() {
           />
         </div>
       </section>
+
+      <ProcessSteps />
+      <StatsStrip />
+      <TestimonialsBoard items={testimonials} />
 
       <section id="apropos" className="scroll-mt-24 border-t border-border">
         <div className="mx-auto w-full max-w-7xl px-6 py-24 md:px-10">
@@ -208,6 +219,8 @@ async function HomeContent() {
           </RevealOnScroll>
         </div>
       </section>
+
+      <CollaborateCta />
     </main>
   );
 }

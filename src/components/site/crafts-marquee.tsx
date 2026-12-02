@@ -56,6 +56,7 @@ export function CraftsMarquee() {
     <section
       ref={sectionRef}
       aria-label={t("expertise")}
+      id="marquee"
       className="marquee-section overflow-hidden border-y border-border py-5"
     >
       <div className="marquee-row">
