@@ -1,22 +1,30 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const SESSION_KEY = "mardigital-preloader-seen";
 
+function subscribe() {
+  return () => {};
+}
+
+function shouldShowPreloader() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    return !sessionStorage.getItem(SESSION_KEY);
+  } catch {
+    return false;
+  }
+}
+
 export function Preloader({ brand = "MARDIGITAL" }: { brand?: string }) {
-  const [visible, setVisible] = useState(false);
+  const show = useSyncExternalStore(subscribe, shouldShowPreloader, () => false);
   const [progress, setProgress] = useState(0);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    try {
-      if (sessionStorage.getItem(SESSION_KEY)) return;
-    } catch {
-      return;
-    }
+    if (!show) return;
 
-    setVisible(true);
     const started = performance.now();
     const duration = 1200;
     let frame = 0;
@@ -33,14 +41,14 @@ export function Preloader({ brand = "MARDIGITAL" }: { brand?: string }) {
       } catch {
         /* ignore */
       }
-      window.setTimeout(() => setVisible(false), 180);
+      window.setTimeout(() => setDone(true), 180);
     }
 
     frame = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [show]);
 
-  if (!visible) return null;
+  if (!show || done) return null;
 
   return (
     <div
