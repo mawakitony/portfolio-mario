@@ -57,11 +57,11 @@ export function Hero({
         style={{ transform: `translate3d(${shift.x}px, ${shift.y}px, 0)` }}
       >
         {/* Showreel poster placeholder — replace with muted looping video when the file is provided */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_26%,color-mix(in_srgb,var(--brand)_38%,transparent),transparent_26%),radial-gradient(ellipse_at_68%_48%,color-mix(in_srgb,var(--brand-deep)_22%,transparent),transparent_48%),radial-gradient(ellipse_at_6%_92%,color-mix(in_srgb,var(--brand-deep)_16%,transparent),transparent_36%)]" />
+        <div className="hero-glow absolute inset-0 bg-[radial-gradient(ellipse_at_78%_26%,color-mix(in_srgb,var(--brand)_38%,transparent),transparent_26%),radial-gradient(ellipse_at_68%_48%,color-mix(in_srgb,var(--brand-deep)_22%,transparent),transparent_48%),radial-gradient(ellipse_at_6%_92%,color-mix(in_srgb,var(--brand-deep)_16%,transparent),transparent_36%)]" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-transparent" />
-        <FlowField paths={leftField} className="absolute top-[-2%] -left-[12%] h-[96%] w-[48%] max-w-none opacity-80 [mask-image:linear-gradient(270deg,transparent,black_62%)]" />
-        <FlowField paths={rightField} className="absolute top-[-16%] -right-[6%] h-[132%] w-[84%] max-w-none [mask-image:linear-gradient(105deg,transparent,black_18%,black_72%,transparent)]" />
-        <FlowField paths={knotField} className="absolute top-[-8%] right-[-2%] h-[78%] w-[58%] max-w-none [mask-image:radial-gradient(circle_at_68%_38%,black,transparent_72%)]" />
+        <FlowField paths={leftField} className="hero-flow absolute top-[-2%] -left-[12%] hidden h-[96%] w-[48%] max-w-none opacity-80 md:block [mask-image:linear-gradient(270deg,transparent,black_62%)]" />
+        <FlowField paths={rightField} className="hero-flow absolute top-[-16%] -right-[6%] hidden h-[132%] w-[84%] max-w-none md:block [mask-image:linear-gradient(105deg,transparent,black_18%,black_72%,transparent)]" />
+        <FlowField paths={knotField} className="hero-flow absolute top-[-8%] right-[-2%] hidden h-[78%] w-[58%] max-w-none md:block [mask-image:radial-gradient(circle_at_68%_38%,black,transparent_72%)]" />
       </div>
       </motion.div>
       <div className="relative mx-auto flex w-full max-w-7xl flex-col px-6 pt-16 pb-24 md:px-10 md:pb-28">

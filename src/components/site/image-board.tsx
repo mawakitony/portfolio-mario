@@ -123,7 +123,7 @@ export function ImageBoard({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.35 }}
-                  className="group relative overflow-hidden rounded-[1.35rem] border border-border bg-card"
+                  className="group relative overflow-hidden rounded-[1.35rem] border border-border bg-card shadow-[var(--shadow-card)]"
                 >
                   <button
                     type="button"

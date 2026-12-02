@@ -44,7 +44,7 @@ export function ExpertiseStrip({ services }: { services: ServiceItem[] }) {
           return (
             <li key={service.key}>
               <RevealOnScroll variant="staggerDropDown" delay={index * 100}>
-                <article className="group flex h-full flex-col justify-between gap-8 rounded-2xl border border-border bg-gradient-to-b from-card to-secondary px-4 py-5 transition duration-300 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_12px_28px_color-mix(in_srgb,var(--brand)_22%,transparent)]">
+                <article className="group flex h-full flex-col justify-between gap-8 rounded-2xl border border-border bg-card px-4 py-5 shadow-[var(--shadow-card)] transition duration-300 motion-safe:hover:-translate-y-1">
                   <span className="flex items-center justify-between text-brand">
                     <span className="text-xs font-medium">{String(index + 1).padStart(2, "0")}</span>
                     <Icon className="size-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-6" aria-hidden />
@@ -73,7 +73,7 @@ export function ServiceBoard({ services }: { services: ServiceItem[] }) {
             <li key={service.key} id={service.slug} className={`scroll-mt-24 ${wide ? "md:col-span-3" : "md:col-span-2"}`}>
               <RevealOnScroll variant="staggerDropDown" delay={index * 100}>
                 <TiltCard>
-                  <article className="group relative flex h-full min-h-52 flex-col justify-between gap-8 overflow-hidden border border-border bg-gradient-to-br from-card to-secondary p-6 transition duration-300 hover:border-brand">
+                  <article className="group relative flex h-full min-h-52 flex-col justify-between gap-8 overflow-hidden border border-border bg-card p-6 shadow-[var(--shadow-card)] transition duration-300 hover:border-brand">
                     <span
                       className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       style={{

@@ -156,26 +156,33 @@
   --brand-foreground: #ffffff;
 
   /* Light theme (default when html is not .dark) */
-  --background: #f3f6fb;
-  --foreground: #020c47;
+  --background: #f6f8fb;
+  --foreground: #0b1630;
   --card: #ffffff;
-  --card-foreground: #020c47;
+  --card-foreground: #0b1630;
   --popover: #ffffff;
-  --popover-foreground: #020c47;
+  --popover-foreground: #0b1630;
   --primary: var(--brand);
   --primary-foreground: var(--brand-foreground);
-  --secondary: #e7eef8;
-  --secondary-foreground: #011f65;
-  --muted: #e7eef8;
-  --muted-foreground: #3d516f;
-  --accent: var(--brand-deep);
+  --secondary: #eef2f8;
+  --secondary-foreground: #0b1630;
+  --muted: #eef2f8;
+  --muted-foreground: #51607a;
+  --accent: #165fa8;
   --accent-foreground: #ffffff;
-  --border: color-mix(in srgb, var(--brand) 24%, transparent);
-  --input: color-mix(in srgb, var(--brand) 22%, transparent);
+  --border: #e2e8f0;
+  --input: #e2e8f0;
   --ring: var(--brand);
+  --brand-hover: #165fa8;
+  --shadow-card: 0 8px 30px rgba(11, 22, 48, 0.06);
   --type-color: var(--foreground);
   background: var(--background);
   color: var(--foreground);
+}
+
+.studio .surface-card {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
 }
 
 html.dark .studio {
@@ -196,13 +203,24 @@ html.dark .studio {
   --border: color-mix(in srgb, var(--brand) 32%, transparent);
   --input: color-mix(in srgb, var(--brand) 28%, transparent);
   --ring: var(--brand);
+  --brand-hover: var(--brand-deep);
+  --shadow-card: none;
   --type-color: #ffffff;
   background: var(--background);
   color: var(--foreground);
 }
 
 .studio .bg-primary:hover {
-  background: var(--brand-deep);
+  background: var(--brand-hover, var(--brand-deep));
+}
+
+/* Light: no luminous hero lines / soft atmosphere only */
+html:not(.dark) .studio .hero-flow {
+  opacity: 0.12;
+}
+
+html:not(.dark) .studio .hero-glow {
+  opacity: 0.35;
 }
 
 @media (pointer: fine) {
