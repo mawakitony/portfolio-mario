@@ -12,6 +12,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { WhatsAppFab } from "@/components/site/whatsapp-fab";
 import { routing } from "@/i18n/routing";
 import { getSiteContent } from "@/lib/content/settings";
+import { defaultOgImages, languageAlternates } from "@/lib/seo";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -26,23 +27,29 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const [site, t] = await Promise.all([getSiteContent(), getTranslations({ locale, namespace: "meta" })]);
-  const languages = Object.fromEntries(routing.locales.map((code) => [code, `/${code}`]));
+  const title = site.seoTitle || t("titleDefault");
+  const description = site.seoDescription || t("description");
+  const ogDescription = site.seoDescription || t("ogDescription");
 
   return {
-    title: { default: site.seoTitle || t("titleDefault"), template: t("titleTemplate") },
-    description: site.seoDescription || t("description"),
+    title: { default: title, template: t("titleTemplate") },
+    description,
     openGraph: {
+      type: "website",
       locale: locale === "en" ? "en_US" : "fr_FR",
       siteName: site.name,
-      title: site.seoTitle || t("titleDefault"),
-      description: site.seoDescription || t("ogDescription"),
+      title,
+      description: ogDescription,
+      url: `${siteUrl}/${locale}`,
+      images: defaultOgImages(site.name),
     },
-    alternates: {
-      languages: {
-        ...languages,
-        "x-default": "/fr",
-      },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: ogDescription,
+      images: [defaultOgImages(site.name)[0].url],
     },
+    alternates: languageAlternates(),
   };
 }
 

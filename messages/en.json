@@ -129,5 +129,14 @@
   },
   "footer": {
     "creativeDirection": "{legalName}. Creative direction by {director}."
+  },
+  "errors": {
+    "notFoundCode": "404",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This address does not match any published page.",
+    "notFoundHome": "Back to home",
+    "errorTitle": "This page could not be displayed.",
+    "errorBody": "A temporary error prevented loading. Please try again shortly.",
+    "errorRetry": "Try again"
   }
 }

@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
-export default function PortfolioPage() {
-  redirect("/#images");
+export default async function PortfolioPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  redirect(`/${locale}/#images`);
 }

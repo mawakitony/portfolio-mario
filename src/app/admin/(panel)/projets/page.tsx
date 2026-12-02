@@ -132,7 +132,7 @@ export default async function ProjectsPage({
                     </Button>
                     {project.status === "published" ? (
                       <Button asChild size="sm">
-                        <a href={`/portfolio/${project.slug}`} target="_blank" rel="noreferrer">
+                        <a href={`/fr/portfolio/${project.slug}`} target="_blank" rel="noreferrer">
                           Voir sur mon site
                         </a>
                       </Button>

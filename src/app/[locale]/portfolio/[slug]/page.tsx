@@ -15,6 +15,7 @@ import {
   videosOf,
   type PublicProject,
 } from "@/lib/portfolio/queries";
+import { buildPageMetadata, defaultOgImages } from "@/lib/seo";
 
 export const instant = false;
 
@@ -28,11 +29,18 @@ export async function generateMetadata({
   if (!result.ok || !result.data) return { title: "Projet" };
   const project = result.data;
   const cover = coverOf(project);
-  return {
-    title: project.seoTitle || project.title,
-    description: project.seoDescription || project.excerpt || undefined,
-    openGraph: cover?.url ? { images: [{ url: cover.url, alt: cover.alt_text || project.title }] } : undefined,
-  };
+  const title = project.seoTitle || project.title;
+  const description = project.seoDescription || project.excerpt || title;
+  const images = cover?.url
+    ? [{ url: cover.url, alt: cover.alt_text || project.title }]
+    : defaultOgImages(title);
+  return buildPageMetadata({
+    locale,
+    title,
+    description,
+    path: `/portfolio/${project.slug}`,
+    images,
+  });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

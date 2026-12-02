@@ -5,5 +5,5 @@ export const instant = false;
 
 export default async function ShowreelPage() {
   const locale = await getLocale();
-  redirect(`/${locale}#videos`);
+  redirect(`/${locale}/#videos`);
 }

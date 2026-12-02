@@ -48,7 +48,7 @@ export default async function EditPublicationPage({ params }: { params: Promise<
         {project.status === "published" ? (
           <>
             <Button asChild>
-              <a href={`/portfolio/${project.slug}`} target="_blank" rel="noreferrer">
+              <a href={`/fr/portfolio/${project.slug}`} target="_blank" rel="noreferrer">
                 Voir sur mon site
               </a>
             </Button>

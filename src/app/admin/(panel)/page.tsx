@@ -49,7 +49,7 @@ export default async function AdminHomePage() {
         <QuickLink href="/admin/publications/nouvelle" icon={Plus} label="Ajouter une publication" />
         <QuickLink href="/admin/mediatheque" icon={Images} label="Médias" />
         <QuickLink href="/admin/messages" icon={Mail} label="Messages" />
-        <QuickLink href="/#images" icon={Sparkles} label="Voir le site" />
+        <QuickLink href="/fr/#images" icon={Sparkles} label="Voir le site" />
       </section>
 
       <section>

@@ -4,6 +4,7 @@ import { Play, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { VideoEmbed } from "@/components/site/video-embed";
+import { Link } from "@/i18n/navigation";
 import type { PublicMedia, PublicProject } from "@/lib/portfolio/queries";
 import { cn } from "@/lib/utils";
 
@@ -220,9 +221,9 @@ function ProjectSheet({ project, onClose }: { project: PublicProject; onClose: (
             ))}
           </div>
         ) : null}
-        <a href={`/portfolio/${project.slug}`} className="mt-8 inline-block text-sm font-medium underline underline-offset-4">
+        <Link href={`/portfolio/${project.slug}`} className="mt-8 inline-block text-sm font-medium underline underline-offset-4">
           Ouvrir la page partageable
-        </a>
+        </Link>
       </div>
     </div>
   );

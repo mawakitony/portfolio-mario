@@ -1,8 +1,14 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
+import { siteConfig } from "@/config/site";
 import { agency } from "@/lib/content/agency";
 import { createSupabasePublicClient } from "@/lib/supabase/public";
+
+function socialOrConfig(value: string | null | undefined, fallback: string) {
+  if (typeof value === "string" && value.length > 0) return value;
+  return fallback.length > 0 ? fallback : null;
+}
 
 const text = z.string().trim().min(1);
 
@@ -117,9 +123,9 @@ export async function getSiteContent(): Promise<SiteContent> {
       ["Instagram", configured.instagram],
       ["Facebook", configured.facebook],
       ["TikTok", configured.tiktok],
-      ["YouTube", configured.youtube],
-      ["Behance", configured.behance ?? "https://www.behance.net/mariodesign2"],
-      ["LinkedIn", configured.linkedin],
+      ["YouTube", socialOrConfig(configured.youtube, siteConfig.social.youtube)],
+      ["Behance", socialOrConfig(configured.behance, siteConfig.social.behance)],
+      ["LinkedIn", socialOrConfig(configured.linkedin, siteConfig.social.linkedin)],
     ] as const
   ).flatMap(([label, href]) => (typeof href === "string" && href.length > 0 ? [{ label, href }] : []));
 

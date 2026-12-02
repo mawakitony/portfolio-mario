@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ImageBoard } from "@/components/site/image-board";
 import { imageCardsFrom } from "@/lib/portfolio/image-cards";
 import { getPublishedProjects } from "@/lib/portfolio/queries";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -12,10 +13,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return {
+  return buildPageMetadata({
+    locale,
     title: t("galleryTitle"),
     description: t("galleryDescription"),
-  };
+    path: "/galerie",
+  });
 }
 
 export default async function GalleryPage({ params }: { params: Promise<{ locale: string }> }) {

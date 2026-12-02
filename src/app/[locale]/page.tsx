@@ -18,6 +18,7 @@ import { agency } from "@/lib/content/agency";
 import { getSiteContent } from "@/lib/content/settings";
 import { imageCardsFrom } from "@/lib/portfolio/image-cards";
 import { getPublishedProjects, getPublishedServices, videosOf } from "@/lib/portfolio/queries";
+import { buildPageMetadata } from "@/lib/seo";
 import { getPublishedTestimonials } from "@/lib/portfolio/testimonials";
 
 export async function generateMetadata({
@@ -26,13 +27,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const site = await getSiteContent();
+  const [site, t] = await Promise.all([
+    getSiteContent(),
+    getTranslations({ locale, namespace: "meta" }),
+  ]);
+  const meta = buildPageMetadata({
+    locale,
+    title: site.seoTitle || t("titleDefault"),
+    description: site.seoDescription || t("description"),
+    path: "",
+  });
   return {
-    title: { absolute: site.seoTitle },
-    description: site.seoDescription,
-    openGraph: {
-      locale: locale === "en" ? "en_US" : "fr_FR",
-    },
+    ...meta,
+    title: { absolute: site.seoTitle || t("titleDefault") },
   };
 }
 

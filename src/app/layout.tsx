@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/site/theme-provider";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +30,11 @@ export const metadata: Metadata = {
     title: "MARDIGITAL",
     description:
       "Agence de direction créative dirigée par Amevor Kossi Mario. The Brand World.",
+    images: [{ url: siteConfig.ogImage, alt: siteConfig.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,

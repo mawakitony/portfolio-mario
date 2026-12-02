@@ -43,3 +43,8 @@ next-env.d.ts
 
 # local recordings
 *.mp4
+
+# local preview captures / measure artifacts (not for production)
+/preview-shots/
+/scripts/
+/measure-*.json
