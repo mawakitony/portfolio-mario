@@ -5,9 +5,12 @@ import type { AdminCategory, ExternalLink } from "@/lib/admin/types";
 type ProjectValues = {
   id: string;
   title: string;
+  title_en?: string | null;
   slug: string;
   excerpt: string | null;
+  excerpt_en?: string | null;
   description: string | null;
+  description_en?: string | null;
   client_name: string | null;
   year: number | null;
   tools: string[] | null;
@@ -15,7 +18,9 @@ type ProjectValues = {
   is_featured: boolean;
   sort_order: number;
   seo_title: string | null;
+  seo_title_en?: string | null;
   seo_description: string | null;
+  seo_description_en?: string | null;
 };
 
 export function ProjectFields({
@@ -50,6 +55,34 @@ export function ProjectFields({
       <Field label="Description" hint="Le texte de la page. Tu peux raconter le contexte, la demande et le résultat.">
         <textarea name="description" defaultValue={project?.description ?? ""} className={areaClass} />
       </Field>
+      <details className="border border-border px-4 py-3">
+        <summary className="cursor-pointer text-sm">Version anglaise (facultatif)</summary>
+        <div className="mt-5 grid gap-5">
+          <p className="text-xs text-muted-foreground">
+            Si un champ EN est vide, le site affiche automatiquement la version française.
+          </p>
+          <Field label="Titre EN">
+            <input name="titleEn" maxLength={160} defaultValue={project?.title_en ?? ""} className={controlClass} />
+          </Field>
+          <Field label="Description courte EN">
+            <textarea name="excerptEn" maxLength={300} defaultValue={project?.excerpt_en ?? ""} className={areaClass} />
+          </Field>
+          <Field label="Description EN">
+            <textarea name="descriptionEn" defaultValue={project?.description_en ?? ""} className={areaClass} />
+          </Field>
+          <Field label="Titre SEO EN" hint="Facultatif. 70 caractères maximum.">
+            <input name="seoTitleEn" maxLength={70} defaultValue={project?.seo_title_en ?? ""} className={controlClass} />
+          </Field>
+          <Field label="Description SEO EN" hint="Facultatif. 180 caractères maximum.">
+            <textarea
+              name="seoDescriptionEn"
+              maxLength={180}
+              defaultValue={project?.seo_description_en ?? ""}
+              className={areaClass}
+            />
+          </Field>
+        </div>
+      </details>
       <Field label="Client" hint="Facultatif. Exemple : Musée des civilisations.">
         <input name="clientName" defaultValue={project?.client_name ?? ""} className={controlClass} />
       </Field>

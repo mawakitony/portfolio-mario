@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ImageBoard } from "@/components/site/image-board";
 import { imageCardsFrom } from "@/lib/portfolio/image-cards";
@@ -31,7 +31,8 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
 }
 
 async function GalleryContent() {
-  const [result, t] = await Promise.all([getPublishedProjects(), getTranslations()]);
+  const locale = await getLocale();
+  const [result, t] = await Promise.all([getPublishedProjects(locale), getTranslations()]);
   const cards = result.ok ? imageCardsFrom(result.data) : [];
 
   return (

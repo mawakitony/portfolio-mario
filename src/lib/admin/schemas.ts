@@ -22,9 +22,12 @@ const optionalUrl = z
 
 export const projectFieldsSchema = z.object({
   title: z.string().trim().min(1, "Le titre est obligatoire.").max(160, "Le titre est trop long."),
+  titleEn: optionalText(160, "Le titre EN"),
   slug,
   excerpt: optionalText(300, "La description courte"),
+  excerptEn: optionalText(300, "La description courte EN"),
   description: optionalText(20000, "La description"),
+  descriptionEn: optionalText(20000, "La description EN"),
   clientName: optionalText(160, "Le client"),
   year: z
     .string()
@@ -41,7 +44,9 @@ export const projectFieldsSchema = z.object({
   sortOrder: z.coerce.number().int().min(0).max(9999),
   status: z.enum(["draft", "published"]),
   seoTitle: optionalText(70, "Le titre SEO"),
+  seoTitleEn: optionalText(70, "Le titre SEO EN"),
   seoDescription: optionalText(180, "La description SEO"),
+  seoDescriptionEn: optionalText(180, "La description SEO EN"),
 });
 
 export const externalLinkSchema = z.object({

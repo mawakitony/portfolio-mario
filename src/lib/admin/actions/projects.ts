@@ -107,8 +107,8 @@ async function saveLinks(
   return error ? "Les liens externes n'ont pas été enregistrés." : null;
 }
 
-function projectPayload(input: z.infer<typeof projectFieldsSchema>) {
-  return {
+function projectPayload(input: z.infer<typeof projectFieldsSchema>, withEnglish = true) {
+  const base = {
     title: input.title,
     slug: input.slug,
     excerpt: input.excerpt,
@@ -122,6 +122,19 @@ function projectPayload(input: z.infer<typeof projectFieldsSchema>) {
     seo_title: input.seoTitle,
     seo_description: input.seoDescription,
   };
+  if (!withEnglish) return base;
+  return {
+    ...base,
+    title_en: input.titleEn,
+    excerpt_en: input.excerptEn,
+    description_en: input.descriptionEn,
+    seo_title_en: input.seoTitleEn,
+    seo_description_en: input.seoDescriptionEn,
+  };
+}
+
+function missingEnglishColumns(message: string | undefined) {
+  return Boolean(message && /title_en|excerpt_en|description_en|seo_title_en|seo_description_en/i.test(message));
 }
 
 export async function saveProjectAction(
@@ -131,9 +144,12 @@ export async function saveProjectAction(
   await requireAdmin();
   const parsed = projectFieldsSchema.safeParse({
     title: formData.get("title"),
+    titleEn: formData.get("titleEn"),
     slug: formData.get("slug"),
     excerpt: formData.get("excerpt"),
+    excerptEn: formData.get("excerptEn"),
     description: formData.get("description"),
+    descriptionEn: formData.get("descriptionEn"),
     clientName: formData.get("clientName"),
     year: formData.get("year"),
     tools: splitList(formData.get("tools")),
@@ -142,7 +158,9 @@ export async function saveProjectAction(
     sortOrder: formData.get("sortOrder") || "0",
     status: formData.get("status"),
     seoTitle: formData.get("seoTitle"),
+    seoTitleEn: formData.get("seoTitleEn"),
     seoDescription: formData.get("seoDescription"),
+    seoDescriptionEn: formData.get("seoDescriptionEn"),
   });
 
   if (!parsed.success) {
@@ -163,25 +181,27 @@ export async function saveProjectAction(
   }
 
   if (!id) {
-    const { data, error } = await supabase
-      .from("projects")
-      .insert(projectPayload(parsed.data))
-      .select("id")
-      .single();
-    if (error || !data) return fail("Le projet n'a pas pu être créé.");
+    let created = await supabase.from("projects").insert(projectPayload(parsed.data)).select("id").single();
+    if (created.error && missingEnglishColumns(created.error.message)) {
+      created = await supabase.from("projects").insert(projectPayload(parsed.data, false)).select("id").single();
+    }
+    if (created.error || !created.data) return fail("Le projet n'a pas pu être créé.");
 
-    const categoryError = await replaceCategories(supabase, data.id, parsed.data.categoryIds);
+    const categoryError = await replaceCategories(supabase, created.data.id, parsed.data.categoryIds);
     if (categoryError) return fail(categoryError === "categories" ? "Les catégories n'ont pas été associées." : categoryError);
 
-    const mediaError = await syncVisibility(supabase, data.id, parsed.data.status);
+    const mediaError = await syncVisibility(supabase, created.data.id, parsed.data.status);
     if (mediaError) return fail(mediaError);
 
-    const linkWarning = links.data.length > 0 ? await saveLinks(supabase, data.id, links.data) : null;
+    const linkWarning = links.data.length > 0 ? await saveLinks(supabase, created.data.id, links.data) : null;
     refreshPublicContent(parsed.data.slug);
-    redirect(`/admin/projets/${data.id}?etape=2&notice=${linkWarning ? "liens" : "cree"}`);
+    redirect(`/admin/projets/${created.data.id}?etape=2&notice=${linkWarning ? "liens" : "cree"}`);
   }
 
-  const { error } = await supabase.from("projects").update(projectPayload(parsed.data)).eq("id", id);
+  let { error } = await supabase.from("projects").update(projectPayload(parsed.data)).eq("id", id);
+  if (error && missingEnglishColumns(error.message)) {
+    ({ error } = await supabase.from("projects").update(projectPayload(parsed.data, false)).eq("id", id));
+  }
   if (error) {
     if (error.code === "23505") return fail("Cette adresse de page est déjà utilisée.");
     return fail("Le projet n'a pas pu être enregistré.");

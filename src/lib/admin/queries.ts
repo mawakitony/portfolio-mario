@@ -354,21 +354,39 @@ export async function getAdminProject(id: string) {
   const { data, error } = await supabase
     .from("projects")
     .select(
-      `id, title, slug, excerpt, description, client_name, year, tools, status, is_featured,
-       sort_order, seo_title, seo_description, project_categories (category_id)`,
+      `id, title, title_en, slug, excerpt, excerpt_en, description, description_en, client_name, year, tools, status, is_featured,
+       sort_order, seo_title, seo_title_en, seo_description, seo_description_en, project_categories (category_id)`,
     )
     .eq("id", id)
     .maybeSingle();
-  if (error) return { ok: false as const, reason: "error" as const };
-  if (!data) return { ok: false as const, reason: "missing" as const };
+
+  let row: Record<string, unknown> | null = data as Record<string, unknown> | null;
+  let rowError = error;
+  if (rowError) {
+    const fallback = await supabase
+      .from("projects")
+      .select(
+        `id, title, slug, excerpt, description, client_name, year, tools, status, is_featured,
+         sort_order, seo_title, seo_description, project_categories (category_id)`,
+      )
+      .eq("id", id)
+      .maybeSingle();
+    row = (fallback.data as Record<string, unknown> | null) ?? null;
+    rowError = fallback.error;
+  }
+  if (rowError) return { ok: false as const, reason: "error" as const };
+  if (!row) return { ok: false as const, reason: "missing" as const };
 
   const parsed = z
     .object({
       id: z.uuid(),
       title: z.string(),
+      title_en: z.string().nullable().optional(),
       slug: z.string(),
       excerpt: z.string().nullable(),
+      excerpt_en: z.string().nullable().optional(),
       description: z.string().nullable(),
+      description_en: z.string().nullable().optional(),
       client_name: z.string().nullable(),
       year: z.number().nullable(),
       tools: z.array(z.string()).nullable(),
@@ -376,10 +394,12 @@ export async function getAdminProject(id: string) {
       is_featured: z.boolean(),
       sort_order: z.number(),
       seo_title: z.string().nullable(),
+      seo_title_en: z.string().nullable().optional(),
       seo_description: z.string().nullable(),
+      seo_description_en: z.string().nullable().optional(),
       project_categories: z.array(z.object({ category_id: z.uuid() })).nullable(),
     })
-    .safeParse(data);
+    .safeParse(row);
   if (!parsed.success) return { ok: false as const, reason: "error" as const };
 
   const linksQuery = await supabase.from("projects").select("external_links").eq("id", id).maybeSingle();

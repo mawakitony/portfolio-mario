@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/site/contact-form";
 import { Hero } from "@/components/site/hero";
@@ -45,9 +45,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 }
 
 async function HomeContent() {
+  const locale = await getLocale();
   const [projectsResult, servicesResult, site, t] = await Promise.all([
-    getPublishedProjects(),
-    getPublishedServices(),
+    getPublishedProjects(locale),
+    getPublishedServices(locale),
     getSiteContent(),
     getTranslations("sections"),
   ]);

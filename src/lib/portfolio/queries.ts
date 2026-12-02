@@ -30,16 +30,21 @@ const mediaSchema = z.object({
 const projectRowSchema = z.object({
   id: z.string(),
   title: z.string(),
+  title_en: z.string().nullable().optional(),
   slug: z.string(),
   excerpt: z.string().nullable(),
+  excerpt_en: z.string().nullable().optional(),
   description: z.string().nullable(),
+  description_en: z.string().nullable().optional(),
   client_name: z.string().nullable(),
   year: z.number().nullable(),
   tools: z.array(z.string()).nullable(),
   is_featured: z.boolean(),
   sort_order: z.number(),
   seo_title: z.string().nullable(),
+  seo_title_en: z.string().nullable().optional(),
   seo_description: z.string().nullable(),
+  seo_description_en: z.string().nullable().optional(),
   project_categories: z
     .array(
       z.object({
@@ -54,12 +59,20 @@ const projectRowSchema = z.object({
 const serviceRowSchema = z.object({
   id: z.string(),
   title: z.string(),
+  title_en: z.string().nullable().optional(),
   slug: z.string(),
   summary: z.string().nullable(),
+  summary_en: z.string().nullable().optional(),
   body: z.string().nullable(),
+  body_en: z.string().nullable().optional(),
   items: z.array(z.string()).nullable(),
   sort_order: z.number(),
 });
+
+function localizedText(fr: string | null, en: string | null | undefined, locale: string) {
+  if (locale === "en" && en && en.trim().length > 0) return en;
+  return fr;
+}
 
 export type PublicCategory = {
   name: string;
@@ -101,9 +114,19 @@ export type PublicService = {
 
 export type LoadResult<T> = { ok: true; data: T } | { ok: false };
 
-const projectSelect = `
+const projectSelectBase = `
   id, title, slug, excerpt, description, client_name, year, tools,
   is_featured, sort_order, seo_title, seo_description,
+  project_categories (sort_order, categories (name, slug, sort_order)),
+  project_media (
+    id, bucket, storage_path, mime_type, kind, alt_text, caption, role,
+    sort_order, visibility, provider, external_url, external_id, poster_media_id
+  )
+`;
+
+const projectSelect = `
+  id, title, title_en, slug, excerpt, excerpt_en, description, description_en, client_name, year, tools,
+  is_featured, sort_order, seo_title, seo_title_en, seo_description, seo_description_en,
   project_categories (sort_order, categories (name, slug, sort_order)),
   project_media (
     id, bucket, storage_path, mime_type, kind, alt_text, caption, role,
@@ -152,20 +175,21 @@ async function signMedia(
 function normalizeProject(
   row: z.infer<typeof projectRowSchema>,
   media: PublicMedia[],
+  locale = "fr",
 ): PublicProject {
   return {
     id: row.id,
-    title: row.title,
+    title: localizedText(row.title, row.title_en, locale) ?? row.title,
     slug: row.slug,
-    excerpt: row.excerpt,
-    description: row.description,
+    excerpt: localizedText(row.excerpt, row.excerpt_en, locale),
+    description: localizedText(row.description, row.description_en, locale),
     clientName: row.client_name,
     year: row.year,
     tools: row.tools ?? [],
     isFeatured: row.is_featured,
     sortOrder: row.sort_order,
-    seoTitle: row.seo_title,
-    seoDescription: row.seo_description,
+    seoTitle: localizedText(row.seo_title, row.seo_title_en, locale),
+    seoDescription: localizedText(row.seo_description, row.seo_description_en, locale),
     categories: asCategories(row.project_categories),
     media,
     likeCount: null,
@@ -184,17 +208,33 @@ export function videosOf(project: PublicProject): PublicMedia[] {
   return project.media.filter((item) => item.kind === "video" || item.kind === "embed");
 }
 
-export async function getPublishedProjects(): Promise<LoadResult<PublicProject[]>> {
+export async function getPublishedProjects(locale = "fr"): Promise<LoadResult<PublicProject[]>> {
   "use cache";
   cacheTag("projects");
   cacheLife(publicContentCache);
 
   const supabase = createSupabasePublicClient();
-  const { data, error } = await supabase
-    .from("projects")
-    .select(projectSelect)
-    .eq("status", "published")
-    .order("sort_order", { ascending: true });
+  let data: unknown = null;
+  let error: { code?: string; message?: string } | null = null;
+  {
+    const first = await supabase
+      .from("projects")
+      .select(projectSelect)
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+    data = first.data;
+    error = first.error;
+  }
+
+  if (error) {
+    const fallback = await supabase
+      .from("projects")
+      .select(projectSelectBase)
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+    data = fallback.data;
+    error = fallback.error;
+  }
 
   if (error) {
     console.error("projects", error.code);
@@ -208,7 +248,7 @@ export async function getPublishedProjects(): Promise<LoadResult<PublicProject[]
   }
 
   const projects = await Promise.all(
-    parsed.data.map(async (row) => normalizeProject(row, await signMedia(row.project_media ?? []))),
+    parsed.data.map(async (row) => normalizeProject(row, await signMedia(row.project_media ?? []), locale)),
   );
   const withLikes = await attachLikeCounts(supabase, projects);
 
@@ -238,23 +278,40 @@ async function attachLikeCounts(
 
 export async function getPublishedProject(
   slug: string,
+  locale = "fr",
 ): Promise<LoadResult<PublicProject | null>> {
-  const result = await getPublishedProjects();
+  const result = await getPublishedProjects(locale);
   if (!result.ok) return result;
   return { ok: true, data: result.data.find((project) => project.slug === slug) ?? null };
 }
 
-export async function getPublishedServices(): Promise<LoadResult<PublicService[]>> {
+export async function getPublishedServices(locale = "fr"): Promise<LoadResult<PublicService[]>> {
   "use cache";
   cacheTag("services");
   cacheLife(publicContentCache);
 
   const supabase = createSupabasePublicClient();
-  const { data, error } = await supabase
-    .from("services")
-    .select("id, title, slug, summary, body, items, sort_order")
-    .eq("status", "published")
-    .order("sort_order", { ascending: true });
+  let data: unknown = null;
+  let error: { code?: string; message?: string } | null = null;
+  {
+    const first = await supabase
+      .from("services")
+      .select("id, title, title_en, slug, summary, summary_en, body, body_en, items, sort_order")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+    data = first.data;
+    error = first.error;
+  }
+
+  if (error) {
+    const fallback = await supabase
+      .from("services")
+      .select("id, title, slug, summary, body, items, sort_order")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true });
+    data = fallback.data;
+    error = fallback.error;
+  }
 
   if (error) {
     console.error("services", error.code);
@@ -271,10 +328,10 @@ export async function getPublishedServices(): Promise<LoadResult<PublicService[]
     ok: true,
     data: parsed.data.map((row) => ({
       id: row.id,
-      title: row.title,
+      title: localizedText(row.title, row.title_en, locale) ?? row.title,
       slug: row.slug,
-      summary: row.summary,
-      body: row.body,
+      summary: localizedText(row.summary, row.summary_en, locale),
+      body: localizedText(row.body, row.body_en, locale),
       items: row.items ?? [],
       sortOrder: row.sort_order,
     })),
