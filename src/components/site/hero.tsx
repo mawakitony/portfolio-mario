@@ -86,14 +86,14 @@ export function Hero({
                   duration: 1400,
                   color: "var(--type-color)",
                   className:
-                    "block max-w-full overflow-hidden font-extrabold text-[clamp(1.45rem,min(8.4vw,calc((100vw-3rem)/12.2)),8.5rem)] leading-[0.92] tracking-[-0.07em] text-foreground uppercase whitespace-nowrap",
+                    "block max-w-full overflow-hidden font-extrabold text-[clamp(1.75rem,calc((100vw-3rem)/5.95),8.5rem)] leading-[0.92] tracking-[-0.07em] text-foreground uppercase whitespace-nowrap",
                 },
                 {
                   text: signature,
                   duration: 1600,
                   color: "color-mix(in srgb, var(--type-color) 90%, transparent)",
                   className:
-                    "mt-3 block max-w-full font-bold text-[clamp(1.15rem,min(3.8vw,calc((100vw-3rem)/18)),3.25rem)] leading-tight tracking-[-0.035em] text-balance text-foreground/90",
+                    "mt-3 block max-w-full font-bold text-[clamp(1.2rem,calc((100vw-3rem)/9.4),3.25rem)] leading-[1.05] tracking-[-0.035em] text-foreground/90",
                 },
               ]}
             />
