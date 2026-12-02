@@ -22,12 +22,17 @@ const crafts: { label: string; Icon: LucideIcon }[] = [
   { label: "Formation", Icon: GraduationCap },
 ];
 
-const apps: { name: string; src: string; kind: "svg" | "png" | "placeholder" }[] = [
+type AppItem =
+  | { name: string; kind: "svg" | "png"; src: string }
+  | { name: string; kind: "text" };
+
+const apps: AppItem[] = [
   { name: "Photoshop", src: "/icons/apps/photoshop.svg", kind: "svg" },
   { name: "Illustrator", src: "/icons/apps/illustrator.svg", kind: "svg" },
   { name: "Premiere Pro", src: "/icons/apps/premiere-pro.svg", kind: "svg" },
   { name: "After Effects", src: "/icons/apps/after-effects.svg", kind: "svg" },
-  { name: "DaVinci Resolve", src: "/icons/apps/davinci-resolve.svg", kind: "placeholder" },
+  // Texte en attendant le fichier logo officiel Blackmagic.
+  { name: "DaVinci Resolve", kind: "text" },
   { name: "CapCut", src: "/icons/apps/capcut.svg", kind: "svg" },
   { name: "vMix", src: "/icons/apps/vmix.png", kind: "png" },
 ];
@@ -62,8 +67,8 @@ export function CraftsMarquee() {
       <div className="marquee-row">
         <div className="marquee-track flex w-max gap-10 whitespace-nowrap text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">
           {craftLoop.map(({ label, Icon }, index) => (
-            <span key={`${label}-${index}`} className="inline-flex items-center gap-3">
-              <Icon className="size-4 text-brand" aria-hidden />
+            <span key={`${label}-${index}`} className="inline-flex h-6 items-center gap-3 md:h-7">
+              <Icon className="size-4 shrink-0 text-brand" aria-hidden />
               <span>{label}</span>
             </span>
           ))}
@@ -75,19 +80,21 @@ export function CraftsMarquee() {
           {appLoop.map((app, index) => (
             <span
               key={`${app.name}-${index}`}
-              className="app-logo-item inline-flex items-center gap-2.5"
-              title={app.kind === "placeholder" ? `${app.name} (placeholder)` : app.name}
+              className="app-logo-item inline-flex h-5 items-center gap-2.5 md:h-6"
+              title={app.name}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={app.src}
-                alt=""
-                width={22}
-                height={22}
-                className={cn("app-logo size-[22px] object-contain", app.kind === "png" && "app-logo-raster")}
-                loading="lazy"
-                decoding="async"
-              />
+              {app.kind !== "text" ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={app.src}
+                  alt=""
+                  width={24}
+                  height={24}
+                  className={cn("app-logo shrink-0 object-contain", app.kind === "png" && "app-logo-raster")}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : null}
               <span>{app.name}</span>
             </span>
           ))}

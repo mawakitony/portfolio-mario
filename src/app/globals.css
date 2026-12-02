@@ -268,24 +268,38 @@ html:not(.dark) .studio .hero-glow {
   }
 }
 
+/* Logos couleur : pas d'invert (sinon carrés blancs). Hauteur fixe 20→24. */
 .app-logo {
-  filter: grayscale(1) brightness(0);
-  opacity: 0.55;
-  transition: filter 0.2s ease, opacity 0.2s ease;
+  width: 20px;
+  height: 20px;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-html.dark .app-logo {
-  filter: grayscale(1) brightness(0) invert(1);
-  opacity: 0.72;
+@media (min-width: 768px) {
+  .app-logo {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 .app-logo-item:hover .app-logo {
-  filter: none;
   opacity: 1;
+  transform: scale(1.06);
 }
 
-html.dark .app-logo-item:hover .app-logo {
+/* vMix : original en clair ; invert (+ hue-rotate) en sombre pour garder les couleurs. */
+.app-logo-raster {
   filter: none;
+  opacity: 0.92;
+}
+
+html.dark .app-logo-raster {
+  filter: invert(1) hue-rotate(180deg);
+  opacity: 0.95;
+}
+
+.app-logo-item:hover .app-logo-raster {
   opacity: 1;
 }
 

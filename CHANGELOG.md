@@ -25,6 +25,7 @@ Refonte bilingue FR/EN du site public, sans casser likes, médias signés, conta
 - Lenis + curseur custom **desktop uniquement**
 - Hero, marquee métiers / apps, bande vidéo, galerie
 - Correctifs preview : icônes apps, redesign vidéos, palette light, perf mobile
+- Logos apps : Adobe/CapCut visibles ; vMix officiel (clair / invert sombre) ; DaVinci en texte en attendant le fichier Blackmagic
 
 ## D — Sections complémentaires
 
