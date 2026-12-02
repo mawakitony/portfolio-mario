@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "titleDefault": "MARDIGITAL",
+    "titleTemplate": "%s — MARDIGITAL",
+    "description": "MARDIGITAL AGENCE, direction créative d'Amevor Kossi Mario. Branding, design graphique, image en mouvement, production vidéo, photographie, live streaming et formation. Togo.",
+    "ogDescription": "Agence de direction créative dirigée par Amevor Kossi Mario. The Brand World.",
+    "galleryTitle": "Images / Affiches",
+    "galleryDescription": "Images, affiches, cartes de visite et autres créations publiées.",
+    "servicesTitle": "Services",
+    "aboutTitle": "À propos",
+    "contactTitle": "Contact",
+    "portfolioTitle": "Portfolio"
+  },
+  "nav": {
+    "home": "Accueil",
+    "images": "Images / Affiches",
+    "videos": "Vidéos",
+    "services": "Services",
+    "about": "À propos",
+    "contact": "Contact",
+    "collaborate": "Collaborer",
+    "menu": "Menu",
+    "close": "Fermer",
+    "main": "Navigation principale",
+    "mobile": "Navigation mobile",
+    "footer": "Pied de page",
+    "skip": "Aller au contenu",
+    "language": "Langue",
+    "themeLight": "Activer le mode clair",
+    "themeDark": "Activer le mode sombre",
+    "themeToggle": "Changer le thème"
+  },
+  "hero": {
+    "explore": "Explorer nos créations",
+    "scrollToImages": "Descendre vers Images / Affiches",
+    "published": "{count} créations publiées",
+    "publishedLabel": "créations publiées",
+    "direction": "Direction créative d'{director}. {promise}"
+  },
+  "sections": {
+    "imagesTitle": "Images / Affiches",
+    "imagesLead": "Images, affiches, cartes de visite et autres créations publiées.",
+    "videosEyebrow": "03 / Image en mouvement",
+    "videosTitle": "Vidéos",
+    "videosLead": "Les vidéos publiées. La lecture démarre uniquement au clic.",
+    "servicesEyebrow": "Offre",
+    "servicesTitle": "Services",
+    "aboutContact": "Contact",
+    "contactTitle": "Parlons du projet.",
+    "expertise": "Savoir-faire",
+    "navigation": "Navigation",
+    "loading": "Chargement…"
+  },
+  "gallery": {
+    "seeMore": "Voir plus",
+    "enlarge": "Agrandir {title}",
+    "close": "Fermer",
+    "previous": "Image précédente",
+    "next": "Image suivante",
+    "unavailable": "Les créations ne sont pas disponibles pour le moment."
+  },
+  "video": {
+    "region": "Vidéos publiées",
+    "previous": "Vidéo précédente",
+    "next": "Vidéo suivante",
+    "play": "Lire {title}",
+    "unavailable": "Les vidéos ne sont pas disponibles pour le moment."
+  },
+  "like": {
+    "like": "Aimer",
+    "unlike": "Retirer le like"
+  },
+  "contact": {
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "subject": "Sujet",
+    "message": "Message",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "success": "Message reçu."
+  },
+  "chrome": {
+    "backToTop": "Retour en haut"
+  },
+  "footer": {
+    "creativeDirection": "{legalName}. Direction créative d'{director}."
+  }
+}

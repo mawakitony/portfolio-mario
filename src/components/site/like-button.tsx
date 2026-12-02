@@ -1,6 +1,7 @@
 "use client";
 
 import { Heart } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { toggleLike } from "@/lib/likes/actions";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ export function LikeButton({
   liked?: boolean;
   overlay?: boolean;
 }) {
+  const t = useTranslations("like");
   const [value, setValue] = useState(count);
   const [active, setActive] = useState(liked);
   const [message, setMessage] = useState<string | null>(null);
@@ -56,7 +58,7 @@ export function LikeButton({
         )}
       >
         <Heart key={pop} className={cn("size-4", pop > 0 && "heart-pop", active && "fill-current")} aria-hidden />
-        <span className="sr-only">{active ? "Retirer le like" : "Aimer"}</span>
+        <span className="sr-only">{active ? t("unlike") : t("like")}</span>
         <span>{value === null ? "—" : value}</span>
       </button>
       {message ? <p className="text-xs text-destructive">{message}</p> : null}

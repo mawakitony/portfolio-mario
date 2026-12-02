@@ -1,11 +1,14 @@
+import { getTranslations } from "next-intl/server";
 import { CopyrightYear } from "@/components/site/copyright-year";
 import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { SectionLink } from "@/components/site/section-link";
 import { SocialLinks } from "@/components/site/social-links";
-import { siteSections } from "@/components/site/sections";
+import { siteSectionIds, siteSectionMessageKeys } from "@/components/site/sections";
 import type { SiteContent } from "@/lib/content/settings";
 
-export function SiteFooter({ site }: { site: SiteContent }) {
+export async function SiteFooter({ site }: { site: SiteContent }) {
+  const t = await getTranslations();
+
   return (
     <footer className="relative border-t border-border bg-gradient-to-b from-secondary to-background">
       <div className="pointer-events-none absolute inset-x-0 -top-16 h-16 bg-gradient-to-b from-transparent to-secondary" aria-hidden />
@@ -14,19 +17,19 @@ export function SiteFooter({ site }: { site: SiteContent }) {
           <p className="font-display text-5xl tracking-tight text-foreground">{site.name}</p>
           <p className="mt-2 text-sm font-medium tracking-[0.18em] text-brand uppercase">{site.signature}</p>
           <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-            {site.legalName}. Direction créative d&apos;{site.director}.
+            {t("footer.creativeDirection", { legalName: site.legalName, director: site.director })}
           </p>
           <SocialLinks links={site.social} className="mt-6 flex flex-wrap gap-3" />
         </MotionReveal>
-        <nav aria-label="Pied de page">
+        <nav aria-label={t("nav.footer")}>
           <MotionReveal variant="fadeScale" delay={0.08}>
-            <p className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">Navigation</p>
+            <p className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">{t("sections.navigation")}</p>
           </MotionReveal>
           <ul className="mt-4 grid gap-2 text-sm">
-            {siteSections.map((section, index) => (
-              <MotionReveal key={section.id} as="li" variant="staggerDropDown" delay={index * 0.08}>
-                <SectionLink id={section.id} className="nav-link text-muted-foreground hover:text-foreground">
-                  {section.label}
+            {siteSectionIds.map((section, index) => (
+              <MotionReveal key={section} as="li" variant="staggerDropDown" delay={index * 0.08}>
+                <SectionLink id={section} className="nav-link text-muted-foreground hover:text-foreground">
+                  {t(`nav.${siteSectionMessageKeys[section]}`)}
                 </SectionLink>
               </MotionReveal>
             ))}
@@ -34,7 +37,7 @@ export function SiteFooter({ site }: { site: SiteContent }) {
         </nav>
         <MotionReveal variant="fadeScale" delay={0.12} className="text-sm text-muted-foreground not-italic" as="div">
           <address className="text-sm text-muted-foreground not-italic">
-            <p className="text-xs font-medium tracking-[0.18em] uppercase">Contact</p>
+            <p className="text-xs font-medium tracking-[0.18em] uppercase">{t("sections.aboutContact")}</p>
             <p className="mt-4">{site.location}</p>
             {site.phones.map((phone) => (
               <p key={phone.href} className="mt-2">

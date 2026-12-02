@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -7,6 +6,7 @@ import { EmptyPanel } from "@/components/site/empty-panel";
 import { LikeButton } from "@/components/site/like-button";
 import { ProjectCard } from "@/components/site/project-card";
 import { VideoEmbed } from "@/components/site/video-embed";
+import { Link } from "@/i18n/navigation";
 import {
   coverOf,
   getProjectExternalLinks,
@@ -163,6 +163,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-6 pb-16 md:px-10">
         <Link href="/#realisations" className="text-sm font-medium underline underline-offset-4">
+
           Retour aux images
         </Link>
         {next ? (

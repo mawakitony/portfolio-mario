@@ -2,20 +2,24 @@
 
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
+import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { SectionLink } from "@/components/site/section-link";
-import { siteSections } from "@/components/site/sections";
+import { siteSectionIds, siteSectionMessageKeys } from "@/components/site/sections";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | null }) {
   const pathname = usePathname();
+  const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("accueil");
   const [scrolled, setScrolled] = useState(false);
   const panelId = useId();
+  const onHome = pathname === "/";
 
   useEffect(() => {
     function onScroll() {
@@ -30,9 +34,9 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
-    const nodes = siteSections
-      .map((section) => document.getElementById(section.id))
+    if (!onHome) return;
+    const nodes = siteSectionIds
+      .map((section) => document.getElementById(section))
       .filter((node): node is HTMLElement => Boolean(node));
     const observer = new IntersectionObserver(
       (entries) => {
@@ -45,7 +49,7 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
     );
     for (const node of nodes) observer.observe(node);
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [onHome]);
 
   useEffect(() => {
     if (!open) return;
@@ -89,30 +93,32 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
             name
           )}
         </SectionLink>
-        <nav aria-label="Navigation principale" className="hidden items-center gap-5 md:flex">
-          {siteSections.map((section, index) => (
-            <MotionReveal key={section.id} as="span" variant="staggerDropDown" onScroll={false} delay={0.15 + index * 0.09}>
+        <nav aria-label={t("main")} className="hidden items-center gap-4 lg:flex">
+          {siteSectionIds.map((section, index) => (
+            <MotionReveal key={section} as="span" variant="staggerDropDown" onScroll={false} delay={0.15 + index * 0.09}>
               <SectionLink
-                id={section.id}
-                current={pathname === "/" && active === section.id}
+                id={section}
+                current={onHome && active === section}
                 className={cn(
                   "nav-link text-sm font-medium text-muted-foreground hover:text-foreground",
-                  pathname === "/" && active === section.id && "text-foreground",
+                  onHome && active === section && "text-foreground",
                 )}
               >
-                {section.label}
+                {t(siteSectionMessageKeys[section])}
               </SectionLink>
             </MotionReveal>
           ))}
+          <LocaleSwitcher />
           <ThemeToggle />
           <SectionLink
             id="contact"
             className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
           >
-            Collaborer
+            {t("collaborate")}
           </SectionLink>
         </nav>
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
+          <LocaleSwitcher />
           <ThemeToggle />
           <button
             type="button"
@@ -122,26 +128,26 @@ export function SiteHeader({ name, logoUrl }: { name: string; logoUrl: string | 
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X className="size-4" aria-hidden /> : <Menu className="size-4" aria-hidden />}
-            {open ? "Fermer" : "Menu"}
+            {open ? t("close") : t("menu")}
           </button>
         </div>
       </div>
       {open ? (
         <nav
           id={panelId}
-          aria-label="Navigation mobile"
-          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-border bg-background px-4 py-4 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--brand)_18%,transparent)] md:hidden"
+          aria-label={t("mobile")}
+          className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-border bg-background px-4 py-4 shadow-[inset_0_1px_0_color-mix(in_srgb,var(--brand)_18%,transparent)] lg:hidden"
         >
           <ul className="grid">
-            {siteSections.map((section, index) => (
-              <MotionReveal key={section.id} as="li" variant="staggerDropDown" onScroll={false} delay={index * 0.08} className="border-b border-border">
+            {siteSectionIds.map((section, index) => (
+              <MotionReveal key={section} as="li" variant="staggerDropDown" onScroll={false} delay={index * 0.08} className="border-b border-border">
                 <SectionLink
-                  id={section.id}
+                  id={section}
                   onNavigate={closeMenu}
-                  current={pathname === "/" && active === section.id}
+                  current={onHome && active === section}
                   className="block py-4 font-display text-[1.75rem] leading-none break-words text-foreground"
                 >
-                  {section.label}
+                  {t(siteSectionMessageKeys[section])}
                 </SectionLink>
               </MotionReveal>
             ))}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/site/contact-form";
 import { Hero } from "@/components/site/hero";
@@ -15,27 +16,40 @@ import { getSiteContent } from "@/lib/content/settings";
 import { imageCardsFrom } from "@/lib/portfolio/image-cards";
 import { getPublishedProjects, getPublishedServices, videosOf } from "@/lib/portfolio/queries";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
   const site = await getSiteContent();
   return {
     title: { absolute: site.seoTitle },
     description: site.seoDescription,
+    openGraph: {
+      locale: locale === "en" ? "en_US" : "fr_FR",
+    },
   };
 }
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("sections");
+
   return (
-    <Suspense fallback={<p className="px-6 py-24 text-sm text-muted-foreground">Chargement…</p>}>
+    <Suspense fallback={<p className="px-6 py-24 text-sm text-muted-foreground">{t("loading")}</p>}>
       <HomeContent />
     </Suspense>
   );
 }
 
 async function HomeContent() {
-  const [projectsResult, servicesResult, site] = await Promise.all([
+  const [projectsResult, servicesResult, site, t] = await Promise.all([
     getPublishedProjects(),
     getPublishedServices(),
     getSiteContent(),
+    getTranslations("sections"),
   ]);
   const projects = projectsResult.ok ? projectsResult.data : [];
   const videos = projects.flatMap((project) => videosOf(project).map((media) => ({ project, media })));
@@ -59,12 +73,10 @@ async function HomeContent() {
         <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
           <div className="mx-auto max-w-2xl text-center">
             <RevealOnScroll motion={motionPresets.rise}>
-              <h2 className="font-display text-5xl md:text-7xl">Images / Affiches</h2>
+              <h2 className="font-display text-5xl md:text-7xl">{t("imagesTitle")}</h2>
             </RevealOnScroll>
             <RevealOnScroll motion={{ ...motionPresets.fade, delay: 80 }}>
-              <p className="mt-4 text-muted-foreground">
-                Images, affiches, cartes de visite et autres créations publiées.
-              </p>
+              <p className="mt-4 text-muted-foreground">{t("imagesLead")}</p>
             </RevealOnScroll>
           </div>
           <div className="mt-12">
@@ -79,16 +91,14 @@ async function HomeContent() {
             <RevealOnScroll motion={motionPresets.fade}>
               <p className="flex items-center justify-center gap-3 text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">
                 <span className="h-px w-8 bg-brand" />
-                03 / Image en mouvement
+                {t("videosEyebrow")}
               </p>
             </RevealOnScroll>
             <RevealOnScroll motion={{ ...motionPresets.rise, delay: 60 }}>
-              <h2 className="mt-5 font-display text-5xl md:text-6xl">Vidéos</h2>
+              <h2 className="mt-5 font-display text-5xl md:text-6xl">{t("videosTitle")}</h2>
             </RevealOnScroll>
             <RevealOnScroll motion={{ ...motionPresets.fade, delay: 120 }}>
-              <p className="mt-4 text-muted-foreground">
-                Les vidéos publiées. La lecture démarre uniquement au clic.
-              </p>
+              <p className="mt-4 text-muted-foreground">{t("videosLead")}</p>
             </RevealOnScroll>
           </div>
           <div className="mt-12">
@@ -101,10 +111,10 @@ async function HomeContent() {
         <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
           <div>
             <RevealOnScroll motion={motionPresets.fade}>
-              <p className="text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">Offre</p>
+              <p className="text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">{t("servicesEyebrow")}</p>
             </RevealOnScroll>
             <RevealOnScroll motion={{ ...motionPresets.rise, delay: 60 }}>
-              <h2 className="mt-4 font-display text-5xl md:text-7xl">Services</h2>
+              <h2 className="mt-4 font-display text-5xl md:text-7xl">{t("servicesTitle")}</h2>
             </RevealOnScroll>
           </div>
           <ServiceBoard
@@ -176,8 +186,8 @@ async function HomeContent() {
       <section id="contact" className="scroll-mt-24 border-t border-border">
         <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-20 md:grid-cols-[0.8fr_1.2fr] md:px-10">
           <RevealOnScroll motion={motionPresets.rise}>
-            <p className="text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">Contact</p>
-            <h2 className="mt-4 font-display text-5xl md:text-7xl">Parlons du projet.</h2>
+            <p className="text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">{t("aboutContact")}</p>
+            <h2 className="mt-4 font-display text-5xl md:text-7xl">{t("contactTitle")}</h2>
             <address className="mt-8 grid gap-2 text-sm text-muted-foreground not-italic">
               <p>{site.legalName}</p>
               <p>{site.location}</p>

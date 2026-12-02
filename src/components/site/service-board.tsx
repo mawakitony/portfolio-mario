@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Aperture,
   Clapperboard,
@@ -8,6 +10,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { RevealOnScroll } from "@/components/site/motion/reveal-on-scroll";
 
 export type ServiceItem = {
@@ -28,9 +31,10 @@ const icons: Record<string, LucideIcon> = {
 };
 
 export function ExpertiseStrip({ services }: { services: ServiceItem[] }) {
+  const t = useTranslations("sections");
   return (
     <div className="mt-16">
-      <p className="text-xs font-medium tracking-[0.22em] text-brand uppercase">Savoir-faire</p>
+      <p className="text-xs font-medium tracking-[0.22em] text-brand uppercase">{t("expertise")}</p>
       <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))] gap-3">
         {services.map((service, index) => {
           const Icon = icons[service.slug] ?? Sparkles;

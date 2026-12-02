@@ -2,12 +2,13 @@
 
 import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { LikeButton } from "@/components/site/like-button";
 import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { RevealOnScroll } from "@/components/site/motion/reveal-on-scroll";
+import { Link } from "@/i18n/navigation";
 import { getLikeStates } from "@/lib/likes/actions";
 import type { ImageCard } from "@/lib/portfolio/image-cards";
 
@@ -32,6 +33,7 @@ export function ImageBoard({
   unavailable: boolean;
   preview?: boolean;
 }) {
+  const t = useTranslations("gallery");
   const [likes, setLikes] = useState<Record<string, { liked: boolean; count: number }>>({});
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const visible = preview ? cards.slice(0, previewCount) : cards;
@@ -121,7 +123,7 @@ export function ImageBoard({
                     <span className="mt-1 line-clamp-2 block text-sm text-white/90">{card.excerpt}</span>
                   ) : null}
                 </span>
-                <span className="sr-only">{card.src ? `Agrandir ${card.title}` : card.title}</span>
+                <span className="sr-only">{card.src ? t("enlarge", { title: card.title }) : card.title}</span>
               </button>
               <div className="absolute top-3 right-3 z-10">
                 <LikeButton
@@ -142,7 +144,7 @@ export function ImageBoard({
             href="/galerie"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-300 motion-safe:hover:scale-[1.03]"
           >
-            Voir plus
+            {t("seeMore")}
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
@@ -166,7 +168,7 @@ export function ImageBoard({
                   className="fixed top-4 right-4 grid size-10 place-items-center rounded-full border border-white/20 bg-black/70 text-white"
                 >
                   <X className="size-4" aria-hidden />
-                  <span className="sr-only">Fermer</span>
+                  <span className="sr-only">{t("close")}</span>
                 </button>
                 {openIndex !== null && openIndex > 0 ? (
                   <button
@@ -175,7 +177,7 @@ export function ImageBoard({
                     className="fixed top-1/2 left-4 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/70 text-white"
                   >
                     <ChevronLeft className="size-4" aria-hidden />
-                    <span className="sr-only">Image précédente</span>
+                    <span className="sr-only">{t("previous")}</span>
                   </button>
                 ) : null}
                 {openIndex !== null && openIndex < visible.length - 1 ? (
@@ -185,7 +187,7 @@ export function ImageBoard({
                     className="fixed top-1/2 right-16 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-black/70 text-white"
                   >
                     <ChevronRight className="size-4" aria-hidden />
-                    <span className="sr-only">Image suivante</span>
+                    <span className="sr-only">{t("next")}</span>
                   </button>
                 ) : null}
                 {/* eslint-disable-next-line @next/next/no-img-element -- the file's own pixels set the popup ratio */}

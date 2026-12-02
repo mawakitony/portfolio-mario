@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "titleDefault": "MARDIGITAL",
+    "titleTemplate": "%s — MARDIGITAL",
+    "description": "MARDIGITAL AGENCE, creative direction by Amevor Kossi Mario. Branding, graphic design, motion, video production, photography, live streaming and training. Togo.",
+    "ogDescription": "Creative direction agency led by Amevor Kossi Mario. The Brand World.",
+    "galleryTitle": "Images / Posters",
+    "galleryDescription": "Published images, posters, business cards and other creations.",
+    "servicesTitle": "Services",
+    "aboutTitle": "About",
+    "contactTitle": "Contact",
+    "portfolioTitle": "Portfolio"
+  },
+  "nav": {
+    "home": "Home",
+    "images": "Images / Posters",
+    "videos": "Videos",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "collaborate": "Collaborate",
+    "menu": "Menu",
+    "close": "Close",
+    "main": "Main navigation",
+    "mobile": "Mobile navigation",
+    "footer": "Footer",
+    "skip": "Skip to content",
+    "language": "Language",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode",
+    "themeToggle": "Toggle theme"
+  },
+  "hero": {
+    "explore": "Explore our work",
+    "scrollToImages": "Scroll to Images / Posters",
+    "published": "{count} published creations",
+    "publishedLabel": "published creations",
+    "direction": "Creative direction by {director}. {promise}"
+  },
+  "sections": {
+    "imagesTitle": "Images / Posters",
+    "imagesLead": "Published images, posters, business cards and other creations.",
+    "videosEyebrow": "03 / Moving image",
+    "videosTitle": "Videos",
+    "videosLead": "Published videos. Playback starts only on click.",
+    "servicesEyebrow": "Offer",
+    "servicesTitle": "Services",
+    "aboutContact": "Contact",
+    "contactTitle": "Let's talk about the project.",
+    "expertise": "Expertise",
+    "navigation": "Navigation",
+    "loading": "Loading…"
+  },
+  "gallery": {
+    "seeMore": "See more",
+    "enlarge": "Enlarge {title}",
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image",
+    "unavailable": "Creations are unavailable right now."
+  },
+  "video": {
+    "region": "Published videos",
+    "previous": "Previous video",
+    "next": "Next video",
+    "play": "Play {title}",
+    "unavailable": "Videos are unavailable right now."
+  },
+  "like": {
+    "like": "Like",
+    "unlike": "Remove like"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "Message received."
+  },
+  "chrome": {
+    "backToTop": "Back to top"
+  },
+  "footer": {
+    "creativeDirection": "{legalName}. Creative direction by {director}."
+  }
+}

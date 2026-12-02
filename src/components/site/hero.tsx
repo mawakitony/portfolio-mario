@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useRef, useState, type PointerEvent } from "react";
 import { SectionLink } from "@/components/site/section-link";
 import { AnimatedCounter } from "@/components/site/motion/animated-counter";
@@ -26,6 +27,7 @@ export function Hero({
   promise: string;
   publishedCount: number;
 }) {
+  const t = useTranslations("hero");
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
@@ -99,9 +101,9 @@ export function Hero({
           <RevealOnScroll motion={{ ...motionPresets.fade, delay: 1700, onScroll: false }}>
             <div className="grid max-w-md gap-5">
               <p className="text-lg font-medium text-muted-foreground">
-                Direction créative d&apos;{director}. {promise}
+                {t("direction", { director, promise })}
               </p>
-              {publishedCount > 0 ? <AnimatedCounter value={publishedCount} label="créations publiées" /> : null}
+              {publishedCount > 0 ? <AnimatedCounter value={publishedCount} label={t("publishedLabel")} /> : null}
             </div>
           </RevealOnScroll>
           <RevealOnScroll variant="pageLoadPopup" motion={{ ...motionPresets.fade, delay: 3600, onScroll: false }}>
@@ -110,7 +112,7 @@ export function Hero({
                 id="images"
                 className="inline-flex rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform duration-300 hover:bg-accent motion-safe:hover:scale-[1.03]"
               >
-                Explorer nos créations
+                {t("explore")}
               </SectionLink>
             </MagneticButton>
           </RevealOnScroll>
@@ -123,7 +125,7 @@ export function Hero({
           className="grid size-12 place-items-center rounded-full border border-brand/50 text-foreground shadow-[0_0_18px_color-mix(in_srgb,var(--brand)_35%,transparent)] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-safe:hover:-translate-y-1 motion-safe:hover:border-brand motion-safe:hover:shadow-[0_0_24px_color-mix(in_srgb,var(--brand)_45%,transparent)]"
         >
           <ChevronDown className="scroll-cue size-6" aria-hidden />
-          <span className="sr-only">Descendre vers Images / Affiches</span>
+          <span className="sr-only">{t("scrollToImages")}</span>
         </SectionLink>
         </MotionReveal>
       </div>

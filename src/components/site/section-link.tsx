@@ -1,6 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
 
 export function SectionLink({
   id,
@@ -16,7 +17,9 @@ export function SectionLink({
   current?: boolean;
 }) {
   const pathname = usePathname();
-  const href = pathname === "/" ? `#${id}` : `/#${id}`;
+  const locale = useLocale();
+  const href = `/${locale}#${id}`;
+  const onHome = pathname === "/";
 
   return (
     <a
@@ -25,7 +28,7 @@ export function SectionLink({
       aria-current={current ? "true" : undefined}
       onClick={(event) => {
         const target = document.getElementById(id);
-        if (target && window.location.pathname === "/") {
+        if (onHome && target) {
           event.preventDefault();
           const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });

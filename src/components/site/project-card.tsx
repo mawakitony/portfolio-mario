@@ -1,6 +1,6 @@
 import { Play } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { coverOf, videosOf, type PublicProject } from "@/lib/portfolio/queries";
 
 export function ProjectCard({
