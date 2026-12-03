@@ -265,13 +265,6 @@ html:not(.dark) .studio .hero-glow {
   opacity: 0.35;
 }
 
-@media (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none !important;
-  }
-}
-
 @keyframes marquee-x {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-33.333%, 0, 0); }
