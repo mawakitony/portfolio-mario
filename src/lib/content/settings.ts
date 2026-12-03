@@ -10,6 +10,11 @@ function socialOrConfig(value: string | null | undefined, fallback: string) {
   return fallback.length > 0 ? fallback : null;
 }
 
+function whatsappHref() {
+  const raw = siteConfig.social.whatsapp.trim();
+  return raw.length > 0 ? raw : null;
+}
+
 const text = z.string().trim().min(1);
 
 const identitySchema = z.object({
@@ -126,6 +131,7 @@ export async function getSiteContent(): Promise<SiteContent> {
       ["YouTube", socialOrConfig(configured.youtube, siteConfig.social.youtube)],
       ["Behance", socialOrConfig(configured.behance, siteConfig.social.behance)],
       ["LinkedIn", socialOrConfig(configured.linkedin, siteConfig.social.linkedin)],
+      ["WhatsApp", whatsappHref()],
     ] as const
   ).flatMap(([label, href]) => (typeof href === "string" && href.length > 0 ? [{ label, href }] : []));
 

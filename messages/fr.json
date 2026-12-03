@@ -38,8 +38,13 @@
     "direction": "Direction créative de {director}. {promise}"
   },
   "sections": {
-    "imagesTitle": "Images / Affiches",
-    "imagesLead": "Images, affiches, cartes de visite et autres créations publiées.",
+    "imagesTitle": "Images /\nAffiches",
+    "imagesLead": "Affiches, identités et créations graphiques publiées.",
+    "imagesGalleryCta": "Voir toute la galerie",
+    "imagesProjectCta": "Démarrer mon projet",
+    "imagesPause": "Mettre le défilement en pause",
+    "imagesResume": "Reprendre le défilement",
+    "imagesOpen": "Agrandir {title}",
     "videosEyebrow": "03 / Image en mouvement",
     "videosTitle": "Vidéos",
     "videosLead": "Clips, pubs, reportages et lives — nos dernières productions.",

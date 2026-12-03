@@ -38,8 +38,13 @@
     "direction": "Creative direction by {director}. {promise}"
   },
   "sections": {
-    "imagesTitle": "Images / Posters",
-    "imagesLead": "Published images, posters, business cards and other creations.",
+    "imagesTitle": "Posters /\nVisuals",
+    "imagesLead": "Posters, identities and published graphic work.",
+    "imagesGalleryCta": "View full gallery",
+    "imagesProjectCta": "Start my project",
+    "imagesPause": "Pause scrolling",
+    "imagesResume": "Resume scrolling",
+    "imagesOpen": "Enlarge {title}",
     "videosEyebrow": "03 / Moving image",
     "videosTitle": "Videos",
     "videosLead": "Clips, ads, reports and lives — our latest productions.",

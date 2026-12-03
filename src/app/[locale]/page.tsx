@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { CollaborateCta } from "@/components/site/collaborate-cta";
 import { CraftsMarquee } from "@/components/site/crafts-marquee";
 import { Hero } from "@/components/site/hero";
-import { LazyContactForm, LazyImageBoard, LazyVideoBand } from "@/components/site/lazy-mount";
+import { LazyContactForm, LazyImagesShowcase, LazyVideoBand } from "@/components/site/lazy-mount";
 import { motionPresets } from "@/components/site/motion/config";
 import { MotionReveal } from "@/components/site/motion/motion-reveal";
 import { ParallaxMedia } from "@/components/site/motion/parallax-media";
@@ -84,21 +84,9 @@ async function HomeContent() {
 
       <CraftsMarquee />
 
-      <section id="images" className="scroll-mt-24 border-t border-border">
+      <section id="images" className="scroll-mt-24 overflow-x-clip border-t border-border">
         <span id="realisations" className="block scroll-mt-24" />
-        <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
-          <div className="mx-auto max-w-2xl text-center">
-            <RevealOnScroll motion={motionPresets.rise}>
-              <h2 className="font-extrabold tracking-tight text-5xl md:text-7xl">{t("imagesTitle")}</h2>
-            </RevealOnScroll>
-            <RevealOnScroll motion={{ ...motionPresets.fade, delay: 80 }}>
-              <p className="mt-4 text-muted-foreground">{t("imagesLead")}</p>
-            </RevealOnScroll>
-          </div>
-          <div className="mt-12">
-            <LazyImageBoard cards={images} unavailable={!projectsResult.ok} preview />
-          </div>
-        </div>
+        <LazyImagesShowcase cards={images} unavailable={!projectsResult.ok} />
       </section>
 
       <section id="videos" className="scroll-mt-24 overflow-hidden border-t border-border">

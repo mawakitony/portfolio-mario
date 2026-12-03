@@ -7,6 +7,13 @@ const ImageBoard = dynamic(() => import("@/components/site/image-board").then((m
   loading: () => <div className="min-h-72 rounded-2xl bg-secondary/40" aria-hidden />,
 });
 
+const ImagesShowcase = dynamic(
+  () => import("@/components/site/images-showcase").then((mod) => mod.ImagesShowcase),
+  {
+    loading: () => <div className="min-h-[28rem] bg-secondary/30" aria-hidden />,
+  },
+);
+
 const VideoBand = dynamic(() => import("@/components/site/video-band").then((mod) => mod.VideoBand), {
   loading: () => <div className="mx-auto min-h-[28rem] max-w-5xl rounded-2xl bg-secondary/40" aria-hidden />,
 });
@@ -53,6 +60,14 @@ export function LazyImageBoard(props: ComponentProps<typeof ImageBoard>) {
   return (
     <WhenVisible minHeightClass="min-h-72">
       {(ready) => (ready ? <ImageBoard {...props} /> : null)}
+    </WhenVisible>
+  );
+}
+
+export function LazyImagesShowcase(props: ComponentProps<typeof ImagesShowcase>) {
+  return (
+    <WhenVisible minHeightClass="min-h-[28rem]">
+      {(ready) => (ready ? <ImagesShowcase {...props} /> : null)}
     </WhenVisible>
   );
 }

@@ -268,6 +268,32 @@ html:not(.dark) .studio .hero-glow {
   }
 }
 
+@keyframes images-strip-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--strip-shift, -50%), 0, 0);
+  }
+}
+
+.images-strip-track:not(.images-strip-static) {
+  animation: images-strip-x 48s linear infinite;
+  will-change: transform;
+}
+
+.images-strip-viewport:hover .images-strip-track:not(.images-strip-static),
+.images-strip-viewport.is-paused .images-strip-track:not(.images-strip-static) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .images-strip-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 /* Logos couleur : pas d'invert (sinon carrés blancs). Hauteur fixe 20→24. */
 .app-logo {
   width: 20px;
