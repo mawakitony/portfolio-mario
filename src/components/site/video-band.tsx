@@ -6,7 +6,7 @@ import { m, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LikeButton } from "@/components/site/like-button";
-import { VideoEmbed, videoCover } from "@/components/site/video-embed";
+import { VideoEmbed, resolveVideoPoster, type VideoPosterSource } from "@/components/site/video-embed";
 import { getLikeStates } from "@/lib/likes/actions";
 import type { PublicMedia, PublicProject } from "@/lib/portfolio/queries";
 import { cn } from "@/lib/utils";
@@ -31,12 +31,8 @@ export function VideoBand({
   const count = entries.length;
   const activeIndex = count === 0 ? 0 : ((index % count) + count) % count;
 
-  /** 1 : centre seul · 2 : centre + suivante à droite · 3+ : coverflow complet */
-  const offsets = useMemo(() => {
-    if (count <= 1) return [0];
-    if (count === 2) return [0, 1];
-    return [-1, 0, 1];
-  }, [count]);
+  /** 1 : centre seul · 2+ : gauche + centre + droite (boucle, l’autre vidéo peut apparaître des 2 côtés). */
+  const offsets = useMemo(() => (count <= 1 ? [0] : [-1, 0, 1]), [count]);
 
   useEffect(() => {
     const projectIds = ids.length > 0 ? ids.split(",") : [];
@@ -97,12 +93,6 @@ export function VideoBand({
     return ((activeIndex + offset) % count + count) % count;
   }
 
-  function sideX(offset: number) {
-    if (offset === 0) return "0%";
-    if (count === 2) return "52%";
-    return offset < 0 ? "-58%" : "58%";
-  }
-
   return (
     <div
       ref={regionRef}
@@ -126,27 +116,28 @@ export function VideoBand({
         {activeIndex + 1} / {count} : {current.project.title}
       </p>
 
-      <div className="relative mx-auto flex h-[min(56vw,28rem)] items-center justify-center md:h-[min(38vw,32rem)]">
+      <div className="relative mx-auto flex h-[min(52vw,26rem)] items-center justify-center overflow-x-clip md:h-[min(36vw,30rem)]">
         {offsets.map((offset) => {
           const i = slotIndex(offset);
           const entry = entries[i];
           const active = offset === 0;
           const playing = active && playingId === entry.media.id;
+          const poster = resolveVideoPoster(entry.project, entry.media);
 
           return (
             <m.div
-              key={`${entry.media.id}-${offset}`}
+              key={`slot-${offset}-${entry.media.id}`}
               layout={!reduce}
               initial={false}
               animate={{
-                x: sideX(offset),
+                x: offset === 0 ? "0%" : offset < 0 ? "-62%" : "62%",
                 scale: active ? 1 : 0.8,
-                opacity: active ? 1 : 0.55,
+                opacity: active ? 1 : 0.5,
                 zIndex: active ? 20 : 10,
               }}
               transition={reduce ? { duration: 0 } : { duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
-                "absolute top-1/2 left-1/2 w-[85%] max-w-4xl -translate-x-1/2 -translate-y-1/2 md:w-[65%]",
+                "absolute top-1/2 left-1/2 w-[88%] max-w-4xl -translate-x-1/2 -translate-y-1/2 md:w-[60%]",
                 !active && "cursor-pointer",
               )}
               onClick={() => {
@@ -156,7 +147,7 @@ export function VideoBand({
               <div
                 className={cn(
                   "relative aspect-video overflow-hidden rounded-2xl bg-black shadow-[0_16px_48px_rgba(0,0,0,0.35)]",
-                  !active && "brightness-[0.55]",
+                  !active && "brightness-[0.45]",
                 )}
               >
                 {playing ? (
@@ -168,15 +159,15 @@ export function VideoBand({
                   />
                 ) : (
                   <>
-                    <Poster entry={entry} sizes={active ? "(min-width: 768px) 65vw, 85vw" : "40vw"} priority={active} />
+                    <VideoPoster source={poster} sizes={active ? "(min-width: 768px) 60vw, 88vw" : "35vw"} priority={active} />
                     {active ? (
                       <>
-                        <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 via-black/25 to-transparent px-5 pt-5 pb-16 text-center">
+                        <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-black/75 via-black/30 to-transparent px-5 pt-5 pb-16 text-center">
                           <p className="font-extrabold tracking-tight text-lg text-white drop-shadow md:text-2xl">
                             {entry.project.title}
                           </p>
                           <p className="mt-1 text-xs font-medium tracking-[0.12em] text-white/80 uppercase">
-                            {[category, duration].filter(Boolean).join(" · ")}
+                            {[category, duration].filter(Boolean).join(" · ") || "\u00a0"}
                           </p>
                         </div>
                         <button
@@ -192,7 +183,7 @@ export function VideoBand({
                         </button>
                       </>
                     ) : (
-                      <span className="absolute inset-0 bg-black/25" aria-hidden />
+                      <span className="absolute inset-0 bg-black/30" aria-hidden />
                     )}
                   </>
                 )}
@@ -207,7 +198,7 @@ export function VideoBand({
               type="button"
               aria-label={t("previous")}
               onClick={() => go(-1)}
-              className="absolute top-1/2 left-[max(0.5rem,calc(50%-42.5%))] z-30 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-105 md:left-[max(0.75rem,calc(50%-32.5%))] md:size-14"
+              className="absolute top-1/2 left-[max(0.25rem,calc(50%-30%))] z-30 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-105 md:left-[max(0.5rem,calc(50%-30%))] md:size-14"
             >
               <ChevronLeft className="size-5 md:size-6" aria-hidden />
             </button>
@@ -215,7 +206,7 @@ export function VideoBand({
               type="button"
               aria-label={t("next")}
               onClick={() => go(1)}
-              className="absolute top-1/2 right-[max(0.5rem,calc(50%-42.5%))] z-30 grid size-11 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-105 md:right-[max(0.75rem,calc(50%-32.5%))] md:size-14"
+              className="absolute top-1/2 right-[max(0.25rem,calc(50%-30%))] z-30 grid size-11 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-105 md:right-[max(0.5rem,calc(50%-30%))] md:size-14"
             >
               <ChevronRight className="size-5 md:size-6" aria-hidden />
             </button>
@@ -256,18 +247,37 @@ export function VideoBand({
   );
 }
 
-function Poster({
-  entry,
+function VideoPoster({
+  source,
   sizes,
   priority = false,
 }: {
-  entry: Entry;
+  source: VideoPosterSource;
   sizes: string;
   priority?: boolean;
 }) {
-  const image = videoCover(entry.project, entry.media);
-  if (!image) return <span className="absolute inset-0 bg-secondary" />;
-  return <Image src={image} alt="" fill sizes={sizes} priority={priority} className="object-cover" />;
+  if (source.kind === "image") {
+    return <Image src={source.src} alt="" fill sizes={sizes} priority={priority} className="object-cover" />;
+  }
+
+  if (source.kind === "video-frame") {
+    return (
+      <video
+        src={`${source.src}#t=1`}
+        muted
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover"
+        aria-hidden
+      />
+    );
+  }
+
+  return (
+    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#011F65] via-[#0E4EB2] to-[#2078CF]">
+      <p className="font-extrabold tracking-[0.2em] text-sm text-white/90 uppercase">MARDIGITAL</p>
+    </div>
+  );
 }
 
 function videoCategory(project: PublicProject) {

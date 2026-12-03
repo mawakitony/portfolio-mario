@@ -22,11 +22,29 @@ export function videoCover(project: PublicProject, media: PublicMedia) {
   if (media.provider === "youtube" && media.external_id) {
     return `https://i.ytimg.com/vi/${media.external_id}/hqdefault.jpg`;
   }
+  if (media.provider === "vimeo" && media.external_id) {
+    return `https://vumbnail.com/${encodeURIComponent(media.external_id)}.jpg`;
+  }
   return (
     project.media.find((item) => item.role === "cover" && item.url && item.kind !== "video" && item.kind !== "embed")?.url ??
     project.media.find((item) => (item.kind === "image" || item.kind === "poster") && item.url)?.url ??
     null
   );
+}
+
+export type VideoPosterSource =
+  | { kind: "image"; src: string }
+  | { kind: "video-frame"; src: string }
+  | { kind: "fallback" };
+
+/** Source d’affiche pour le coverflow — jamais vide. */
+export function resolveVideoPoster(project: PublicProject, media: PublicMedia): VideoPosterSource {
+  const image = videoCover(project, media);
+  if (image) return { kind: "image", src: image };
+  if (media.url && (media.provider === "storage" || media.kind === "video")) {
+    return { kind: "video-frame", src: media.url };
+  }
+  return { kind: "fallback" };
 }
 
 export function VideoEmbed({

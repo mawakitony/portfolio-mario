@@ -193,119 +193,122 @@ export function ImagesShowcase({
   const animPaused = paused || isDragging;
 
   return (
-    <div className="lg:flex lg:items-stretch">
-      <div className="flex w-full shrink-0 flex-col justify-center px-6 py-16 md:px-10 lg:w-[min(35%,26rem)] xl:w-[min(35%,30rem)] xl:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
-        <h2 className="whitespace-pre-line font-extrabold tracking-tight text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.92] text-foreground">
-          {t("imagesTitle")}
-        </h2>
-        <p className="mt-5 max-w-sm text-sm text-muted-foreground md:text-base">{t("imagesLead")}</p>
+    <div className="overflow-x-clip py-16 md:py-20">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 md:px-10 lg:grid-cols-[minmax(0,38%)_minmax(0,62%)] lg:items-center lg:gap-12">
+        <div className="min-w-0">
+          <h2 className="max-w-full font-extrabold tracking-tight text-[clamp(3rem,4.5vw,5.5rem)] leading-[1.05] text-balance text-foreground">
+            {t("imagesTitle")}
+          </h2>
+          <p className="mt-4 max-w-md text-sm text-muted-foreground md:text-base">{t("imagesLead")}</p>
 
-        {social.length > 0 ? (
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {social.map((item) => (
-              <li key={item.key}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={item.label}
-                  className="grid size-[52px] place-items-center rounded-full border border-foreground/35 text-foreground transition hover:border-brand hover:bg-brand hover:text-brand-foreground"
-                >
-                  {socialIcons[item.label] ?? <span className="text-xs font-medium">{item.label.slice(0, 1)}</span>}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+          {social.length > 0 ? (
+            <ul className="mt-8 flex flex-wrap gap-3">
+              {social.map((item) => (
+                <li key={item.key}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={item.label}
+                    className="grid size-[52px] place-items-center rounded-full border border-foreground/35 text-foreground transition hover:border-brand hover:bg-brand hover:text-brand-foreground"
+                  >
+                    {socialIcons[item.label] ?? <span className="text-xs font-medium">{item.label.slice(0, 1)}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/galerie"
-            className="inline-flex rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition hover:opacity-90"
-          >
-            {t("imagesGalleryCta")}
-          </Link>
-          <a
-            href="#contact"
-            className="inline-flex rounded-full border border-foreground/40 px-5 py-3 text-sm font-medium text-foreground transition hover:border-brand hover:text-brand"
-          >
-            {t("imagesProjectCta")}
-          </a>
-        </div>
-      </div>
-
-      <div className="min-w-0 flex-1 py-6 lg:py-16">
-        {looping ? (
-          <div className="mb-5 flex justify-center px-6 lg:px-0">
-            <button
-              type="button"
-              onClick={() => setPaused((value) => !value)}
-              className="rounded-full border border-border px-4 py-2 text-xs font-medium tracking-[0.04em] text-muted-foreground transition hover:border-foreground hover:text-foreground"
-              aria-pressed={paused}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/galerie"
+              className="inline-flex rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition hover:opacity-90"
             >
-              {paused ? t("imagesResume") : t("imagesPause")}
-            </button>
+              {t("imagesGalleryCta")}
+            </Link>
+            <a
+              href="#contact"
+              className="inline-flex rounded-full border border-foreground/40 px-5 py-3 text-sm font-medium text-foreground transition hover:border-brand hover:text-brand"
+            >
+              {t("imagesProjectCta")}
+            </a>
           </div>
-        ) : null}
-
-        {/* Mobile : scroll horizontal snap */}
-        <div className="flex gap-5 overflow-x-auto px-6 pb-4 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
-          {withSrc.map((card) => (
-            <StripCard
-              key={card.id}
-              card={card}
-              like={likes[card.id]}
-              onOpen={() => openCard(card)}
-              onLike={(state) => setLike(card.id, state)}
-              className="w-[min(72vw,280px)] shrink-0 snap-center"
-              openLabel={t("imagesOpen", { title: card.title })}
-            />
-          ))}
         </div>
 
-        {/* Desktop */}
-        <div
-          className={cn(
-            "images-strip-viewport relative hidden lg:block",
-            looping ? "overflow-hidden" : "overflow-visible",
-            animPaused && "is-paused",
-          )}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-        >
+        <div className="min-w-0 lg:justify-self-stretch">
+          {looping ? (
+            <div className="mb-5 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setPaused((value) => !value)}
+                className="rounded-full border border-border px-4 py-2 text-xs font-medium tracking-[0.04em] text-muted-foreground transition hover:border-foreground hover:text-foreground"
+                aria-pressed={paused}
+              >
+                {paused ? t("imagesResume") : t("imagesPause")}
+              </button>
+            </div>
+          ) : null}
+
+          {/* Mobile */}
+          <div className="flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
+            {withSrc.map((card) => (
+              <StripCard
+                key={card.id}
+                card={card}
+                like={likes[card.id]}
+                onOpen={() => openCard(card)}
+                onLike={(state) => setLike(card.id, state)}
+                className="h-[min(68vw,360px)] w-auto shrink-0 snap-center"
+                openLabel={t("imagesOpen", { title: card.title })}
+              />
+            ))}
+          </div>
+
+          {/* Desktop — bande après la colonne, fondu à gauche, débord à droite */}
           <div
-            ref={trackRef}
             className={cn(
-              "images-strip-track flex w-max gap-5 pr-5",
-              looping ? "cursor-grab active:cursor-grabbing" : "images-strip-static mx-auto justify-center pr-0",
+              "images-strip-viewport relative hidden lg:block",
+              looping ? "overflow-hidden" : "overflow-visible",
+              animPaused && "is-paused",
             )}
-            style={
-              looping
-                ? ({
-                    ["--strip-shift" as string]: "-50%",
-                    ["--strip-duration" as string]: `${STRIP_DURATION_S}s`,
-                    animationDelay: animDelay,
-                  } as React.CSSProperties)
-                : undefined
-            }
+            style={looping ? { marginRight: "calc(50% - 50vw)" } : undefined}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
           >
-            {loop.map((card, index) => {
-              const duplicate = looping && index >= withSrc.length;
-              return (
-                <StripCard
-                  key={`${card.id}-${index}`}
-                  card={card}
-                  like={likes[card.id]}
-                  onOpen={() => openCard(card)}
-                  onLike={(state) => setLike(card.id, state)}
-                  className="w-[240px] shrink-0 xl:w-[280px]"
-                  openLabel={t("imagesOpen", { title: card.title })}
-                  inertDuplicate={duplicate}
-                />
-              );
-            })}
+            <div
+              ref={trackRef}
+              className={cn(
+                "images-strip-track flex w-max gap-5",
+                looping ? "cursor-grab active:cursor-grabbing" : "images-strip-static justify-center",
+              )}
+              style={
+                looping
+                  ? ({
+                      ["--strip-shift" as string]: "-50%",
+                      ["--strip-duration" as string]: `${STRIP_DURATION_S}s`,
+                      animationDelay: animDelay,
+                    } as React.CSSProperties)
+                  : undefined
+              }
+            >
+              {loop.map((card, index) => {
+                const duplicate = looping && index >= withSrc.length;
+                return (
+                  <StripCard
+                    key={`${card.id}-${index}`}
+                    card={card}
+                    like={likes[card.id]}
+                    onOpen={() => openCard(card)}
+                    onLike={(state) => setLike(card.id, state)}
+                    className="h-[420px] w-auto shrink-0"
+                    openLabel={t("imagesOpen", { title: card.title })}
+                    inertDuplicate={duplicate}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -409,48 +412,50 @@ function StripCard({
 }) {
   return (
     <article
-      className={cn("group relative aspect-[3/4] overflow-hidden rounded-[24px] bg-card", className)}
+      className={cn(
+        "group relative flex aspect-[4/5] flex-col overflow-hidden rounded-[24px] bg-secondary",
+        className,
+      )}
       aria-hidden={inertDuplicate || undefined}
     >
       <button
         type="button"
         onClick={onOpen}
         tabIndex={inertDuplicate ? -1 : undefined}
-        className="absolute inset-0 block text-left"
+        className="relative min-h-0 flex-1 w-full text-left"
       >
         {card.src ? (
           <Image
             src={card.src}
             alt={inertDuplicate ? "" : card.alt}
             fill
-            sizes="(min-width: 1024px) 280px, 72vw"
-            className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
+            sizes="(min-width: 1024px) 336px, 70vw"
+            className="object-contain p-2"
           />
-        ) : (
-          <span className="absolute inset-0 bg-secondary" />
-        )}
+        ) : null}
         {!inertDuplicate ? <span className="sr-only">{openLabel}</span> : null}
       </button>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
-      <div className="absolute top-3 right-3 z-10 scale-90">
-        <LikeButton
-          projectId={card.id}
-          count={like?.count ?? card.likeCount}
-          liked={like?.liked ?? false}
-          overlay
-          onChange={onLike}
+      <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-2 bg-black/45 px-3 py-2.5 backdrop-blur-[2px]">
+        <div className="scale-90 origin-left">
+          <LikeButton
+            projectId={card.id}
+            count={like?.count ?? card.likeCount}
+            liked={like?.liked ?? false}
+            overlay
+            onChange={onLike}
+            tabIndex={inertDuplicate ? -1 : undefined}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={onOpen}
           tabIndex={inertDuplicate ? -1 : undefined}
-        />
+          className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-black shadow-md transition hover:scale-105"
+          aria-label={inertDuplicate ? undefined : openLabel}
+        >
+          <ArrowUpRight className="size-3.5" aria-hidden />
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={onOpen}
-        tabIndex={inertDuplicate ? -1 : undefined}
-        className="absolute right-3 bottom-3 z-10 grid size-11 place-items-center rounded-full bg-white text-black shadow-md transition hover:scale-105"
-        aria-label={inertDuplicate ? undefined : openLabel}
-      >
-        <ArrowUpRight className="size-4" aria-hidden />
-      </button>
     </article>
   );
 }

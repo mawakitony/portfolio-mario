@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
         hostname: "i.ytimg.com",
         pathname: "/vi/**",
       },
+      {
+        protocol: "https",
+        hostname: "vumbnail.com",
+        pathname: "/**",
+      },
     ],
   },
   cacheComponents: true,

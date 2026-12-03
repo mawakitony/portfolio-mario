@@ -282,6 +282,11 @@ html:not(.dark) .studio .hero-glow {
   will-change: transform;
 }
 
+.images-strip-viewport {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2.75rem);
+  mask-image: linear-gradient(90deg, transparent 0, #000 2.75rem);
+}
+
 .images-strip-viewport:hover .images-strip-track:not(.images-strip-static),
 .images-strip-viewport.is-paused .images-strip-track:not(.images-strip-static) {
   animation-play-state: paused;
