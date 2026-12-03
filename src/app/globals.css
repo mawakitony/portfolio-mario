@@ -278,7 +278,7 @@ html:not(.dark) .studio .hero-glow {
 }
 
 .images-strip-track:not(.images-strip-static) {
-  animation: images-strip-x 48s linear infinite;
+  animation: images-strip-x var(--strip-duration, 48s) linear infinite;
   will-change: transform;
 }
 

@@ -2,7 +2,7 @@
 
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { toggleLike } from "@/lib/likes/actions";
 import { cn } from "@/lib/utils";
 
@@ -11,11 +11,15 @@ export function LikeButton({
   count,
   liked = false,
   overlay = false,
+  onChange,
+  tabIndex,
 }: {
   projectId: string;
   count: number | null;
   liked?: boolean;
   overlay?: boolean;
+  onChange?: (state: { liked: boolean; count: number }) => void;
+  tabIndex?: number;
 }) {
   const t = useTranslations("like");
   const [value, setValue] = useState(count);
@@ -23,6 +27,14 @@ export function LikeButton({
   const [message, setMessage] = useState<string | null>(null);
   const [pop, setPop] = useState(0);
   const [pending, startTransition] = useTransition();
+
+  useEffect(() => {
+    setValue(count);
+  }, [count]);
+
+  useEffect(() => {
+    setActive(liked);
+  }, [liked]);
 
   function onClick() {
     if (pending) return;
@@ -36,6 +48,7 @@ export function LikeButton({
       }
       setActive(result.liked);
       setValue(result.count);
+      onChange?.({ liked: result.liked, count: result.count });
     });
   }
 
@@ -45,6 +58,7 @@ export function LikeButton({
         type="button"
         onClick={onClick}
         disabled={pending}
+        tabIndex={tabIndex}
         aria-pressed={active}
         className={cn(
           "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium",

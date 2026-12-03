@@ -12,6 +12,9 @@ import { getLikeStates } from "@/lib/likes/actions";
 import type { ImageCard } from "@/lib/portfolio/image-cards";
 import { cn } from "@/lib/utils";
 
+const LOOP_MIN = 4;
+const STRIP_DURATION_S = 48;
+
 const socialIcons: Record<string, React.ReactNode> = {
   Behance: (
     <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current">
@@ -56,21 +59,27 @@ export function ImagesShowcase({
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [animDelay, setAnimDelay] = useState("0s");
+  const trackRef = useRef<HTMLDivElement>(null);
   const dragOrigin = useRef(0);
-  const dragBase = useRef(0);
+  const dragStartX = useRef(0);
   const touchStart = useRef<number | null>(null);
 
   const withSrc = useMemo(() => cards.filter((card) => Boolean(card.src)), [cards]);
-  const stripCopies = withSrc.length > 0 && withSrc.length < 4 ? 4 : 2;
+  const looping = withSrc.length >= LOOP_MIN && !reduceMotion;
   const loop = useMemo(() => {
     if (withSrc.length === 0) return [];
-    return Array.from({ length: stripCopies }, () => withSrc).flat();
-  }, [withSrc, stripCopies]);
+    if (!looping) return withSrc;
+    return [...withSrc, ...withSrc];
+  }, [withSrc, looping]);
 
   const ids = withSrc.map((card) => card.id).join();
   const open = openIndex === null ? null : withSrc[openIndex] ?? null;
+
+  function setLike(projectId: string, state: { liked: boolean; count: number }) {
+    setLikes((prev) => ({ ...prev, [projectId]: state }));
+  }
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -117,17 +126,32 @@ export function ImagesShowcase({
     if (index >= 0) setOpenIndex(index);
   }
 
+  function readTrackX() {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const matrix = new DOMMatrix(getComputedStyle(track).transform);
+    return matrix.m41;
+  }
+
   function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
-    if (reduceMotion) return;
-    setIsDragging(true);
+    if (!looping) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const x = readTrackX();
     dragOrigin.current = event.clientX;
-    dragBase.current = dragX;
+    dragStartX.current = x;
+    track.style.animation = "none";
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    setIsDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     if (!isDragging) return;
-    setDragX(dragBase.current + (event.clientX - dragOrigin.current));
+    const track = trackRef.current;
+    if (!track) return;
+    const x = dragStartX.current + (event.clientX - dragOrigin.current);
+    track.style.transform = `translate3d(${x}px,0,0)`;
   }
 
   function onPointerUp(event: ReactPointerEvent<HTMLDivElement>) {
@@ -138,6 +162,24 @@ export function ImagesShowcase({
     } catch {
       /* ignore */
     }
+
+    const track = trackRef.current;
+    if (!track || !looping) return;
+
+    const x = readTrackX();
+    const loopWidth = track.scrollWidth / 2;
+    if (loopWidth <= 0) {
+      track.style.transform = "";
+      track.style.animation = "";
+      return;
+    }
+
+    // Reprend l’anim au même offset (modulo une moitié de piste) → pas de saut.
+    const progress = ((-x % loopWidth) + loopWidth) % loopWidth;
+    const delay = -(progress / loopWidth) * STRIP_DURATION_S;
+    setAnimDelay(`${delay}s`);
+    track.style.transform = "";
+    track.style.animation = "";
   }
 
   if (unavailable || withSrc.length === 0) {
@@ -148,8 +190,7 @@ export function ImagesShowcase({
     );
   }
 
-  const animPaused = paused || reduceMotion || isDragging;
-  const stripShift = stripCopies === 4 ? "-25%" : "-50%";
+  const animPaused = paused || isDragging;
 
   return (
     <div className="lg:flex lg:items-stretch">
@@ -194,16 +235,18 @@ export function ImagesShowcase({
       </div>
 
       <div className="min-w-0 flex-1 py-6 lg:py-16">
-        <div className="mb-5 flex justify-center px-6 lg:px-0">
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            className="rounded-full border border-border px-4 py-2 text-xs font-medium tracking-[0.04em] text-muted-foreground transition hover:border-foreground hover:text-foreground"
-            aria-pressed={paused || reduceMotion}
-          >
-            {paused || reduceMotion ? t("imagesResume") : t("imagesPause")}
-          </button>
-        </div>
+        {looping ? (
+          <div className="mb-5 flex justify-center px-6 lg:px-0">
+            <button
+              type="button"
+              onClick={() => setPaused((value) => !value)}
+              className="rounded-full border border-border px-4 py-2 text-xs font-medium tracking-[0.04em] text-muted-foreground transition hover:border-foreground hover:text-foreground"
+              aria-pressed={paused}
+            >
+              {paused ? t("imagesResume") : t("imagesPause")}
+            </button>
+          </div>
+        ) : null}
 
         {/* Mobile : scroll horizontal snap */}
         <div className="flex gap-5 overflow-x-auto px-6 pb-4 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
@@ -213,39 +256,56 @@ export function ImagesShowcase({
               card={card}
               like={likes[card.id]}
               onOpen={() => openCard(card)}
+              onLike={(state) => setLike(card.id, state)}
               className="w-[min(72vw,280px)] shrink-0 snap-center"
               openLabel={t("imagesOpen", { title: card.title })}
             />
           ))}
         </div>
 
-        {/* Desktop : bande CSS continue qui déborde à droite */}
+        {/* Desktop */}
         <div
-          className={cn("images-strip-viewport relative hidden overflow-hidden lg:block", animPaused && "is-paused")}
+          className={cn(
+            "images-strip-viewport relative hidden lg:block",
+            looping ? "overflow-hidden" : "overflow-visible",
+            animPaused && "is-paused",
+          )}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
         >
           <div
-            className={cn("images-strip-track flex w-max cursor-grab gap-5 pr-5 active:cursor-grabbing", reduceMotion && "images-strip-static")}
+            ref={trackRef}
+            className={cn(
+              "images-strip-track flex w-max gap-5 pr-5",
+              looping ? "cursor-grab active:cursor-grabbing" : "images-strip-static mx-auto justify-center pr-0",
+            )}
             style={
-              {
-                ["--strip-shift" as string]: stripShift,
-                ...(isDragging || dragX !== 0 ? { transform: `translate3d(${dragX}px,0,0)`, animation: "none" } : null),
-              } as React.CSSProperties
+              looping
+                ? ({
+                    ["--strip-shift" as string]: "-50%",
+                    ["--strip-duration" as string]: `${STRIP_DURATION_S}s`,
+                    animationDelay: animDelay,
+                  } as React.CSSProperties)
+                : undefined
             }
           >
-            {loop.map((card, index) => (
-              <StripCard
-                key={`${card.id}-${index}`}
-                card={card}
-                like={likes[card.id]}
-                onOpen={() => openCard(card)}
-                className="w-[240px] shrink-0 xl:w-[280px]"
-                openLabel={t("imagesOpen", { title: card.title })}
-              />
-            ))}
+            {loop.map((card, index) => {
+              const duplicate = looping && index >= withSrc.length;
+              return (
+                <StripCard
+                  key={`${card.id}-${index}`}
+                  card={card}
+                  like={likes[card.id]}
+                  onOpen={() => openCard(card)}
+                  onLike={(state) => setLike(card.id, state)}
+                  className="w-[240px] shrink-0 xl:w-[280px]"
+                  openLabel={t("imagesOpen", { title: card.title })}
+                  inertDuplicate={duplicate}
+                />
+              );
+            })}
           </div>
         </div>
       </div>
@@ -317,6 +377,7 @@ export function ImagesShowcase({
                     count={likes[open.id]?.count ?? open.likeCount}
                     liked={likes[open.id]?.liked ?? false}
                     overlay
+                    onChange={(state) => setLike(open.id, state)}
                   />
                 </div>
               </div>
@@ -332,22 +393,35 @@ function StripCard({
   card,
   like,
   onOpen,
+  onLike,
   className,
   openLabel,
+  inertDuplicate = false,
 }: {
   card: ImageCard;
   like?: { liked: boolean; count: number };
   onOpen: () => void;
+  onLike?: (state: { liked: boolean; count: number }) => void;
   className?: string;
   openLabel: string;
+  /** Copie de boucle : hors AT / hors tab, likes toujours synchronisés. */
+  inertDuplicate?: boolean;
 }) {
   return (
-    <article className={cn("group relative aspect-[3/4] overflow-hidden rounded-[24px] bg-card", className)}>
-      <button type="button" onClick={onOpen} className="absolute inset-0 block text-left">
+    <article
+      className={cn("group relative aspect-[3/4] overflow-hidden rounded-[24px] bg-card", className)}
+      aria-hidden={inertDuplicate || undefined}
+    >
+      <button
+        type="button"
+        onClick={onOpen}
+        tabIndex={inertDuplicate ? -1 : undefined}
+        className="absolute inset-0 block text-left"
+      >
         {card.src ? (
           <Image
             src={card.src}
-            alt={card.alt}
+            alt={inertDuplicate ? "" : card.alt}
             fill
             sizes="(min-width: 1024px) 280px, 72vw"
             className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.03]"
@@ -355,17 +429,25 @@ function StripCard({
         ) : (
           <span className="absolute inset-0 bg-secondary" />
         )}
-        <span className="sr-only">{openLabel}</span>
+        {!inertDuplicate ? <span className="sr-only">{openLabel}</span> : null}
       </button>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
       <div className="absolute top-3 right-3 z-10 scale-90">
-        <LikeButton projectId={card.id} count={like?.count ?? card.likeCount} liked={like?.liked ?? false} overlay />
+        <LikeButton
+          projectId={card.id}
+          count={like?.count ?? card.likeCount}
+          liked={like?.liked ?? false}
+          overlay
+          onChange={onLike}
+          tabIndex={inertDuplicate ? -1 : undefined}
+        />
       </div>
       <button
         type="button"
         onClick={onOpen}
+        tabIndex={inertDuplicate ? -1 : undefined}
         className="absolute right-3 bottom-3 z-10 grid size-11 place-items-center rounded-full bg-white text-black shadow-md transition hover:scale-105"
-        aria-label={openLabel}
+        aria-label={inertDuplicate ? undefined : openLabel}
       >
         <ArrowUpRight className="size-4" aria-hidden />
       </button>

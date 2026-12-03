@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import Image from "next/image";
 import { m, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LikeButton } from "@/components/site/like-button";
 import { VideoEmbed, videoCover } from "@/components/site/video-embed";
 import { getLikeStates } from "@/lib/likes/actions";
@@ -30,6 +30,13 @@ export function VideoBand({
   const ids = [...new Set(entries.map((entry) => entry.project.id))].join();
   const count = entries.length;
   const activeIndex = count === 0 ? 0 : ((index % count) + count) % count;
+
+  /** 1 : centre seul · 2 : centre + suivante à droite · 3+ : coverflow complet */
+  const offsets = useMemo(() => {
+    if (count <= 1) return [0];
+    if (count === 2) return [0, 1];
+    return [-1, 0, 1];
+  }, [count]);
 
   useEffect(() => {
     const projectIds = ids.length > 0 ? ids.split(",") : [];
@@ -84,10 +91,16 @@ export function VideoBand({
   const state = likes[current.project.id];
   const category = videoCategory(current.project);
   const duration = formatDuration(current.media.duration_seconds);
-  const neighbors = count === 1 ? [0] : [-1, 0, 1];
+  const showChrome = count > 1;
 
   function slotIndex(offset: number) {
     return ((activeIndex + offset) % count + count) % count;
+  }
+
+  function sideX(offset: number) {
+    if (offset === 0) return "0%";
+    if (count === 2) return "52%";
+    return offset < 0 ? "-58%" : "58%";
   }
 
   return (
@@ -114,7 +127,7 @@ export function VideoBand({
       </p>
 
       <div className="relative mx-auto flex h-[min(56vw,28rem)] items-center justify-center md:h-[min(38vw,32rem)]">
-        {neighbors.map((offset) => {
+        {offsets.map((offset) => {
           const i = slotIndex(offset);
           const entry = entries[i];
           const active = offset === 0;
@@ -126,7 +139,7 @@ export function VideoBand({
               layout={!reduce}
               initial={false}
               animate={{
-                x: offset === 0 ? "0%" : offset < 0 ? "-58%" : "58%",
+                x: sideX(offset),
                 scale: active ? 1 : 0.8,
                 opacity: active ? 1 : 0.55,
                 zIndex: active ? 20 : 10,
@@ -188,7 +201,7 @@ export function VideoBand({
           );
         })}
 
-        {count > 1 ? (
+        {showChrome ? (
           <>
             <button
               type="button"
@@ -211,7 +224,7 @@ export function VideoBand({
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-        {count > 1 ? (
+        {showChrome ? (
           <div className="flex items-center gap-2" role="tablist" aria-label={t("region")}>
             {entries.map((entry, i) => {
               const active = i === activeIndex;
@@ -236,6 +249,7 @@ export function VideoBand({
           projectId={current.project.id}
           count={state?.count ?? current.project.likeCount}
           liked={state?.liked ?? false}
+          onChange={(next) => setLikes((prev) => ({ ...prev, [current.project.id]: next }))}
         />
       </div>
     </div>
