@@ -89,25 +89,17 @@ async function HomeContent() {
         <LazyImagesShowcase cards={images} unavailable={!projectsResult.ok} />
       </section>
 
-      <section id="videos" className="scroll-mt-24 overflow-hidden border-t border-border">
-        <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
-          <div className="mx-auto max-w-2xl text-center">
+      <section id="videos" className="scroll-mt-24 overflow-x-clip border-t border-border">
+        <div className="mx-auto w-full max-w-7xl px-6 py-16 md:px-10 md:py-20">
+          <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
             <RevealOnScroll motion={motionPresets.fade}>
-              <p className="flex items-center justify-center gap-3 text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">
-                <span className="h-px w-8 bg-brand" />
-                {t("videosEyebrow")}
-              </p>
+              <p className="text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">{t("videosEyebrow")}</p>
             </RevealOnScroll>
             <RevealOnScroll motion={{ ...motionPresets.rise, delay: 60 }}>
-              <h2 className="mt-5 font-extrabold tracking-tight text-5xl md:text-6xl">{t("videosTitle")}</h2>
-            </RevealOnScroll>
-            <RevealOnScroll motion={{ ...motionPresets.fade, delay: 120 }}>
-              <p className="mt-4 text-muted-foreground">{t("videosLead")}</p>
+              <h2 className="mt-4 font-extrabold tracking-tight text-5xl md:text-6xl">{t("videosTitle")}</h2>
             </RevealOnScroll>
           </div>
-          <div className="mt-12">
-            <LazyVideoBand entries={videos} unavailable={!projectsResult.ok} />
-          </div>
+          <LazyVideoBand entries={videos} unavailable={!projectsResult.ok} />
         </div>
       </section>
 
