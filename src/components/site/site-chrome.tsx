@@ -32,7 +32,7 @@ export function SiteChrome() {
       {showTop ? (
         <SectionLink
           id="accueil"
-          className="fixed right-4 bottom-4 z-40 grid size-11 place-items-center rounded-full bg-brand text-brand-foreground shadow-[0_0_18px_color-mix(in_srgb,var(--brand)_35%,transparent)] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_0_24px_color-mix(in_srgb,var(--brand)_55%,transparent)] md:right-6 md:bottom-6"
+          className="fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 grid size-11 place-items-center rounded-full bg-brand text-brand-foreground shadow-[0_0_18px_color-mix(in_srgb,var(--brand)_35%,transparent)] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_0_24px_color-mix(in_srgb,var(--brand)_55%,transparent)] md:right-6 md:bottom-6"
         >
           <ArrowUp className="size-5" aria-hidden />
           <span className="sr-only">{t("backToTop")}</span>

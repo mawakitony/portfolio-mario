@@ -8,7 +8,7 @@ export async function ProcessSteps() {
   const t = await getTranslations("process");
 
   return (
-    <section id="processus" className="scroll-mt-24 border-t border-border">
+    <section id="processus" className="band-soft scroll-mt-24 border-t border-border">
       <div className="mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
         <RevealOnScroll motion={motionPresets.fade}>
           <p className="text-xs font-medium tracking-[0.22em] text-muted-foreground uppercase">{t("eyebrow")}</p>

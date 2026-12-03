@@ -5,6 +5,7 @@ export function refreshPublicContent(slug?: string) {
   updateTag("projects");
   updateTag("services");
   updateTag("settings");
+  updateTag("testimonials");
   revalidatePath("/");
   revalidatePath("/portfolio");
   revalidatePath("/galerie");

@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" suppressHydrationWarning className={cn(poppins.variable, poppins.className)}>
+    <html lang="fr" suppressHydrationWarning className={cn("dark", poppins.variable, poppins.className)}>
       <body>
         <Script id="js-flag" strategy="beforeInteractive">
           {"document.documentElement.classList.add('js')"}

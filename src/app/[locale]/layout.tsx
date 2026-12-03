@@ -9,6 +9,8 @@ import { MotionProvider } from "@/components/site/motion/motion-provider";
 import { SiteChrome } from "@/components/site/site-chrome";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { IntroSplash } from "@/components/site/intro-splash";
+import { MobileDock } from "@/components/site/mobile-dock";
 import { WhatsAppFab } from "@/components/site/whatsapp-fab";
 import { routing } from "@/i18n/routing";
 import { getSiteContent } from "@/lib/content/settings";
@@ -94,6 +96,7 @@ export default async function LocaleLayout({
       <MotionProvider>
         <LocaleAttributes />
         <div className="studio page-load min-h-svh overflow-x-hidden">
+          <IntroSplash name={site.name} logoUrl={site.logoUrl} />
           <DesktopEnhancements />
           <SiteChrome />
           <a
@@ -105,11 +108,12 @@ export default async function LocaleLayout({
           <Suspense fallback={<div className="h-16 border-b border-border" />}>
             <SiteHeader name={site.name} logoDarkUrl={site.logoUrl} logoLightUrl={null} />
           </Suspense>
-          <div id="contenu" className="pt-16">
+          <div id="contenu" className="pt-16 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
             {children}
           </div>
           <SiteFooter site={site} />
           <WhatsAppFab />
+          <MobileDock />
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         </div>
       </MotionProvider>

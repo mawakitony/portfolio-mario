@@ -2,11 +2,19 @@
 
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 function subscribe() {
   return () => {};
+}
+
+function BrandName({ name, className }: { name: string; className?: string }) {
+  return (
+    <span className={cn("font-extrabold tracking-[0.14em] text-foreground uppercase", className)}>
+      {name}
+    </span>
+  );
 }
 
 export function BrandLogo({
@@ -23,13 +31,14 @@ export function BrandLogo({
   const { resolvedTheme } = useTheme();
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const isDark = mounted && resolvedTheme === "dark";
+  const [failed, setFailed] = useState(false);
 
   const lightSrc = logoLightUrl ?? null;
   const darkSrc = logoDarkUrl ?? null;
   const src = isDark ? darkSrc ?? lightSrc : lightSrc ?? darkSrc;
 
-  if (!src) {
-    return <span className={cn("font-extrabold tracking-[0.14em] text-foreground uppercase", className)}>{name}</span>;
+  if (!src || failed) {
+    return <BrandName name={name} className={className} />;
   }
 
   // Existing asset is light-on-transparent (for dark UI). Until a dark logo arrives, invert in light mode.
@@ -47,6 +56,7 @@ export function BrandLogo({
         className,
       )}
       priority
+      onError={() => setFailed(true)}
     />
   );
 }

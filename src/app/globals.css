@@ -155,26 +155,26 @@
   --brand-night: #000521;
   --brand-foreground: #ffffff;
 
-  /* Light theme (default when html is not .dark) */
-  --background: #f6f8fb;
+  /* Light theme (default when html is not .dark) — cooler blue base, less pale */
+  --background: #e8eef8;
   --foreground: #0b1630;
-  --card: #ffffff;
+  --card: #f7f9fd;
   --card-foreground: #0b1630;
-  --popover: #ffffff;
+  --popover: #f7f9fd;
   --popover-foreground: #0b1630;
   --primary: var(--brand);
   --primary-foreground: var(--brand-foreground);
-  --secondary: #eef2f8;
+  --secondary: #d5e2f4;
   --secondary-foreground: #0b1630;
-  --muted: #eef2f8;
-  --muted-foreground: #51607a;
+  --muted: #d5e2f4;
+  --muted-foreground: #3f5270;
   --accent: #165fa8;
   --accent-foreground: #ffffff;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
+  --border: #c5d4ea;
+  --input: #c5d4ea;
   --ring: var(--brand);
   --brand-hover: #165fa8;
-  --shadow-card: 0 8px 30px rgba(11, 22, 48, 0.06);
+  --shadow-card: 0 8px 30px rgba(11, 22, 48, 0.08);
   --type-color: var(--foreground);
   background: var(--background);
   color: var(--foreground);
@@ -183,6 +183,32 @@
 .studio .surface-card {
   background: var(--card);
   box-shadow: var(--shadow-card);
+}
+
+/* Blue section bands — break the flat light surface */
+.studio .band-brand {
+  --foreground: #ffffff;
+  --muted-foreground: color-mix(in srgb, #ffffff 70%, transparent);
+  --border: color-mix(in srgb, #ffffff 16%, transparent);
+  --card: color-mix(in srgb, #ffffff 8%, transparent);
+  --card-foreground: #ffffff;
+  --brand: #8ec5ff;
+  --secondary: color-mix(in srgb, #ffffff 10%, transparent);
+  --secondary-foreground: #ffffff;
+  color: var(--foreground);
+  background:
+    radial-gradient(120% 90% at 8% -10%, color-mix(in srgb, #2078cf 55%, transparent), transparent 55%),
+    linear-gradient(165deg, var(--brand-deep) 0%, var(--brand-navy) 52%, var(--brand-ink) 100%);
+  border-color: var(--border);
+}
+
+.studio .band-soft {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--brand) 14%, var(--background)) 0%,
+      color-mix(in srgb, var(--brand) 6%, var(--background)) 100%
+    );
 }
 
 html.dark .studio {
@@ -208,6 +234,22 @@ html.dark .studio {
   --type-color: #ffffff;
   background: var(--background);
   color: var(--foreground);
+}
+
+html.dark .studio .band-brand {
+  --brand: #6eb0f5;
+  background:
+    radial-gradient(120% 90% at 8% -10%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 55%),
+    linear-gradient(165deg, var(--brand-navy) 0%, var(--brand-ink) 100%);
+  border-color: color-mix(in srgb, var(--brand) 36%, transparent);
+}
+
+html.dark .studio .band-soft {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand) 18%, var(--background)) 0%,
+    var(--background) 100%
+  );
 }
 
 .studio .bg-primary:hover {

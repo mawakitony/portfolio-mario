@@ -62,7 +62,7 @@ export function CraftsMarquee() {
       ref={sectionRef}
       aria-label={t("expertise")}
       id="marquee"
-      className="marquee-section overflow-hidden border-y border-border py-5"
+      className="marquee-section band-soft overflow-hidden border-y border-border py-5"
     >
       <div className="marquee-row">
         <div className="marquee-track flex w-max gap-10 whitespace-nowrap text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">

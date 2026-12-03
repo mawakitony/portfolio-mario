@@ -16,7 +16,7 @@ export async function StatsStrip() {
   const t = await getTranslations("stats");
 
   return (
-    <section id="chiffres" className="scroll-mt-24 border-t border-border" aria-label={t("region")}>
+    <section id="chiffres" className="band-brand scroll-mt-24 border-y" aria-label={t("region")}>
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-16 md:grid-cols-3 md:px-10">
         {visible.map((item, index) => (
           <RevealOnScroll key={item.key} motion={{ ...motionPresets.fade, delay: index * 60 }}>

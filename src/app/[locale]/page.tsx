@@ -130,7 +130,7 @@ async function HomeContent() {
 
       <section id="apropos" className="scroll-mt-24 border-t border-border">
         <div className="mx-auto w-full max-w-7xl px-6 py-24 md:px-10">
-          <div className="grid gap-14 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-stretch lg:gap-14">
             <ParallaxMedia>
               <MotionReveal variant="zoomOut" className="overflow-hidden rounded-[1.4rem]">
                 {site.portraitUrl ? (
@@ -148,26 +148,35 @@ async function HomeContent() {
                 )}
               </MotionReveal>
             </ParallaxMedia>
-            <div>
+            {/* Hauteur calée sur le portrait (h-0 + min-h-full) — pas de dépassement desktop. */}
+            <div className="flex min-h-0 flex-col lg:h-0 lg:min-h-full lg:overflow-y-auto lg:pr-1">
               <RevealOnScroll motion={motionPresets.fade}>
                 <p className="text-xs font-medium tracking-[0.22em] text-brand uppercase">{site.role}</p>
               </RevealOnScroll>
               <RevealOnScroll motion={{ ...motionPresets.rise, delay: 60 }}>
-                <h2 className="mt-4 max-w-3xl font-extrabold tracking-tight text-5xl text-foreground md:text-7xl">{site.director}</h2>
+                <h2 className="mt-3 max-w-3xl font-extrabold tracking-tight text-4xl text-foreground md:text-5xl lg:text-[2.75rem] xl:text-5xl">
+                  {site.director}
+                </h2>
               </RevealOnScroll>
               <RevealOnScroll motion={{ ...motionPresets.fade, delay: 100 }}>
-                <p className="mt-4 text-sm font-medium text-muted-foreground">{site.legalName}</p>
+                <p className="mt-3 text-sm font-medium tracking-[0.08em] text-muted-foreground uppercase">
+                  {site.legalName}
+                </p>
               </RevealOnScroll>
-              <div className="mt-8 grid max-w-2xl gap-6">
+              <div className="mt-5 grid max-w-2xl gap-3.5">
                 {readingParagraphs(site.about).map((paragraph, index) => (
                   <RevealOnScroll key={paragraph} motion={{ ...motionPresets.fade, delay: index * 70 }}>
-                    <p className="text-base leading-8 text-muted-foreground md:text-lg">{paragraph}</p>
+                    <p className="text-sm leading-relaxed text-muted-foreground md:text-[0.95rem] md:leading-7">
+                      {paragraph}
+                    </p>
                   </RevealOnScroll>
                 ))}
               </div>
               <RevealOnScroll motion={{ ...motionPresets.rise, delay: 80 }}>
-                <blockquote className="mt-10 max-w-3xl border-l-2 border-brand pl-6">
-                  <p className="font-extrabold tracking-tight text-3xl leading-[1.15] text-balance text-foreground md:text-5xl">{site.promise}</p>
+                <blockquote className="mt-6 max-w-3xl border-l-2 border-brand pl-5">
+                  <p className="font-extrabold tracking-tight text-xl leading-[1.2] text-balance text-foreground md:text-2xl lg:text-[1.65rem]">
+                    {site.promise}
+                  </p>
                 </blockquote>
               </RevealOnScroll>
             </div>

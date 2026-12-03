@@ -31,6 +31,7 @@ export async function getPublishedTestimonials(): Promise<LoadResult<PublicTesti
     .from("testimonials")
     .select("id, author_name, author_role, quote, sort_order")
     .eq("status", "published")
+    .order("created_at", { ascending: false })
     .order("sort_order", { ascending: true });
 
   if (error) {

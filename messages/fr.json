@@ -90,7 +90,12 @@
   },
   "chrome": {
     "backToTop": "Retour en haut",
-    "whatsapp": "Écrire sur WhatsApp"
+    "whatsapp": "Écrire sur WhatsApp",
+    "dockLabel": "Navigation rapide",
+    "dockProject": "Projet",
+    "dockWhatsapp": "WhatsApp",
+    "dockTraining": "Formations",
+    "intro": "Ouverture MARDIGITAL"
   },
   "process": {
     "eyebrow": "Méthode",
@@ -122,9 +127,25 @@
     "years": "Années"
   },
   "trust": {
-    "eyebrow": "Ils nous font confiance",
+    "eyebrow": "Témoignages",
     "title": "Témoignages",
-    "lead": "Des retours de partenaires et clients sur des projets menés ensemble."
+    "titleRich": "Ce que disent les <accent>clients</accent>.",
+    "lead": "Des retours de partenaires et clients sur des projets menés ensemble.",
+    "empty": "Soyez le premier à partager votre expérience avec MARDIGITAL.",
+    "readMore": "Tout lire",
+    "readLess": "Réduire",
+    "picker": "Choisir un témoignage",
+    "leave": "Laisser un témoignage",
+    "formTitle": "Votre témoignage",
+    "formLead": "Il s’affiche immédiatement sur le site. Merci pour votre retour.",
+    "formClose": "Fermer",
+    "formName": "Votre nom",
+    "formCompany": "Société",
+    "formWebsite": "Site web (optionnel)",
+    "formMessage": "Votre message",
+    "formSend": "Envoyer",
+    "formSending": "Envoi…",
+    "formSuccess": "Merci. Votre témoignage est publié."
   },
   "collaborate": {
     "eyebrow": "Prochain projet",

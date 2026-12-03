@@ -95,10 +95,15 @@ function paragraphsFrom(value: string) {
     .filter(Boolean);
 }
 
+/** Longer than settings cache so branded logos/portraits do not 404 mid-session. */
+const BRANDING_SIGNED_URL_SECONDS = 60 * 60 * 24;
+
 async function signAsset(asset: { bucket: string; path: string } | null) {
   if (!asset) return null;
   const supabase = createSupabasePublicClient();
-  const { data, error } = await supabase.storage.from(asset.bucket).createSignedUrl(asset.path, 60 * 10);
+  const { data, error } = await supabase.storage
+    .from(asset.bucket)
+    .createSignedUrl(asset.path, BRANDING_SIGNED_URL_SECONDS);
   if (error) return null;
   return data?.signedUrl ?? null;
 }
@@ -106,7 +111,7 @@ async function signAsset(asset: { bucket: string; path: string } | null) {
 export async function getSiteContent(): Promise<SiteContent> {
   "use cache";
   cacheTag("settings");
-  cacheLife("minutes");
+  cacheLife({ stale: 60, revalidate: 60, expire: 60 * 30 });
 
   const supabase = createSupabasePublicClient();
   const { data } = await supabase.from("site_settings").select("key, value");
